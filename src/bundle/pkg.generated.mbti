@@ -1,0 +1,79 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonvite/bundle"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn build_bundle(ArrayView[Asset], options? : BundleOptions) -> BundleOutput raise Refused
+
+pub fn crc32_hex(BytesView) -> String
+
+pub let default_options : BundleOptions
+
+pub fn encode_utf8(String) -> Bytes
+
+pub fn hashed_filename(String, String) -> String
+
+pub fn rewrite_html(String, BundleManifest) -> String raise Refused
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  Empty(String)
+  Glob(String)
+  Template(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Asset {
+  path : String
+  content : Bytes
+  mime : String
+}
+pub fn Asset::new(String, Bytes, mime? : String) -> Self
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct BundleManifest {
+  base_url : String
+  entries : Map[String, ManifestEntry]
+}
+pub fn BundleManifest::to_json_string(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BundleOptions {
+  base_url : String
+  include_globs : Array[String]
+  ignore_globs : Array[String]
+  gzip : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BundleOutput {
+  files : Array[EmittedFile]
+  manifest : BundleManifest
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct EmittedFile {
+  path : String
+  content : Bytes
+  gzip_content : Bytes?
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct ManifestEntry {
+  source : String
+  file : String
+  crc32_hex : String
+  bytes : Int32
+  gzip_bytes : Int32?
+}
+
+// Type aliases
+
+// Traits

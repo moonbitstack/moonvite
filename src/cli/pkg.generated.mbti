@@ -1,0 +1,62 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonvite/cli"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/mooncli",
+}
+
+// Values
+pub fn cli_spec() -> @mooncli.Spec
+
+pub fn scaffold_project(ProjectConfig) -> Array[ScaffoldFile] raise Refused
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  Config(String)
+  Version(String)
+  Template(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct ProjectConfig {
+  name : String
+  template : TemplateKind
+  target : Target
+  moon_range : String
+  port : Int32
+  base_url : String
+}
+pub fn ProjectConfig::new(String, template? : TemplateKind, target? : Target, moon_range? : String, port? : Int32, base_url? : String) -> Self
+pub fn ProjectConfig::parse_toml(String, moon_version? : String) -> Self raise Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ScaffoldFile {
+  path : String
+  content : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Target {
+  Js
+  Wasm
+  WasmGc
+  Native
+}
+pub fn Target::as_str(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TemplateKind {
+  Etui
+  EguiCanvas
+  EguiHtml
+  Blank
+}
+pub fn TemplateKind::as_str(Self) -> String
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,5 @@
+import {
+  "moonbitstack/moonvite",
+}
+
+pkgtype(kind: "executable")

@@ -1,0 +1,66 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonvite"
+
+import {
+  "moonbitstack/mooncli",
+  "moonbitstack/moonnet/vfs",
+  "moonbitstack/moonvite/bundle",
+  "moonbitstack/moonvite/cli",
+  "moonbitstack/moonvite/dev",
+}
+
+// Values
+pub fn build_bundle(ArrayView[@bundle.Asset], options? : @bundle.BundleOptions) -> @bundle.BundleOutput raise @bundle.Refused
+
+pub fn cli_spec() -> @mooncli.Spec
+
+pub fn crc32_hex(BytesView) -> String
+
+pub fn decode_ws_frame(BytesView, client? : Bool) -> (String, Int32)? raise @dev.Refused
+
+pub let default_options : @bundle.BundleOptions
+
+pub fn diff_snapshots(Map[String, String], Map[String, String]) -> Array[String]
+
+pub fn encode_utf8(String) -> Bytes
+
+pub fn hashed_filename(String, String) -> String
+
+pub fn rewrite_html(String, @bundle.BundleManifest) -> String raise @bundle.Refused
+
+pub fn scaffold_project(@cli.ProjectConfig) -> Array[@cli.ScaffoldFile] raise @cli.Refused
+
+pub fn snapshot_fs(&@vfs.Fs, String, ignore_globs? : Array[String]) -> Map[String, String] raise @dev.Refused
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+pub using @bundle {type Asset}
+
+pub using @bundle {type BundleManifest}
+
+pub using @bundle {type BundleOptions}
+
+pub using @bundle {type BundleOutput}
+
+pub using @dev {type DevServer}
+
+pub using @bundle {type EmittedFile}
+
+pub using @dev {type HmrEvent}
+
+pub using @bundle {type ManifestEntry}
+
+pub using @cli {type ProjectConfig}
+
+pub using @cli {type ScaffoldFile}
+
+pub using @cli {type Target}
+
+pub using @cli {type TemplateKind}
+
+pub using @dev {trait VitePlugin}
+
+// Traits

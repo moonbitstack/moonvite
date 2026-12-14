@@ -1,0 +1,11 @@
+import {
+  "moonbitstack/moonvite/bundle",
+  "moonbitstack/moonvite/cli",
+  "moonbitstack/moonvite/dev",
+}
+
+import {
+  "moonbitlang/core/json",
+  "moonbitstack/moonasgi/http" @asgi_http,
+  "moonbitstack/moonnet/vfs",
+} for "test"

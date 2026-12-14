@@ -1,0 +1,256 @@
+///|
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  PathViolation(String)
+  FsError(String)
+  WsError(String)
+}
+
+///|
+pub impl Show for Refused with fn output(self, logger) {
+  match self {
+    PathViolation(m) => logger.write_string("Refused::PathViolation(\{m})")
+    FsError(m) => logger.write_string("Refused::FsError(\{m})")
+    WsError(m) => logger.write_string("Refused::WsError(\{m})")
+  }
+}
+
+///|
+/// Open plugin contract for custom asset resolution and transform hooks.
+pub(open) trait VitePlugin {
+  fn name(Self) -> String
+  fn resolve_id(Self, String) -> String?
+  fn transform(Self, String, String) -> String?
+}
+
+///|
+#derive(Eq, @debug.Debug, @json.ToJson, @json.FromJson)
+pub(all) enum HmrEvent {
+  Connected(version~ : Int32)
+  FullReload(version~ : Int32)
+  ModuleUpdate(path~ : String, version~ : Int32)
+  BuildError(message~ : String, version~ : Int32)
+}
+
+///|
+pub fn HmrEvent::to_json_string(self : HmrEvent) -> String {
+  match self {
+    Connected(version~) => "{\"type\":\"connected\",\"version\":\{version}}"
+    FullReload(version~) => "{\"type\":\"full-reload\",\"version\":\{version}}"
+    ModuleUpdate(path~, version~) =>
+      "{\"type\":\"update\",\"path\":\{@json.Json::string(path).stringify()},\"version\":\{version}}"
+    BuildError(message~, version~) =>
+      "{\"type\":\"error\",\"message\":\{@json.Json::string(message).stringify()},\"version\":\{version}}"
+  }
+}
+
+///|
+pub fn HmrEvent::to_ws_frame(self : HmrEvent) -> Bytes {
+  let payload = @utf8.encode(self.to_json_string())
+  let frame : @ws.Frame = { fin: true, opcode: @ws.Opcode::Text, payload, }
+  frame.encode()
+}
+
+///|
+pub fn decode_ws_frame(
+  bytes : BytesView,
+  client~ : Bool = false,
+) -> (String, Int32)? raise Refused {
+  match
+    (@ws.decode(bytes, client~) catch {
+      e => raise Refused::WsError(Show::to_string(e))
+    }) {
+    Some((frame, consumed)) => {
+      let text = @utf8.decode(frame.payload[:]) catch {
+        _ => raise Refused::WsError("invalid utf8 in websocket frame")
+      }
+      Some((text, consumed))
+    }
+    None => None
+  }
+}
+
+///|
+pub fn snapshot_fs(
+  fs : &@vfs.Fs,
+  root : String,
+  ignore_globs~ : Array[String] = ["**/.*"],
+) -> Map[String, String] raise Refused {
+  let entries = fs.list(root) catch {
+    _ => raise Refused::FsError("failed to list directory: \{root}")
+  }
+  let out : Map[String, String] = Map([])
+  for name in entries {
+    let mut ignored = false
+    for pat in ignore_globs {
+      let m = @moonglob.glob_match(pat, name) catch {
+        e => raise Refused::PathViolation(Show::to_string(e))
+      }
+      if m {
+        ignored = true
+        break
+      }
+    }
+    if ignored {
+      continue
+    }
+    let full = if root == "/" || root == "" { name } else { "\{root}/\{name}" }
+    let meta = fs.stat(full) catch {
+      _ => raise Refused::FsError("failed to stat: \{full}")
+    }
+    match meta.kind {
+      @vfs.Kind::File => {
+        let data = fs.read(full) catch {
+          _ => raise Refused::FsError("failed to read: \{full}")
+        }
+        out[name] = @bundle.crc32_hex(data[:])
+      }
+      @vfs.Kind::Dir => ()
+    }
+  }
+  out
+}
+
+///|
+pub fn diff_snapshots(
+  prev : Map[String, String],
+  next : Map[String, String],
+) -> Array[String] {
+  let changed : Array[String] = []
+  for k, h in next {
+    match prev.get(k) {
+      Some(old_h) => if old_h != h { changed.push(k) }
+      None => changed.push(k)
+    }
+  }
+  for k, _ in prev {
+    if !next.contains(k) {
+      changed.push(k)
+    }
+  }
+  changed
+}
+
+///|
+pub struct DevServer {
+  root : String
+  fs : &@vfs.Fs
+  plugins : Array[&VitePlugin]
+  mut version : Int32
+  index_html : String
+}
+
+///|
+pub fn DevServer::new(
+  root : String,
+  fs : &@vfs.Fs,
+  index_html~ : String = "<!doctype html><html><body><h1>moonvite</h1></body></html>",
+  plugins~ : Array[&VitePlugin] = [],
+) -> DevServer {
+  { root, fs, plugins, version: 1, index_html, }
+}
+
+///|
+pub fn DevServer::bump_version(self : DevServer) -> Int32 {
+  self.version = self.version + 1
+  self.version
+}
+
+///|
+fn guess_mime(path : String) -> String {
+  if path.has_suffix(".html") {
+    "text/html; charset=utf-8"
+  } else if path.has_suffix(".js") || path.has_suffix(".mjs") {
+    "application/javascript; charset=utf-8"
+  } else if path.has_suffix(".css") {
+    "text/css; charset=utf-8"
+  } else if path.has_suffix(".wasm") {
+    "application/wasm"
+  } else if path.has_suffix(".json") {
+    "application/json; charset=utf-8"
+  } else {
+    "application/octet-stream"
+  }
+}
+
+///|
+pub fn DevServer::handle_request(
+  self : DevServer,
+  req : @http.Request,
+) -> @http.Response {
+  if req.path == "/" || req.path == "/index.html" {
+    return @http.Response::new(
+      200,
+      [("content-type", "text/html; charset=utf-8")],
+      @utf8.encode(self.index_html),
+    )
+  }
+  if req.path == "/__mvite_hmr" {
+    return @http.Response::new(
+      200,
+      [("content-type", "application/json; charset=utf-8")],
+      @utf8.encode(HmrEvent::Connected(version=self.version).to_json_string()),
+    )
+  }
+  let mut rel = if req.path.has_prefix("/") {
+    req.path[1:].to_owned()
+  } else {
+    req.path
+  }
+  for p in self.plugins {
+    match p.resolve_id(rel) {
+      Some(mapped) => rel = mapped
+      None => ()
+    }
+  }
+  let resolved = @moonglob.jail_resolve(self.root, rel) catch {
+    e =>
+      return @http.Response::new(
+        403,
+        [("content-type", "text/plain; charset=utf-8")],
+        @utf8.encode("Forbidden: \{Show::to_string(e)}"),
+      )
+  }
+  if !self.fs.exists(resolved) {
+    return @http.Response::new(
+      404,
+      [("content-type", "text/plain; charset=utf-8")],
+      @utf8.encode("Not found: \{rel}"),
+    )
+  }
+  let bytes = self.fs.read(resolved) catch {
+    _ =>
+      return @http.Response::new(
+        500,
+        [("content-type", "text/plain; charset=utf-8")],
+        @utf8.encode("Read error"),
+      )
+  }
+  let mut body = bytes
+  let text_opt : String? = Some(@utf8.decode(bytes[:])) catch { _ => None }
+  match text_opt {
+    Some(src) => {
+      let mut out = src
+      for p in self.plugins {
+        match p.transform(rel, out) {
+          Some(next_src) => out = next_src
+          None => ()
+        }
+      }
+      body = @utf8.encode(out)
+    }
+    None => ()
+  }
+  @http.Response::new(200, [("content-type", guess_mime(rel))], body)
+}
+
+///|
+pub fn DevServer::to_asgi(
+  self : DevServer,
+) -> async (
+  @asgi_spec.Scope,
+  async () -> @asgi_spec.Event,
+  async (@asgi_spec.Event) -> Unit,
+) -> Unit {
+  @moonasgi.to_asgi(fn(req) { self.handle_request(req) })
+}

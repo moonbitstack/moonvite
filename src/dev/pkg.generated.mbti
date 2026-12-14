@@ -1,0 +1,58 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonvite/dev"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moonasgi/http",
+  "moonbitstack/moonasgi/spec",
+  "moonbitstack/moonnet/vfs",
+}
+
+// Values
+pub fn decode_ws_frame(BytesView, client? : Bool) -> (String, Int32)? raise Refused
+
+pub fn diff_snapshots(Map[String, String], Map[String, String]) -> Array[String]
+
+pub fn snapshot_fs(&@vfs.Fs, String, ignore_globs? : Array[String]) -> Map[String, String] raise Refused
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  PathViolation(String)
+  FsError(String)
+  WsError(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+pub struct DevServer {
+  root : String
+  fs : &@vfs.Fs
+  plugins : Array[&VitePlugin]
+  mut version : Int32
+  index_html : String
+}
+pub fn DevServer::bump_version(Self) -> Int32
+pub fn DevServer::handle_request(Self, @http.Request) -> @http.Response
+pub fn DevServer::new(String, &@vfs.Fs, index_html? : String, plugins? : Array[&VitePlugin]) -> Self
+pub fn DevServer::to_asgi(Self) -> async (@spec.Scope, async () -> @spec.Event, async (@spec.Event) -> Unit) -> Unit
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) enum HmrEvent {
+  Connected(version~ : Int32)
+  FullReload(version~ : Int32)
+  ModuleUpdate(path~ : String, version~ : Int32)
+  BuildError(message~ : String, version~ : Int32)
+}
+pub fn HmrEvent::to_json_string(Self) -> String
+pub fn HmrEvent::to_ws_frame(Self) -> Bytes
+
+// Type aliases
+
+// Traits
+pub(open) trait VitePlugin {
+  fn name(Self) -> String
+  fn resolve_id(Self, String) -> String?
+  fn transform(Self, String, String) -> String?
+}

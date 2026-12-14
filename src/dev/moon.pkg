@@ -1,0 +1,12 @@
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/json",
+  "moonbitstack/moonasgi",
+  "moonbitstack/moonasgi/http",
+  "moonbitstack/moonasgi/spec" @asgi_spec,
+  "moonbitstack/moonglob",
+  "moonbitstack/moonhttp/ws",
+  "moonbitstack/moonnet/vfs",
+  "moonbitstack/moonvite/bundle",
+}

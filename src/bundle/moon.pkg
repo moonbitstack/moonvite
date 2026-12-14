@@ -1,0 +1,9 @@
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitstack/moonglob",
+  "moonbitstack/moonpug",
+  "moonbitstack/moonzip",
+  "moonbitstack/moonzip/gzip",
+}
