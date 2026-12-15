@@ -51,7 +51,7 @@ pub(all) struct BundleManifest {
 
 ///|
 pub fn BundleManifest::to_json_string(self : BundleManifest) -> String {
-  @json.ToJson::to_json(self).stringify()
+  @moonjson.dumps(@json.ToJson::to_json(self))
 }
 
 ///|

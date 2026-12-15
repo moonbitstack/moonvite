@@ -1,6 +1,7 @@
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",
+  "moonbitstack/moonjson",
   "moonbitlang/core/encoding/utf8",
   "moonbitstack/moonglob",
   "moonbitstack/moonpug",

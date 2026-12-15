@@ -38,9 +38,9 @@ pub fn HmrEvent::to_json_string(self : HmrEvent) -> String {
     Connected(version~) => "{\"type\":\"connected\",\"version\":\{version}}"
     FullReload(version~) => "{\"type\":\"full-reload\",\"version\":\{version}}"
     ModuleUpdate(path~, version~) =>
-      "{\"type\":\"update\",\"path\":\{@json.Json::string(path).stringify()},\"version\":\{version}}"
+      "{\"type\":\"update\",\"path\":\{@moonjson.dumps(@json.Json::string(path))},\"version\":\{version}}"
     BuildError(message~, version~) =>
-      "{\"type\":\"error\",\"message\":\{@json.Json::string(message).stringify()},\"version\":\{version}}"
+      "{\"type\":\"error\",\"message\":\{@moonjson.dumps(@json.Json::string(message))},\"version\":\{version}}"
   }
 }
 
