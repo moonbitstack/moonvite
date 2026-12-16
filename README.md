@@ -31,6 +31,10 @@ test "readme quick start" {
 | `crc32_hex` & `gzip` | Python `zlib.crc32` / `gzip` | Exact bit-for-bit |
 | `HmrEvent::to_ws_frame` | RFC 6455 unmasked text frame | Exact byte-for-byte |
 
+## Conformance
+
+- ESM import graph, HMR boundary invalidation, and bundle manifest invariants proved in `src/laws` (`moon prove src/laws`) and checked via `scripts/verify_vite_ref.py`.
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).
