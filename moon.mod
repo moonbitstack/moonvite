@@ -12,11 +12,18 @@ keywords = [
   "vite",
   "frontend",
   "hmr",
+  "hot-reload",
   "bundler",
   "scaffold",
   "dev-server",
+  "content-hash",
+  "crc32",
+  "gzip",
+  "websocket",
   "wasm",
+  "wasm-gc",
   "js",
+  "native",
   "moonbit",
 ]
 

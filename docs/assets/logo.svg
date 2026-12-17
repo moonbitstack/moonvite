@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="moonvite">
+  <defs>
+    <linearGradient id="mv-moon" x1="8" y1="20" x2="100" y2="118" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF5C3B"/>
+      <stop offset="1" stop-color="#FF8E3C"/>
+    </linearGradient>
+    <linearGradient id="mv-bolt" x1="58" y1="24" x2="108" y2="106" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D6FF4B"/>
+      <stop offset="1" stop-color="#9BE82E"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#mv-moon)" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/>
+  <path fill="url(#mv-bolt)" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/>
+</svg>

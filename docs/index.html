@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moonvite — edit, hash, reload</title>
+<meta name="description" content="moonvite is a multi-target frontend loop for MoonBit: scaffold projects, watch changes over a jailed HMR dev server, and emit content-hashed bundles for js, wasm, wasm-gc and native.">
+<meta name="theme-color" content="#f8f3e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090a0e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%23FF5C3B' d='M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z'/%3E%3Cpath fill='%23D6FF4B' d='M93 21L58 68L80 68L64 111L111 56L86 56Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var d=document.documentElement;var m="system";try{m=sessionStorage.getItem("moonvite-theme")||"system"}catch(e){}var dark=false;if(m==="dark")dark=true;else if(m==="light")dark=false;else if(m==="scheduled"){try{var tz=sessionStorage.getItem("moonvite-tz")||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";var h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(new Date()));dark=h<7||h>=19}catch(e){dark=matchMedia("(prefers-color-scheme: dark)").matches}}else{dark=matchMedia("(prefers-color-scheme: dark)").matches}d.dataset.theme=dark?"dark":"light";try{var lg=sessionStorage.getItem("moonvite-lang");if(!lg){var raw=(navigator.languages&&navigator.languages[0])||navigator.language||"en";var low=String(raw).toLowerCase();lg=low.indexOf("zh")===0?"zh":low.indexOf("en")===0?"en":"en";sessionStorage.setItem("moonvite-lang",lg)}d.lang=lg}catch(e){}})();</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="rack-head">
+  <div class="head-inner">
+    <a class="brand" href="./index.html" aria-label="moonvite home">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/></svg>
+      <span class="brand-text"><span class="brand-name">moonvite</span><span class="brand-sub">scaffold · hmr · hash</span></span>
+    </a>
+    <nav class="rack-nav" aria-label="Site">
+      <a class="nav-key is-current" href="./index.html" aria-current="page">Home</a>
+      <a class="nav-key" href="./guide.html">Guide</a>
+      <a class="nav-key" href="./api.html">API</a>
+      <a class="nav-key" href="./playground.html">Playground</a>
+    </nav>
+    <div class="head-tools">
+      <a class="tool-key gh-link" href="https://github.com/moonbitstack/moonvite" aria-label="GitHub repository" title="GitHub repository"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+      <button class="tool-key" id="themeOpen" type="button" aria-expanded="false" aria-controls="themeDrawer" aria-label="Display panel">
+        <span class="led" aria-hidden="true"></span><span class="theme-readout">AUTO</span>
+      </button>
+    </div>
+  </div>
+  <div class="theme-drawer" id="themeDrawer" hidden>
+    <div class="drawer-inner">
+      <div class="drawer-block">
+        <span class="micro">DISPLAY MODE</span>
+        <div class="mode-switch" role="group" aria-label="Display mode">
+          <button type="button" class="mode-key" data-mode="system">AUTO</button>
+          <button type="button" class="mode-key" data-mode="light">LIGHT</button>
+          <button type="button" class="mode-key" data-mode="dark">DARK</button>
+          <button type="button" class="mode-key" data-mode="scheduled">SCHED</button>
+        </div>
+      </div>
+      <div class="drawer-block">
+        <label class="micro" for="tzInput">IANA TIME ZONE · SCHED USES 07:00–19:00</label>
+        <input class="field" id="tzInput" type="text" list="tzList" autocomplete="off" spellcheck="false" placeholder="Asia/Tokyo">
+        <datalist id="tzList">
+          <option value="UTC"></option>
+          <option value="Asia/Tokyo"></option>
+          <option value="Asia/Shanghai"></option>
+          <option value="Europe/London"></option>
+          <option value="Europe/Berlin"></option>
+          <option value="America/New_York"></option>
+          <option value="America/Los_Angeles"></option>
+        </datalist>
+        <span class="tz-msg" id="tzMsg" role="status"></span>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <svg class="hero-collage" viewBox="0 0 1440 920" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <pattern id="heroDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" class="hc-dots"/></pattern>
+      </defs>
+      <rect x="760" y="40" width="300" height="250" fill="url(#heroDots)"/>
+      <polygon class="hc-lime" points="1024,0 1440,0 1440,468 1310,536 1130,468 986,258"/>
+      <polygon class="hc-blue" points="1198,520 1440,430 1440,826 1248,920 1082,704"/>
+      <polygon class="hc-coral" points="0,706 250,626 420,760 334,920 0,920"/>
+      <polygon class="hc-paper" points="806,548 1006,492 1082,676 894,748 770,674"/>
+      <polygon class="hc-lime" points="568,712 700,676 744,776 640,836 552,798"/>
+      <path class="hc-cable" d="M640 760 C 760 700 860 620 980 600"/>
+      <path class="hc-cable-flow" d="M640 760 C 760 700 860 620 980 600"/>
+      <g class="hc-orbit-orbit">
+        <circle class="hc-orbit" cx="1010" cy="392" r="318"/>
+      </g>
+      <g transform="translate(846 156) scale(2.86)">
+        <path class="hc-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/>
+        <path class="hc-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/>
+      </g>
+      <g transform="translate(1308 206)">
+        <polygon class="hc-ink" points="-54,-24 44,-30 58,4 14,28 -48,20"/>
+        <text class="hc-tag-on-dark" x="-34" y="7">js</text>
+      </g>
+      <g transform="translate(716 214)">
+        <polygon class="hc-lime" points="-54,-22 44,-30 60,-2 30,26 -46,20"/>
+        <text class="hc-tag" x="-38" y="6">wasm</text>
+      </g>
+      <g transform="translate(796 690)">
+        <polygon class="hc-coral" points="-68,-22 54,-28 70,0 38,26 -60,20"/>
+        <text class="hc-tag" x="-54" y="6">wasm-gc</text>
+      </g>
+      <g transform="translate(1240 692)">
+        <polygon class="hc-paper" points="-56,-24 48,-28 64,4 16,26 -50,18"/>
+        <text class="hc-tag" x="-38" y="6">native</text>
+      </g>
+      <path class="hc-dash" d="M88 628 L 430 470 M 106 676 L 500 520"/>
+    </svg>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-key">MOONBIT FRONTEND LOOP</span>js · wasm · wasm-gc · native</p>
+        <h1 class="hero-title" id="hero-title">
+          <span class="title-row">Edit<span class="title-dot">.</span></span>
+          <span class="title-row title-shift">Hash<span class="title-dot">.</span></span>
+          <span class="title-row title-outline">Reload<span class="title-dot">.</span></span>
+        </h1>
+        <p class="hero-lede">moonvite is the frontend loop for MoonBit. Scaffold a project from a <strong>mvite.toml</strong> line, fingerprint the tree with CRC-32, rebuild only what changed, and push the update as an RFC 6455 WebSocket frame to a jailed dev server. The same content-hashed bundler emits <strong>js</strong>, <strong>wasm</strong>, <strong>wasm-gc</strong> and <strong>native</strong> targets.</p>
+        <div class="hero-actions">
+          <a class="shard-btn" href="./playground.html">Run the live loop<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h14M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
+          <a class="shard-btn ghost" href="./guide.html">Read the 9-step guide</a>
+        </div>
+        <div class="install-strip">
+          <span class="install-label">INSTALL</span>
+          <code id="installCmd">moon add moonbitstack/moonvite</code>
+          <button class="copy-key" type="button" data-copy="#installCmd">Copy</button>
+        </div>
+      </div>
+      <aside class="hero-board" aria-label="Package ledger at a glance">
+        <div class="board-card">
+          <div class="board-head">
+            <span class="micro">LIVE LEDGER · FROM SOURCE</span>
+            <span class="board-dot" aria-hidden="true"></span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat"><span class="stat-num" data-src="version">0.1.1</span><span class="stat-label">module version</span></div>
+            <div class="stat"><span class="stat-num accent" data-src="packages">6</span><span class="stat-label">published packages</span></div>
+            <div class="stat"><span class="stat-num" data-src="targets">4</span><span class="stat-label">compile targets</span></div>
+            <div class="stat"><span class="stat-num" data-src="api_items">71</span><span class="stat-label">public API items</span></div>
+          </div>
+          <div class="board-chips">
+            <span class="chip lime">crc32</span>
+            <span class="chip">gzip</span>
+            <span class="chip coral">hmr</span>
+            <span class="chip">moonpug</span>
+            <span class="chip">moonconf</span>
+            <span class="chip">mooncli</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="tape" aria-hidden="true"><div class="tape-track"><span>SCAFFOLD</span><span>EDIT</span><span>SNAPSHOT</span><span>DIFF</span><span>REBUILD</span><span>FRAME</span><span>RELOAD</span><span>CRC-32</span><span>GZIP</span><span>FOUR TARGETS</span><span>SCAFFOLD</span><span>EDIT</span><span>SNAPSHOT</span><span>DIFF</span><span>REBUILD</span><span>FRAME</span><span>RELOAD</span><span>CRC-32</span><span>GZIP</span><span>FOUR TARGETS</span></div></div>
+  </section>
+
+  <section class="section" id="moves" aria-labelledby="moves-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-index" aria-hidden="true">01</span>
+        <div>
+          <p class="eyebrow">WHAT SHIPS IN THE BOX</p>
+          <h2 class="section-title" id="moves-title">Three moves,<br><span class="hi">one tight loop.</span></h2>
+        </div>
+        <p class="section-lede">Four packages with one job each. The facade re-exports them so a single <code>moonbitstack/moonvite</code> import is enough, while each subpackage stays independently small.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="shard-card card-cli" aria-labelledby="card-cli-title">
+          <svg class="card-frame" viewBox="0 0 420 340" preserveAspectRatio="none" aria-hidden="true">
+            <polygon class="frame-fill" points="0,28 386,0 420,278 346,330 20,312 0,196"/>
+            <polyline class="frame-stroke" points="8,30 384,4 412,274 344,322 24,306 8,194"/>
+          </svg>
+          <div class="card-inner">
+            <div class="card-top">
+              <span class="card-tag">moonvite/cli</span>
+              <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><polygon points="6,10 30,4 42,16 38,40 14,44 4,30" fill="var(--coral)"/><path d="M14 18 L24 15 L34 20 M14 26 L28 22 L36 28 M16 34 L30 30" fill="none" stroke="var(--ink)" stroke-width="3"/></svg>
+            </div>
+            <h3 id="card-cli-title">Scaffold from a TOML line.</h3>
+            <p>One <code>ProjectConfig</code> validates <code>mvite.toml</code> through <code>moonconf</code> and <code>moonsver</code>, then renders <code>moon.mod</code>, <code>index.html</code> and <code>src/main.mbt</code> through <code>moonpug</code>.</p>
+            <ul class="card-list">
+              <li>Four templates: <code>etui</code>, <code>egui-canvas</code>, <code>egui-html</code>, <code>blank</code></li>
+              <li><code>new</code> · <code>dev</code> · <code>build</code> · <code>preview</code> as a <code>mooncli</code> spec</li>
+              <li>Generated page boots four-state theme + language detection</li>
+            </ul>
+            <svg class="card-art" viewBox="0 0 320 90" aria-hidden="true">
+              <polygon points="6,64 92,38 138,54 112,86 24,84" fill="var(--coral)"/>
+              <polygon points="110,34 208,16 244,46 210,78 132,74" fill="var(--lime)"/>
+              <polygon points="216,46 290,24 314,56 282,84 232,82" fill="var(--blue)"/>
+              <path d="M28 60 L70 50 M120 44 L186 32 M230 52 L280 40" stroke="var(--ink)" stroke-width="3" fill="none" stroke-dasharray="8 7"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="shard-card card-dev" aria-labelledby="card-dev-title">
+          <svg class="card-frame" viewBox="0 0 420 340" preserveAspectRatio="none" aria-hidden="true">
+            <polygon class="frame-fill" points="0,14 352,0 420,44 414,300 320,332 10,320 0,182"/>
+            <polyline class="frame-stroke" points="8,20 348,6 412,48 408,296 320,324 16,314 8,184"/>
+            <polyline class="frame-stroke" points="14,30 34,12" />
+          </svg>
+          <div class="card-inner">
+            <div class="card-top">
+              <span class="card-tag">moonvite/dev</span>
+              <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="var(--lime)" stroke-width="4" stroke-dasharray="7 6"/><polygon points="24,12 34,30 14,30" fill="var(--coral)"/></svg>
+            </div>
+            <h3 id="card-dev-title">Watch the tree, not the clock.</h3>
+            <p><code>snapshot_fs</code> fingerprints every file with CRC-32, <code>diff_snapshots</code> reports edits, additions and removals, and <code>DevServer</code> jails requests under the project root before serving or transforming them.</p>
+            <ul class="card-list">
+              <li><code>VitePlugin</code> hooks: <code>resolve_id</code> and <code>transform</code></li>
+              <li><code>HmrEvent</code> encodes to an RFC 6455 text frame with <code>to_ws_frame</code></li>
+              <li>Traversal attempts return 403, misses return 404</li>
+            </ul>
+            <svg class="card-art" viewBox="0 0 320 90" aria-hidden="true">
+              <ellipse cx="160" cy="48" rx="134" ry="32" fill="none" stroke="var(--lime)" stroke-width="3" stroke-dasharray="10 9"/>
+              <polygon points="144,26 178,22 188,44 168,66 136,62 128,44" fill="var(--coral)"/>
+              <path d="M60 48 C 96 12 220 12 262 46" fill="none" stroke="var(--lime)" stroke-width="3"/>
+              <circle cx="262" cy="46" r="7" fill="var(--lime)"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="shard-card card-bundle" aria-labelledby="card-bundle-title">
+          <svg class="card-frame" viewBox="0 0 420 340" preserveAspectRatio="none" aria-hidden="true">
+            <polygon class="frame-fill" points="0,42 366,0 420,54 400,312 300,336 18,324 0,164"/>
+            <polyline class="frame-stroke" points="8,44 362,8 412,58 394,304 298,328 22,316 8,166"/>
+          </svg>
+          <div class="card-inner">
+            <div class="card-top">
+              <span class="card-tag">moonvite/bundle</span>
+              <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h32M8 32h32M18 6l-4 36M34 6l-4 36" fill="none" stroke="#14151a" stroke-width="4"/></svg>
+            </div>
+            <h3 id="card-bundle-title">A filename is the checksum.</h3>
+            <p><code>build_bundle</code> hashes every asset, rewrites its name in place, optionally pre-compresses with gzip, and returns a deterministic <code>BundleManifest</code>. <code>rewrite_html</code> pushes those names into your HTML through <code>moonpug</code>.</p>
+            <ul class="card-list">
+              <li><code>crc32_hex</code> matches <code>zlib.crc32</code> bit for bit</li>
+              <li>Glob filters: include patterns, ignore source maps and dotfiles</li>
+              <li><code>BundleManifest::to_json_string</code> through <code>moonjson</code></li>
+            </ul>
+            <svg class="card-art" viewBox="0 0 320 90" aria-hidden="true">
+              <g fill="#14151a"><rect x="14" y="20" width="9" height="50"/><rect x="30" y="20" width="4" height="50"/><rect x="42" y="20" width="13" height="50"/><rect x="62" y="20" width="5" height="50"/><rect x="74" y="20" width="9" height="50"/><rect x="120" y="20" width="4" height="50"/><rect x="132" y="20" width="12" height="50"/><rect x="152" y="20" width="5" height="50"/><rect x="164" y="20" width="9" height="50"/><rect x="182" y="20" width="4" height="50"/><rect x="210" y="20" width="11" height="50"/><rect x="230" y="20" width="5" height="50"/><rect x="244" y="20" width="9" height="50"/><rect x="260" y="20" width="4" height="50"/><rect x="272" y="20" width="14" height="50"/></g>
+              <polygon points="238,26 296,14 308,44 280,72 236,66" fill="var(--coral)" opacity=".92"/>
+            </svg>
+          </div>
+        </article>
+
+        <article class="shard-card card-laws" aria-labelledby="card-laws-title">
+          <svg class="card-frame" viewBox="0 0 980 220" preserveAspectRatio="none" aria-hidden="true">
+            <polygon class="frame-fill" points="0,34 920,0 980,52 948,190 760,220 22,196 0,120"/>
+            <polyline class="frame-stroke" points="8,36 916,8 972,56 942,184 758,212 26,190 8,120"/>
+          </svg>
+          <div class="card-inner">
+            <div>
+              <div class="card-top">
+                <span class="card-tag">moonvite/laws</span>
+                <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,5 42,16 38,38 24,44 10,38 6,16" fill="none" stroke="var(--coral)" stroke-width="4"/><path d="M15 25l6 6 12-14" fill="none" stroke="var(--ink)" stroke-width="4"/></svg>
+              </div>
+              <h3 id="card-laws-title">Small laws, checked by a prover.</h3>
+              <p>Five invariants cover hex width, manifest bounds, monotonic HMR versions, non-negative gzip sizes and path depth. They are discharged with <code>moon prove</code> and run alongside the ordinary tests.</p>
+            </div>
+            <ul class="card-list">
+              <li><code>law_hash_hex_len_non_negative</code> · fixed eight-digit hashes</li>
+              <li><code>law_manifest_count_bounded</code> · emitted entries stay within inputs</li>
+              <li><code>law_hmr_version_monotonic</code> · every rebuild advances the version</li>
+              <li><code>law_gzip_size_non_negative</code> · compressed sizes stay valid</li>
+              <li><code>law_path_depth_non_negative</code> · jailed path depth is well formed</li>
+            </ul>
+            <svg class="card-art" viewBox="0 0 920 86" aria-hidden="true">
+              <polygon points="10,50 150,22 240,46 200,76 40,72" fill="var(--coral)"/>
+              <polygon points="250,46 400,16 472,38 430,76 280,74" fill="var(--lime)"/>
+              <polygon points="482,40 610,20 672,42 636,74 508,72" fill="var(--blue)"/>
+              <polygon points="682,46 830,18 904,44 864,78 706,72" fill="var(--ink)"/>
+              <path d="M34 54 L112 42 M276 54 L420 40 M510 50 L628 40 M712 54 L850 42" stroke="var(--paper)" stroke-width="3" fill="none" stroke-dasharray="9 8" opacity=".75"/>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-ink" id="loop" aria-labelledby="loop-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-index" aria-hidden="true">02</span>
+        <div>
+          <p class="eyebrow">THE INCREMENTAL LOOP</p>
+          <h2 class="section-title" id="loop-title">A change only pays<br>for <span class="hi">what it touches.</span></h2>
+        </div>
+        <p class="section-lede">Six steps from a keystroke to a refreshed browser tab. Every stage has one exported function, so you can stop after any of them or drive the loop from CI.</p>
+      </div>
+      <ol class="loop-steps">
+        <li class="loop-step"><span class="loop-num">01</span><h3>Edit</h3><p>Change one module in <code>src/</code>. Nothing else on disk moves.</p><code>src/ui.mbt</code></li>
+        <li class="loop-step"><span class="loop-num">02</span><h3>Snapshot</h3><p>Walk the tree and CRC-32 every file name and its bytes.</p><code>snapshot_fs(fs, root)</code></li>
+        <li class="loop-step"><span class="loop-num">03</span><h3>Diff</h3><p>Compare two snapshots; keep only edits, additions and removals.</p><code>diff_snapshots(prev, next)</code></li>
+        <li class="loop-step"><span class="loop-num">04</span><h3>Rebuild</h3><p>Re-hash the changed assets and refresh the manifest and rewritten HTML.</p><code>build_bundle(assets)</code></li>
+        <li class="loop-step"><span class="loop-num">05</span><h3>Encode</h3><p>Wrap the version bump in one WebSocket text frame.</p><code>event.to_ws_frame()</code></li>
+        <li class="loop-step"><span class="loop-num">06</span><h3>Reload</h3><p>The page swaps a module or takes a full reload when the entry is hit.</p><code>ModuleUpdate | FullReload</code></li>
+      </ol>
+      <div class="hero-actions">
+        <a class="shard-btn" href="./playground.html">Touch a module in the playground</a>
+        <a class="shard-btn ghost" href="./api.html">Check every export</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="targets" aria-labelledby="targets-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-index" aria-hidden="true">03</span>
+        <div>
+          <p class="eyebrow">FOUR TARGETS, NO LOCKDOWN</p>
+          <h2 class="section-title" id="targets-title">One project,<br><span class="hi-lime">four landings.</span></h2>
+        </div>
+        <p class="section-lede">Nothing is fenced off behind <code>supported_targets</code>. The scaffold, dev server, bundler and proof packages compile and test on every backend.</p>
+      </div>
+      <div class="target-rail">
+        <article class="target-sail target-js">
+          <span class="target-index">T–01</span>
+          <span class="target-name">js</span>
+          <p class="target-desc">Browser ESM. This site's playground compiles a MoonBit example straight to it.</p>
+          <code class="target-flag">--target js --release</code>
+        </article>
+        <article class="target-sail target-wasm">
+          <span class="target-index">T–02</span>
+          <span class="target-name">wasm</span>
+          <p class="target-desc">Linear-memory WebAssembly module for portable hosts and runtimes.</p>
+          <code class="target-flag">--target wasm --release</code>
+        </article>
+        <article class="target-sail target-wasm-gc">
+          <span class="target-index">T–03</span>
+          <span class="target-name">wasm-gc</span>
+          <p class="target-desc">Managed GC proposal module for compact browser runtimes.</p>
+          <code class="target-flag">--target wasm-gc --release</code>
+        </article>
+        <article class="target-sail target-native">
+          <span class="target-index">T–04</span>
+          <span class="target-name">native</span>
+          <p class="target-desc">Ahead-of-time executable for command-line tools and test runs.</p>
+          <code class="target-flag">--target native --release</code>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-index" aria-hidden="true">04</span>
+        <div>
+          <p class="eyebrow">QUICK START</p>
+          <h2 class="section-title" id="start-title">Scaffold, hash,<br>done in <span class="hi">one screen.</span></h2>
+        </div>
+        <p class="section-lede">Add the module, call two functions, print the hashed filename. Every block on this site compiles against the module source.</p>
+      </div>
+      <div class="start-grid">
+        <div class="code-panel">
+          <div class="panel-head">
+            <span class="panel-label">MOONBIT · main.mbt</span>
+            <button class="copy-key" type="button" data-copy="#quickCode">Copy</button>
+          </div>
+          <pre class="code scroll" data-lang="mbt" id="quickCode"><code>test &quot;quick start&quot; {
+  let cfg = @moonvite.ProjectConfig::new(&quot;demo-app&quot;)
+  let files = try! @moonvite.scaffold_project(cfg)
+  let bundle = try! @moonvite.build_bundle([
+    @moonvite.Asset::new(
+      &quot;main.js&quot;,
+      @moonvite.encode_utf8(&quot;export const app = &#x27;moonvite&#x27;;\n&quot;),
+    ),
+  ])
+  let entry = bundle.manifest.entries.get(&quot;main.js&quot;).unwrap()
+  println(&quot;\{files.length()} files · \{entry.file}&quot;)
+}</code></pre>
+        </div>
+        <div class="start-aside">
+          <div class="output-panel">
+            <div class="panel-head"><span class="panel-label">ACTUAL OUTPUT · native</span></div>
+            <pre class="output-body scroll">3 files · main.bf963f72.js</pre>
+          </div>
+          <div class="start-note">
+            <h3>The command surface</h3>
+            <p>The same package also describes the <code>mvite</code> binary through <code>mooncli</code>.</p>
+            <ul class="cmd-list">
+              <li><b>new</b><span>scaffold a project directory</span></li>
+              <li><b>dev</b><span>start the jailed HMR server</span></li>
+              <li><b>build</b><span>emit content-hashed assets</span></li>
+              <li><b>preview</b><span>serve the built bundle</span></li>
+            </ul>
+          </div>
+          <div class="start-note">
+            <h3>Explore next</h3>
+            <p>Follow the <a href="./guide.html">nine-step guide</a>, try the <a href="./playground.html">live module graph</a>, or scan the <a href="./api.html">complete API reference</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="rack-foot">
+  <div class="foot-tape" aria-hidden="true"></div>
+  <div class="foot-inner">
+    <div>
+      <a class="brand foot-brand" href="./index.html" aria-label="moonvite home">
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/></svg>
+        <span class="brand-text"><span class="brand-name">moonvite</span><span class="brand-sub">scaffold · hmr · hash</span></span>
+      </a>
+      <p class="foot-note">A multi-target frontend loop for MoonBit: scaffold a project, watch it rebuild, hash what changed, and push one WebSocket frame.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./api.html">API</a>
+      <a href="./playground.html">Playground</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moonvite">mooncakes</a>
+      <a class="foot-gh" href="https://github.com/moonbitstack/moonvite">GitHub ↗</a>
+    </nav>
+    <div class="foot-meta">
+      <span>Apache-2.0 · moonbitstack/moonvite · v<span data-src="version">0.1.1</span></span>
+      <span>Repository: <a href="https://github.com/moonbitstack/moonvite">github.com/moonbitstack/moonvite</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

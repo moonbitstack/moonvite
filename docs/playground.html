@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Playground — moonvite</title>
+<meta name="description" content="Interactive moonvite playground: a MoonBit module graph compiled to JavaScript, live incremental invalidation traces, HMR WebSocket frames and four target ledgers.">
+<meta name="theme-color" content="#f8f3e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090a0e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%23FF5C3B' d='M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z'/%3E%3Cpath fill='%23D6FF4B' d='M93 21L58 68L80 68L64 111L111 56L86 56Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/playground.css">
+<script>(function(){var d=document.documentElement;var m="system";try{m=sessionStorage.getItem("moonvite-theme")||"system"}catch(e){}var dark=false;if(m==="dark")dark=true;else if(m==="light")dark=false;else if(m==="scheduled"){try{var tz=sessionStorage.getItem("moonvite-tz")||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";var h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(new Date()));dark=h<7||h>=19}catch(e){dark=matchMedia("(prefers-color-scheme: dark)").matches}}else{dark=matchMedia("(prefers-color-scheme: dark)").matches}d.dataset.theme=dark?"dark":"light";try{var lg=sessionStorage.getItem("moonvite-lang");if(!lg){var raw=(navigator.languages&&navigator.languages[0])||navigator.language||"en";var low=String(raw).toLowerCase();lg=low.indexOf("zh")===0?"zh":low.indexOf("en")===0?"en":"en";sessionStorage.setItem("moonvite-lang",lg)}d.lang=lg}catch(e){}})();</script>
+<script src="assets/site.js" defer></script>
+</head>
+<body class="page-playground">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="rack-head">
+  <div class="head-inner">
+    <a class="brand" href="./index.html" aria-label="moonvite home">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/></svg>
+      <span class="brand-text"><span class="brand-name">moonvite</span><span class="brand-sub">scaffold · hmr · hash</span></span>
+    </a>
+    <nav class="rack-nav" aria-label="Site">
+      <a class="nav-key" href="./index.html">Home</a>
+      <a class="nav-key" href="./guide.html">Guide</a>
+      <a class="nav-key" href="./api.html">API</a>
+      <a class="nav-key is-current" href="./playground.html" aria-current="page">Playground</a>
+    </nav>
+    <div class="head-tools">
+      <a class="tool-key gh-link" href="https://github.com/moonbitstack/moonvite" aria-label="GitHub repository" title="GitHub repository"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+      <button class="tool-key" id="themeOpen" type="button" aria-expanded="false" aria-controls="themeDrawer" aria-label="Display panel">
+        <span class="led" aria-hidden="true"></span><span class="theme-readout">AUTO</span>
+      </button>
+    </div>
+  </div>
+  <div class="theme-drawer" id="themeDrawer" hidden>
+    <div class="drawer-inner">
+      <div class="drawer-block">
+        <span class="micro">DISPLAY MODE</span>
+        <div class="mode-switch" role="group" aria-label="Display mode">
+          <button type="button" class="mode-key" data-mode="system">AUTO</button>
+          <button type="button" class="mode-key" data-mode="light">LIGHT</button>
+          <button type="button" class="mode-key" data-mode="dark">DARK</button>
+          <button type="button" class="mode-key" data-mode="scheduled">SCHED</button>
+        </div>
+      </div>
+      <div class="drawer-block">
+        <label class="micro" for="tzInput">IANA TIME ZONE · SCHED USES 07:00–19:00</label>
+        <input class="field" id="tzInput" type="text" list="tzList" autocomplete="off" spellcheck="false" placeholder="Asia/Tokyo">
+        <datalist id="tzList">
+          <option value="UTC"></option>
+          <option value="Asia/Tokyo"></option>
+          <option value="Asia/Shanghai"></option>
+          <option value="Europe/London"></option>
+          <option value="Europe/Berlin"></option>
+          <option value="America/New_York"></option>
+          <option value="America/Los_Angeles"></option>
+        </datalist>
+        <span class="tz-msg" id="tzMsg" role="status"></span>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="page-hero play-hero" aria-labelledby="play-title">
+    <svg class="page-hero-art" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <polygon class="hc-lime" points="1080,0 1440,0 1440,270 1290,332 1100,220 966,86"/>
+        <polygon class="hc-coral" points="1210,330 1440,268 1440,500 1250,500 1108,420"/>
+        <polygon class="hc-blue" points="0,474 136,446 208,492 150,560 0,560"/>
+        <polygon class="hc-ink" points="72,58 212,22 270,96 140,144 52,114"/>
+        <g transform="translate(1090 68) scale(1.36)">
+          <path class="hc-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/>
+          <path class="hc-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/>
+        </g>
+        <path class="hc-dash" d="M700 84 L 960 190 M 740 138 L 1010 250"/>
+      </svg>
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-key">PLAYGROUND</span>compiled MoonBit · running in your browser</p>
+        <h1 class="page-title" id="play-title">Touch a shard.<br><span class="hot">Watch it flinch.</span></h1>
+        <p class="page-lede">This studio compiles <code>src/examples/browser/</code> to JavaScript in the docs workflow and loads it as the engine. Every checksum, manifest entry, snapshot diff, invalidation trace and WebSocket frame is returned by moonvite's own MoonBit code; the page only draws its JSON.</p>
+        <div class="play-flags">
+          <span class="engine-badge is-off" id="engineBadge"><span class="led" aria-hidden="true"></span><span id="engineBadgeText">ENGINE STARTING</span></span>
+          <span class="micro">module v<span data-src="version">0.1.1</span></span>
+          <span class="micro">session build <b id="sessionVersion">1</b></span>
+        </div>
+        <p class="engine-warning" id="engineWarning" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="studio-wrap" aria-label="Interactive module graph studio">
+    <div class="studio">
+      <div class="studio-graph panel-cut">
+        <div class="studio-head">
+          <div>
+            <span class="micro">MULTI-TARGET MODULE DEPENDENCY GRAPH</span>
+            <h2>Lunar project · seven modules</h2>
+          </div>
+          <div class="target-tabs" role="tablist" aria-label="Compile target">
+            <button type="button" class="target-tab is-active" data-target="js" role="tab" aria-selected="true">js</button>
+            <button type="button" class="target-tab" data-target="wasm" role="tab" aria-selected="false">wasm</button>
+            <button type="button" class="target-tab" data-target="wasm-gc" role="tab" aria-selected="false">wasm-gc</button>
+            <button type="button" class="target-tab" data-target="native" role="tab" aria-selected="false">native</button>
+          </div>
+        </div>
+        <div class="graph-stage">
+          <svg id="moduleGraph" class="module-graph" viewBox="0 0 920 560" role="img" aria-label="Live module dependency graph: seven modules wired from leaves to the entry"></svg>
+        </div>
+        <div class="graph-foot">
+          <span id="graphSummary">Engine loading…</span>
+          <span id="targetNote"></span>
+        </div>
+        <div class="graph-legend" aria-label="Node status legend">
+          <span class="legend-key"><i class="lg clean" aria-hidden="true"></i>clean</span>
+          <span class="legend-key"><i class="lg dirty" aria-hidden="true"></i>invalidated</span>
+          <span class="legend-key"><i class="lg changed" aria-hidden="true"></i>changed</span>
+          <span class="legend-key"><i class="lg boundary" aria-hidden="true"></i>HMR boundary</span>
+          <span class="legend-key"><i class="lg error" aria-hidden="true"></i>build error</span>
+        </div>
+      </div>
+
+      <div class="studio-editor panel-cut">
+        <div class="studio-head">
+          <div>
+            <span class="micro">SOURCE SHARD</span>
+            <h2 id="editorTitle">src/main.mbt</h2>
+          </div>
+          <span class="editor-state" id="editorState">clean</span>
+        </div>
+        <label class="sr-only" for="sourceEditor">Module source</label>
+        <textarea id="sourceEditor" class="source-editor scroll" spellcheck="false" autocomplete="off" rows="11"></textarea>
+        <div class="editor-actions">
+          <button type="button" class="shard-btn small" id="applyEdit">Rebuild this shard</button>
+          <button type="button" class="mini-key sample-edit" data-edit="comment">Append comment</button>
+          <button type="button" class="mini-key sample-edit" data-edit="break">Break build</button>
+          <button type="button" class="mini-key" id="resetStudio">Reset studio</button>
+        </div>
+        <div class="sample-rail" aria-label="Sample edits">
+          <button type="button" class="sample-key" data-module="tokens" data-sample="lime">Edit tokens → HMR at ui</button>
+          <button type="button" class="sample-key" data-module="ui" data-sample="ui">Edit ui → self accepts</button>
+          <button type="button" class="sample-key" data-module="store" data-sample="store">Edit store → boundary</button>
+          <button type="button" class="sample-key" data-module="format" data-sample="format">Edit format → boundary</button>
+          <button type="button" class="sample-key" data-module="app" data-sample="app">Edit app → full reload</button>
+        </div>
+        <p class="edit-hint" id="editHint">Pick a shard, edit the source, and the engine recomputes hashes, manifests, invalidation and frames.</p>
+      </div>
+
+      <div class="studio-trace panel-cut">
+        <div class="studio-head">
+          <div>
+            <span class="micro">INVALIDATION TRACE</span>
+            <h2>What got touched</h2>
+          </div>
+        </div>
+        <ol class="trace-lines" id="traceList"></ol>
+      </div>
+
+      <div class="studio-events panel-cut">
+        <div class="studio-head">
+          <div>
+            <span class="micro">HMR WIRE</span>
+            <h2>One RFC 6455 WebSocket frame</h2>
+          </div>
+        </div>
+        <div class="event-grid">
+          <div>
+            <span class="micro">EVENT JSON</span>
+            <pre class="wire-block scroll" id="eventJson"></pre>
+          </div>
+          <div>
+            <span class="micro">FRAME HEX <span class="micro" id="frameBytes"></span></span>
+            <pre class="wire-block hex scroll" id="frameHex"></pre>
+          </div>
+          <div>
+            <span class="micro">DECODED BY decode_ws_frame <span class="frame-state" id="frameRoundtrip"></span></span>
+            <pre class="wire-block scroll" id="frameDecoded"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="studio-targets panel-cut">
+        <div class="studio-head">
+          <div>
+            <span class="micro">TARGET LEDGERS</span>
+            <h2>Four emissions, hashed live</h2>
+          </div>
+          <span class="micro" id="targetActive">active: js</span>
+        </div>
+        <div class="target-ledgers" id="targetLedgers">
+          <article class="target-ledger" data-target="js"></article>
+          <article class="target-ledger" data-target="wasm"></article>
+          <article class="target-ledger" data-target="wasm-gc"></article>
+          <article class="target-ledger" data-target="native"></article>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="assets/playground.js"></script>
+<footer class="rack-foot">
+  <div class="foot-tape" aria-hidden="true"></div>
+  <div class="foot-inner">
+    <div>
+      <a class="brand foot-brand" href="./index.html" aria-label="moonvite home">
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/></svg>
+        <span class="brand-text"><span class="brand-name">moonvite</span><span class="brand-sub">scaffold · hmr · hash</span></span>
+      </a>
+      <p class="foot-note">A multi-target frontend loop for MoonBit: scaffold a project, watch it rebuild, hash what changed, and push one WebSocket frame.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./api.html">API</a>
+      <a href="./playground.html">Playground</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moonvite">mooncakes</a>
+      <a class="foot-gh" href="https://github.com/moonbitstack/moonvite">GitHub ↗</a>
+    </nav>
+    <div class="foot-meta">
+      <span>Apache-2.0 · moonbitstack/moonvite · v<span data-src="version">0.1.1</span></span>
+      <span>Repository: <a href="https://github.com/moonbitstack/moonvite">github.com/moonbitstack/moonvite</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

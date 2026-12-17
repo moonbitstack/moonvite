@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API reference — moonvite</title>
+<meta name="description" content="Every public type, function, value, error, trait and impl in moonvite, generated from package interfaces and source doc comments.">
+<meta name="theme-color" content="#f8f3e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090a0e" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%23FF5C3B' d='M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z'/%3E%3Cpath fill='%23D6FF4B' d='M93 21L58 68L80 68L64 111L111 56L86 56Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>(function(){var d=document.documentElement;var m="system";try{m=sessionStorage.getItem("moonvite-theme")||"system"}catch(e){}var dark=false;if(m==="dark")dark=true;else if(m==="light")dark=false;else if(m==="scheduled"){try{var tz=sessionStorage.getItem("moonvite-tz")||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";var h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(new Date()));dark=h<7||h>=19}catch(e){dark=matchMedia("(prefers-color-scheme: dark)").matches}}else{dark=matchMedia("(prefers-color-scheme: dark)").matches}d.dataset.theme=dark?"dark":"light";try{var lg=sessionStorage.getItem("moonvite-lang");if(!lg){var raw=(navigator.languages&&navigator.languages[0])||navigator.language||"en";var low=String(raw).toLowerCase();lg=low.indexOf("zh")===0?"zh":low.indexOf("en")===0?"en":"en";sessionStorage.setItem("moonvite-lang",lg)}d.lang=lg}catch(e){}})();</script>
+<script src="assets/site.js" defer></script>
+
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="rack-head">
+  <div class="head-inner">
+    <a class="brand" href="./index.html" aria-label="moonvite home">
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/></svg>
+      <span class="brand-text"><span class="brand-name">moonvite</span><span class="brand-sub">scaffold · hmr · hash</span></span>
+    </a>
+    <nav class="rack-nav" aria-label="Site">
+      <a class="nav-key" href="./index.html">Home</a>
+      <a class="nav-key" href="./guide.html">Guide</a>
+      <a class="nav-key is-current" href="./api.html" aria-current="page">API</a>
+      <a class="nav-key" href="./playground.html">Playground</a>
+    </nav>
+    <div class="head-tools">
+      <a class="tool-key gh-link" href="https://github.com/moonbitstack/moonvite" aria-label="GitHub repository" title="GitHub repository"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+      <button class="tool-key" id="themeOpen" type="button" aria-expanded="false" aria-controls="themeDrawer" aria-label="Display panel">
+        <span class="led" aria-hidden="true"></span><span class="theme-readout">AUTO</span>
+      </button>
+    </div>
+  </div>
+  <div class="theme-drawer" id="themeDrawer" hidden>
+    <div class="drawer-inner">
+      <div class="drawer-block">
+        <span class="micro">DISPLAY MODE</span>
+        <div class="mode-switch" role="group" aria-label="Display mode">
+          <button type="button" class="mode-key" data-mode="system">AUTO</button>
+          <button type="button" class="mode-key" data-mode="light">LIGHT</button>
+          <button type="button" class="mode-key" data-mode="dark">DARK</button>
+          <button type="button" class="mode-key" data-mode="scheduled">SCHED</button>
+        </div>
+      </div>
+      <div class="drawer-block">
+        <label class="micro" for="tzInput">IANA TIME ZONE · SCHED USES 07:00–19:00</label>
+        <input class="field" id="tzInput" type="text" list="tzList" autocomplete="off" spellcheck="false" placeholder="Asia/Tokyo">
+        <datalist id="tzList">
+          <option value="UTC"></option>
+          <option value="Asia/Tokyo"></option>
+          <option value="Asia/Shanghai"></option>
+          <option value="Europe/London"></option>
+          <option value="Europe/Berlin"></option>
+          <option value="America/New_York"></option>
+          <option value="America/Los_Angeles"></option>
+        </datalist>
+        <span class="tz-msg" id="tzMsg" role="status"></span>
+      </div>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="api-layout">
+  <aside class="api-side scroll" aria-label="API navigation">
+    <div class="side-filter">
+      <label class="micro" for="apiFilter">FILTER ITEMS</label>
+      <input class="field" id="apiFilter" type="search" placeholder="Filter by name…" autocomplete="off" spellcheck="false">
+      <span class="micro"><span id="apiCount" data-total="71">71</span> items</span>
+    </div>
+    <nav aria-label="Packages">
+      <a class="pkg-link" href="#pkg-moonvite">moonvite<span>24</span></a>
+<div class="side-group"><span class="micro">moonvite</span><a class="side-item" href="#moonvite-build-bundle">build_bundle</a><a class="side-item" href="#moonvite-cli-spec">cli_spec</a><a class="side-item" href="#moonvite-crc32-hex">crc32_hex</a><a class="side-item" href="#moonvite-decode-ws-frame">decode_ws_frame</a><a class="side-item" href="#moonvite-default-options">default_options</a><a class="side-item" href="#moonvite-diff-snapshots">diff_snapshots</a><a class="side-item" href="#moonvite-encode-utf8">encode_utf8</a><a class="side-item" href="#moonvite-hashed-filename">hashed_filename</a><a class="side-item" href="#moonvite-rewrite-html">rewrite_html</a><a class="side-item" href="#moonvite-scaffold-project">scaffold_project</a><a class="side-item" href="#moonvite-snapshot-fs">snapshot_fs</a><a class="side-item" href="#moonvite-asset">Asset</a><a class="side-item" href="#moonvite-bundlemanifest">BundleManifest</a><a class="side-item" href="#moonvite-bundleoptions">BundleOptions</a><a class="side-item" href="#moonvite-bundleoutput">BundleOutput</a><a class="side-item" href="#moonvite-devserver">DevServer</a><a class="side-item" href="#moonvite-emittedfile">EmittedFile</a><a class="side-item" href="#moonvite-hmrevent">HmrEvent</a><a class="side-item" href="#moonvite-manifestentry">ManifestEntry</a><a class="side-item" href="#moonvite-projectconfig">ProjectConfig</a><a class="side-item" href="#moonvite-scaffoldfile">ScaffoldFile</a><a class="side-item" href="#moonvite-target">Target</a><a class="side-item" href="#moonvite-templatekind">TemplateKind</a><a class="side-item" href="#moonvite-viteplugin">VitePlugin</a></div>
+<a class="pkg-link" href="#pkg-moonvite-cli">moonvite/cli<span>12</span></a>
+<div class="side-group"><span class="micro">moonvite/cli</span><a class="side-item" href="#cli-cli-spec">cli_spec</a><a class="side-item" href="#cli-scaffold-project">scaffold_project</a><a class="side-item" href="#cli-refused">Refused</a><a class="side-item" href="#cli-show-for-refused">impl Show for Refused</a><a class="side-item" href="#cli-projectconfig">ProjectConfig</a><a class="side-item" href="#cli-projectconfig-new">ProjectConfig::new</a><a class="side-item" href="#cli-projectconfig-parse-toml">ProjectConfig::parse_toml</a><a class="side-item" href="#cli-scaffoldfile">ScaffoldFile</a><a class="side-item" href="#cli-target">Target</a><a class="side-item" href="#cli-target-as-str">Target::as_str</a><a class="side-item" href="#cli-templatekind">TemplateKind</a><a class="side-item" href="#cli-templatekind-as-str">TemplateKind::as_str</a></div>
+<a class="pkg-link" href="#pkg-moonvite-dev">moonvite/dev<span>14</span></a>
+<div class="side-group"><span class="micro">moonvite/dev</span><a class="side-item" href="#dev-decode-ws-frame">decode_ws_frame</a><a class="side-item" href="#dev-diff-snapshots">diff_snapshots</a><a class="side-item" href="#dev-snapshot-fs">snapshot_fs</a><a class="side-item" href="#dev-refused">Refused</a><a class="side-item" href="#dev-show-for-refused">impl Show for Refused</a><a class="side-item" href="#dev-devserver">DevServer</a><a class="side-item" href="#dev-devserver-bump-version">DevServer::bump_version</a><a class="side-item" href="#dev-devserver-handle-request">DevServer::handle_request</a><a class="side-item" href="#dev-devserver-new">DevServer::new</a><a class="side-item" href="#dev-devserver-to-asgi">DevServer::to_asgi</a><a class="side-item" href="#dev-hmrevent">HmrEvent</a><a class="side-item" href="#dev-hmrevent-to-json-string">HmrEvent::to_json_string</a><a class="side-item" href="#dev-hmrevent-to-ws-frame">HmrEvent::to_ws_frame</a><a class="side-item" href="#dev-viteplugin">VitePlugin</a></div>
+<a class="pkg-link" href="#pkg-moonvite-bundle">moonvite/bundle<span>16</span></a>
+<div class="side-group"><span class="micro">moonvite/bundle</span><a class="side-item" href="#bundle-build-bundle">build_bundle</a><a class="side-item" href="#bundle-crc32-hex">crc32_hex</a><a class="side-item" href="#bundle-default-options">default_options</a><a class="side-item" href="#bundle-encode-utf8">encode_utf8</a><a class="side-item" href="#bundle-hashed-filename">hashed_filename</a><a class="side-item" href="#bundle-rewrite-html">rewrite_html</a><a class="side-item" href="#bundle-refused">Refused</a><a class="side-item" href="#bundle-show-for-refused">impl Show for Refused</a><a class="side-item" href="#bundle-asset">Asset</a><a class="side-item" href="#bundle-asset-new">Asset::new</a><a class="side-item" href="#bundle-bundlemanifest">BundleManifest</a><a class="side-item" href="#bundle-bundlemanifest-to-json-string">BundleManifest::to_json_string</a><a class="side-item" href="#bundle-bundleoptions">BundleOptions</a><a class="side-item" href="#bundle-bundleoutput">BundleOutput</a><a class="side-item" href="#bundle-emittedfile">EmittedFile</a><a class="side-item" href="#bundle-manifestentry">ManifestEntry</a></div>
+<a class="pkg-link" href="#pkg-moonvite-laws">moonvite/laws<span>5</span></a>
+<div class="side-group"><span class="micro">moonvite/laws</span><a class="side-item" href="#laws-law-gzip-size-non-negative">law_gzip_size_non_negative</a><a class="side-item" href="#laws-law-hash-hex-len-non-negative">law_hash_hex_len_non_negative</a><a class="side-item" href="#laws-law-hmr-version-monotonic">law_hmr_version_monotonic</a><a class="side-item" href="#laws-law-manifest-count-bounded">law_manifest_count_bounded</a><a class="side-item" href="#laws-law-path-depth-non-negative">law_path_depth_non_negative</a></div>
+<a class="pkg-link" href="#pkg-moonvite-cmd-mvite">moonvite/cmd/mvite<span>0</span></a>
+
+    </nav>
+  </aside>
+
+  <div class="api-main">
+    <header class="api-mast">
+      <p class="eyebrow"><span class="eyebrow-key">API REFERENCE</span>generated from pkg.generated.mbti</p>
+      <h1>Every name,<br>on the panel.</h1>
+      <p>This page is generated from each package's <code>pkg.generated.mbti</code> and the <code>///</code> comments above the declarations. Every public type, function, value, error, trait and impl emitted by the compiler appears below.</p>
+      <div class="api-meta-row">
+        <span class="meta-chip">version <b data-src="version">0.1.1</b></span>
+        <span class="meta-chip"><b>6</b> packages</span>
+        <span class="meta-chip"><b>71</b> public items</span>
+        <span class="meta-chip">9 structs · 3 enums · 3 errors · 37 functions · 2 values · 1 traits · 3 impls · 13 re-exports</span>
+      </div>
+    </header>
+
+    <section class="api-package" id="pkg-moonvite">
+<header class="pkg-head"><span class="pkg-index">01</span><h2>moonbitstack/moonvite</h2><span class="pkg-source">24 items</span></header>
+<p class="pkg-desc">Facade package for moonvite: re-exports the cli, dev and bundle packages.</p>
+<div class="api-section-label">Values</div>
+<div class="api-list">
+<article class="api-item" id="moonvite-build-bundle" data-search="moonbitstack/moonvite build_bundle pub fn build_bundle(ArrayView[@bundle.Asset], options? : @bundle.BundleOptions) -&gt; @bundle.BundleOutput raise @bundle.Refused Build a deterministic content-hashed bundle and JSON manifest."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonvite-build-bundle</span></div><pre class="api-sig scroll"><code>pub fn build_bundle(ArrayView[@bundle.Asset], options? : @bundle.BundleOptions) -&gt; @bundle.BundleOutput raise @bundle.Refused</code></pre><div class="api-doc"><p>Build a deterministic content-hashed bundle and JSON manifest.</p></div></article>
+<article class="api-item" id="moonvite-cli-spec" data-search="moonbitstack/moonvite cli_spec pub fn cli_spec() -&gt; @mooncli.Spec Declarative `mooncli` specification for the `mvite` command with the
+`new`, `dev`, `build`, and `preview` subcommands."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonvite-cli-spec</span></div><pre class="api-sig scroll"><code>pub fn cli_spec() -&gt; @mooncli.Spec</code></pre><div class="api-doc"><p>Declarative <code>mooncli</code> specification for the <code>mvite</code> command with the <code>new</code>, <code>dev</code>, <code>build</code>, and <code>preview</code> subcommands.</p></div></article>
+<article class="api-item" id="moonvite-crc32-hex" data-search="moonbitstack/moonvite crc32_hex pub fn crc32_hex(BytesView) -&gt; String CRC-32 checksum of `data` as eight lowercase hexadecimal digits, matching
+`zlib.crc32` in Python."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonvite-crc32-hex</span></div><pre class="api-sig scroll"><code>pub fn crc32_hex(BytesView) -&gt; String</code></pre><div class="api-doc"><p>CRC-32 checksum of <code>data</code> as eight lowercase hexadecimal digits, matching <code>zlib.crc32</code> in Python.</p></div></article>
+<article class="api-item" id="moonvite-decode-ws-frame" data-search="moonbitstack/moonvite decode_ws_frame pub fn decode_ws_frame(BytesView, client? : Bool) -&gt; (String, Int32)? raise @dev.Refused Decodes one WebSocket frame and returns its UTF-8 text plus the number of
+bytes consumed, or `None` when the buffer does not yet hold a full frame."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonvite-decode-ws-frame</span></div><pre class="api-sig scroll"><code>pub fn decode_ws_frame(BytesView, client? : Bool) -&gt; (String, Int32)? raise @dev.Refused</code></pre><div class="api-doc"><p>Decodes one WebSocket frame and returns its UTF-8 text plus the number of bytes consumed, or <code>None</code> when the buffer does not yet hold a full frame.</p></div></article>
+<article class="api-item" id="moonvite-default-options" data-search="moonbitstack/moonvite default_options pub let default_options : @bundle.BundleOptions Default options: root base URL, include everything, skip source maps and
+dotfiles, and pre-compress with gzip."><div class="api-item-head"><span class="api-kind k-let">let</span><span class="api-anchor">#moonvite-default-options</span></div><pre class="api-sig scroll"><code>pub let default_options : @bundle.BundleOptions</code></pre><div class="api-doc"><p>Default options: root base URL, include everything, skip source maps and dotfiles, and pre-compress with gzip.</p></div></article>
+<article class="api-item" id="moonvite-diff-snapshots" data-search="moonbitstack/moonvite diff_snapshots pub fn diff_snapshots(Map[String, String], Map[String, String]) -&gt; Array[String] Returns the entry names that were added, changed, or removed between two
+snapshots."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonvite-diff-snapshots</span></div><pre class="api-sig scroll"><code>pub fn diff_snapshots(Map[String, String], Map[String, String]) -&gt; Array[String]</code></pre><div class="api-doc"><p>Returns the entry names that were added, changed, or removed between two snapshots.</p></div></article>
+<article class="api-item" id="moonvite-encode-utf8" data-search="moonbitstack/moonvite encode_utf8 pub fn encode_utf8(String) -&gt; Bytes UTF-8 encodes a string into bytes for hashing or bundling."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonvite-encode-utf8</span></div><pre class="api-sig scroll"><code>pub fn encode_utf8(String) -&gt; Bytes</code></pre><div class="api-doc"><p>UTF-8 encodes a string into bytes for hashing or bundling.</p></div></article>
+<article class="api-item" id="moonvite-hashed-filename" data-search="moonbitstack/moonvite hashed_filename pub fn hashed_filename(String, String) -&gt; String Inserts `.\{hex}` before the extension of `path`; paths without an
+extension receive the hash as a suffix instead."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonvite-hashed-filename</span></div><pre class="api-sig scroll"><code>pub fn hashed_filename(String, String) -&gt; String</code></pre><div class="api-doc"><p>Inserts <code>.\{hex}</code> before the extension of <code>path</code>; paths without an extension receive the hash as a suffix instead.</p></div></article>
+<article class="api-item" id="moonvite-rewrite-html" data-search="moonbitstack/moonvite rewrite_html pub fn rewrite_html(String, @bundle.BundleManifest) -&gt; String raise @bundle.Refused Rewrite HTML entry script/style references using a built `BundleManifest`
+via `moonpug`; `{{ assets[&#x27;path&#x27;] }}` expands to the base URL plus hashed
+filename."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonvite-rewrite-html</span></div><pre class="api-sig scroll"><code>pub fn rewrite_html(String, @bundle.BundleManifest) -&gt; String raise @bundle.Refused</code></pre><div class="api-doc"><p>Rewrite HTML entry script/style references using a built <code>BundleManifest</code> via <code>moonpug</code>; <code>{{ assets[&#x27;path&#x27;] }}</code> expands to the base URL plus hashed filename.</p></div></article>
+<article class="api-item" id="moonvite-scaffold-project" data-search="moonbitstack/moonvite scaffold_project pub fn scaffold_project(@cli.ProjectConfig) -&gt; Array[@cli.ScaffoldFile] raise @cli.Refused Generates `moon.mod`, `index.html` (rendered through `moonpug`), and
+`src/main.mbt` for the selected template."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonvite-scaffold-project</span></div><pre class="api-sig scroll"><code>pub fn scaffold_project(@cli.ProjectConfig) -&gt; Array[@cli.ScaffoldFile] raise @cli.Refused</code></pre><div class="api-doc"><p>Generates <code>moon.mod</code>, <code>index.html</code> (rendered through <code>moonpug</code>), and <code>src/main.mbt</code> for the selected template.</p></div></article>
+<article class="api-item" id="moonvite-snapshot-fs" data-search="moonbitstack/moonvite snapshot_fs pub fn snapshot_fs(&amp;@vfs.Fs, String, ignore_globs? : Array[String]) -&gt; Map[String, String] raise @dev.Refused Walks `root` in `fs` and returns a map from entry name to the CRC-32 hex
+fingerprint of its contents, skipping names matched by `ignore_globs`."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#moonvite-snapshot-fs</span></div><pre class="api-sig scroll"><code>pub fn snapshot_fs(&amp;@vfs.Fs, String, ignore_globs? : Array[String]) -&gt; Map[String, String] raise @dev.Refused</code></pre><div class="api-doc"><p>Walks <code>root</code> in <code>fs</code> and returns a map from entry name to the CRC-32 hex fingerprint of its contents, skipping names matched by <code>ignore_globs</code>.</p></div></article>
+</div>
+<div class="api-section-label">Type aliases</div>
+<div class="api-list">
+<article class="api-item" id="moonvite-asset" data-search="moonbitstack/moonvite Asset pub using @bundle {type Asset} An input file to be hashed, emitted, and listed in the bundle manifest."><div class="api-item-head"><span class="api-kind k-reexport">re-export</span><span class="api-anchor">#moonvite-asset</span></div><pre class="api-sig scroll"><code>pub using @bundle {type Asset}</code></pre><div class="api-doc"><p>An input file to be hashed, emitted, and listed in the bundle manifest.</p></div></article>
+<article class="api-item" id="moonvite-bundlemanifest" data-search="moonbitstack/moonvite BundleManifest pub using @bundle {type BundleManifest} Deterministic map from source paths to their hashed outputs."><div class="api-item-head"><span class="api-kind k-reexport">re-export</span><span class="api-anchor">#moonvite-bundlemanifest</span></div><pre class="api-sig scroll"><code>pub using @bundle {type BundleManifest}</code></pre><div class="api-doc"><p>Deterministic map from source paths to their hashed outputs.</p></div></article>
+<article class="api-item" id="moonvite-bundleoptions" data-search="moonbitstack/moonvite BundleOptions pub using @bundle {type BundleOptions} Options controlling filtering, naming, and pre-compression."><div class="api-item-head"><span class="api-kind k-reexport">re-export</span><span class="api-anchor">#moonvite-bundleoptions</span></div><pre class="api-sig scroll"><code>pub using @bundle {type BundleOptions}</code></pre><div class="api-doc"><p>Options controlling filtering, naming, and pre-compression.</p></div></article>
+<article class="api-item" id="moonvite-bundleoutput" data-search="moonbitstack/moonvite BundleOutput pub using @bundle {type BundleOutput} Result of a bundle build: emitted files plus their manifest."><div class="api-item-head"><span class="api-kind k-reexport">re-export</span><span class="api-anchor">#moonvite-bundleoutput</span></div><pre class="api-sig scroll"><code>pub using @bundle {type BundleOutput}</code></pre><div class="api-doc"><p>Result of a bundle build: emitted files plus their manifest.</p></div></article>
+<article class="api-item" id="moonvite-devserver" data-search="moonbitstack/moonvite DevServer pub using @dev {type DevServer} Static development server with plugin hooks, path jailing and HMR status."><div class="api-item-head"><span class="api-kind k-reexport">re-export</span><span class="api-anchor">#moonvite-devserver</span></div><pre class="api-sig scroll"><code>pub using @dev {type DevServer}</code></pre><div class="api-doc"><p>Static development server with plugin hooks, path jailing and HMR status.</p></div></article>
+<article class="api-item" id="moonvite-emittedfile" data-search="moonbitstack/moonvite EmittedFile pub using @bundle {type EmittedFile} A file ready to be written to the output directory."><div class="api-item-head"><span class="api-kind k-reexport">re-export</span><span class="api-anchor">#moonvite-emittedfile</span></div><pre class="api-sig scroll"><code>pub using @bundle {type EmittedFile}</code></pre><div class="api-doc"><p>A file ready to be written to the output directory.</p></div></article>
+<article class="api-item" id="moonvite-hmrevent" data-search="moonbitstack/moonvite HmrEvent pub using @dev {type HmrEvent} Hot module replacement event pushed over the dev server WebSocket."><div class="api-item-head"><span class="api-kind k-reexport">re-export</span><span class="api-anchor">#moonvite-hmrevent</span></div><pre class="api-sig scroll"><code>pub using @dev {type HmrEvent}</code></pre><div class="api-doc"><p>Hot module replacement event pushed over the dev server WebSocket.</p></div></article>
+<article class="api-item" id="moonvite-manifestentry" data-search="moonbitstack/moonvite ManifestEntry pub using @bundle {type ManifestEntry} One emitted asset in the bundle manifest."><div class="api-item-head"><span class="api-kind k-reexport">re-export</span><span class="api-anchor">#moonvite-manifestentry</span></div><pre class="api-sig scroll"><code>pub using @bundle {type ManifestEntry}</code></pre><div class="api-doc"><p>One emitted asset in the bundle manifest.</p></div></article>
+<article class="api-item" id="moonvite-projectconfig" data-search="moonbitstack/moonvite ProjectConfig pub using @cli {type ProjectConfig} Project settings read from `mvite.toml` or built programmatically."><div class="api-item-head"><span class="api-kind k-reexport">re-export</span><span class="api-anchor">#moonvite-projectconfig</span></div><pre class="api-sig scroll"><code>pub using @cli {type ProjectConfig}</code></pre><div class="api-doc"><p>Project settings read from <code>mvite.toml</code> or built programmatically.</p></div></article>
+<article class="api-item" id="moonvite-scaffoldfile" data-search="moonbitstack/moonvite ScaffoldFile pub using @cli {type ScaffoldFile} A generated file: its relative path and full text contents."><div class="api-item-head"><span class="api-kind k-reexport">re-export</span><span class="api-anchor">#moonvite-scaffoldfile</span></div><pre class="api-sig scroll"><code>pub using @cli {type ScaffoldFile}</code></pre><div class="api-doc"><p>A generated file: its relative path and full text contents.</p></div></article>
+<article class="api-item" id="moonvite-target" data-search="moonbitstack/moonvite Target pub using @cli {type Target} MoonBit compilation target configured for the project."><div class="api-item-head"><span class="api-kind k-reexport">re-export</span><span class="api-anchor">#moonvite-target</span></div><pre class="api-sig scroll"><code>pub using @cli {type Target}</code></pre><div class="api-doc"><p>MoonBit compilation target configured for the project.</p></div></article>
+<article class="api-item" id="moonvite-templatekind" data-search="moonbitstack/moonvite TemplateKind pub using @cli {type TemplateKind} Built-in project templates rendered by `scaffold_project`."><div class="api-item-head"><span class="api-kind k-reexport">re-export</span><span class="api-anchor">#moonvite-templatekind</span></div><pre class="api-sig scroll"><code>pub using @cli {type TemplateKind}</code></pre><div class="api-doc"><p>Built-in project templates rendered by <code>scaffold_project</code>.</p></div></article>
+<article class="api-item" id="moonvite-viteplugin" data-search="moonbitstack/moonvite VitePlugin pub using @dev {trait VitePlugin} Open plugin contract for custom asset resolution and transform hooks."><div class="api-item-head"><span class="api-kind k-reexport">re-export</span><span class="api-anchor">#moonvite-viteplugin</span></div><pre class="api-sig scroll"><code>pub using @dev {trait VitePlugin}</code></pre><div class="api-doc"><p>Open plugin contract for custom asset resolution and transform hooks.</p></div></article>
+</div>
+</section>
+<section class="api-package" id="pkg-moonvite-cli">
+<header class="pkg-head"><span class="pkg-index">02</span><h2>moonbitstack/moonvite/cli</h2><span class="pkg-source">12 items</span></header>
+<p class="pkg-desc">Project configuration, template scaffolding and the mvite command spec.</p>
+<div class="api-section-label">Values</div>
+<div class="api-list">
+<article class="api-item" id="cli-cli-spec" data-search="moonbitstack/moonvite/cli cli_spec pub fn cli_spec() -&gt; @mooncli.Spec Declarative `mooncli` specification for the `mvite` command with the
+`new`, `dev`, `build`, and `preview` subcommands."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#cli-cli-spec</span></div><pre class="api-sig scroll"><code>pub fn cli_spec() -&gt; @mooncli.Spec</code></pre><div class="api-doc"><p>Declarative <code>mooncli</code> specification for the <code>mvite</code> command with the <code>new</code>, <code>dev</code>, <code>build</code>, and <code>preview</code> subcommands.</p></div></article>
+<article class="api-item" id="cli-scaffold-project" data-search="moonbitstack/moonvite/cli scaffold_project pub fn scaffold_project(ProjectConfig) -&gt; Array[ScaffoldFile] raise Refused Generates `moon.mod`, `index.html` (rendered through `moonpug`), and
+`src/main.mbt` for the selected template."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#cli-scaffold-project</span></div><pre class="api-sig scroll"><code>pub fn scaffold_project(ProjectConfig) -&gt; Array[ScaffoldFile] raise Refused</code></pre><div class="api-doc"><p>Generates <code>moon.mod</code>, <code>index.html</code> (rendered through <code>moonpug</code>), and <code>src/main.mbt</code> for the selected template.</p></div></article>
+</div>
+<div class="api-section-label">Errors</div>
+<div class="api-list">
+<article class="api-item" id="cli-refused" data-search="moonbitstack/moonvite/cli Refused pub(all) suberror Refused {
+  Config(String)
+  Version(String)
+  Template(String)
+} Error raised when project configuration, MoonBit version constraints, or
+scaffold templates are invalid. Config Config(String) The TOML document is malformed or missing required fields. Version Version(String) The toolchain version does not satisfy `moon_range`, or the range is
+itself invalid. Template Template(String) A template failed to render through `moonpug`."><div class="api-item-head"><span class="api-kind k-err">error</span><span class="api-anchor">#cli-refused</span></div><pre class="api-sig scroll"><code>pub(all) suberror Refused {
+  Config(String)
+  Version(String)
+  Template(String)
+}</code></pre><div class="api-doc"><p>Error raised when project configuration, MoonBit version constraints, or scaffold templates are invalid.</p><div class="api-members"><div class="api-member"><code>Config(String)</code><span>The TOML document is malformed or missing required fields.</span></div><div class="api-member"><code>Version(String)</code><span>The toolchain version does not satisfy <code>moon_range</code>, or the range is
+itself invalid.</span></div><div class="api-member"><code>Template(String)</code><span>A template failed to render through <code>moonpug</code>.</span></div></div></div></article>
+<article class="api-item" id="cli-show-for-refused" data-search="moonbitstack/moonvite/cli Show for Refused pub impl Show for Refused Formats the error variants as `Refused::Variant(message)` text."><div class="api-item-head"><span class="api-kind k-impl">impl</span><span class="api-anchor">#cli-show-for-refused</span></div><pre class="api-sig scroll"><code>pub impl Show for Refused</code></pre><div class="api-doc"><p>Formats the error variants as <code>Refused::Variant(message)</code> text.</p></div></article>
+</div>
+<div class="api-section-label">Types and methods</div>
+<div class="api-list">
+<article class="api-item" id="cli-projectconfig" data-search="moonbitstack/moonvite/cli ProjectConfig pub(all) struct ProjectConfig {
+  name : String
+  template : TemplateKind
+  target : Target
+  moon_range : String
+  port : Int32
+  base_url : String
+} Project settings read from `mvite.toml` or built programmatically. name name : String Project name written into `moon.mod` and the page title. template template : TemplateKind Template used for the generated entry point and HTML shell. target target : Target Compilation target recorded in the config. moon_range moon_range : String SemVer range the local MoonBit toolchain must satisfy. port port : Int32 Dev server port; defaults to 5173. base_url base_url : String Public base URL used for generated asset references."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#cli-projectconfig</span></div><pre class="api-sig scroll"><code>pub(all) struct ProjectConfig {
+  name : String
+  template : TemplateKind
+  target : Target
+  moon_range : String
+  port : Int32
+  base_url : String
+}</code></pre><div class="api-doc"><p>Project settings read from <code>mvite.toml</code> or built programmatically.</p><div class="api-members"><div class="api-member"><code>name : String</code><span>Project name written into <code>moon.mod</code> and the page title.</span></div><div class="api-member"><code>template : TemplateKind</code><span>Template used for the generated entry point and HTML shell.</span></div><div class="api-member"><code>target : Target</code><span>Compilation target recorded in the config.</span></div><div class="api-member"><code>moon_range : String</code><span>SemVer range the local MoonBit toolchain must satisfy.</span></div><div class="api-member"><code>port : Int32</code><span>Dev server port; defaults to 5173.</span></div><div class="api-member"><code>base_url : String</code><span>Public base URL used for generated asset references.</span></div></div></div></article>
+<article class="api-item" id="cli-projectconfig-new" data-search="moonbitstack/moonvite/cli ProjectConfig::new pub fn ProjectConfig::new(String, template? : TemplateKind, target? : Target, moon_range? : String, port? : Int32, base_url? : String) -&gt; Self Builds a configuration with per-field defaults."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#cli-projectconfig-new</span></div><pre class="api-sig scroll"><code>pub fn ProjectConfig::new(String, template? : TemplateKind, target? : Target, moon_range? : String, port? : Int32, base_url? : String) -&gt; Self</code></pre><div class="api-doc"><p>Builds a configuration with per-field defaults.</p></div></article>
+<article class="api-item" id="cli-projectconfig-parse-toml" data-search="moonbitstack/moonvite/cli ProjectConfig::parse_toml pub fn ProjectConfig::parse_toml(String, moon_version? : String) -&gt; Self raise Refused Parses a `mvite.toml` document through `moonconf` and checks the local
+toolchain version against `moon_range` through `moonsver`."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#cli-projectconfig-parse-toml</span></div><pre class="api-sig scroll"><code>pub fn ProjectConfig::parse_toml(String, moon_version? : String) -&gt; Self raise Refused</code></pre><div class="api-doc"><p>Parses a <code>mvite.toml</code> document through <code>moonconf</code> and checks the local toolchain version against <code>moon_range</code> through <code>moonsver</code>.</p></div></article>
+<article class="api-item" id="cli-scaffoldfile" data-search="moonbitstack/moonvite/cli ScaffoldFile pub(all) struct ScaffoldFile {
+  path : String
+  content : String
+} A generated file: its relative path and full text contents. path path : String Path relative to the new project root. content content : String Complete file contents."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#cli-scaffoldfile</span></div><pre class="api-sig scroll"><code>pub(all) struct ScaffoldFile {
+  path : String
+  content : String
+}</code></pre><div class="api-doc"><p>A generated file: its relative path and full text contents.</p><div class="api-members"><div class="api-member"><code>path : String</code><span>Path relative to the new project root.</span></div><div class="api-member"><code>content : String</code><span>Complete file contents.</span></div></div></div></article>
+<article class="api-item" id="cli-target" data-search="moonbitstack/moonvite/cli Target pub(all) enum Target {
+  Js
+  Wasm
+  WasmGc
+  Native
+} MoonBit compilation target configured for the project. Js Js JavaScript backend. Wasm Wasm Linear-memory WebAssembly backend. WasmGc WasmGc Garbage-collected WebAssembly backend. Native Native Native backend."><div class="api-item-head"><span class="api-kind k-type">enum</span><span class="api-anchor">#cli-target</span></div><pre class="api-sig scroll"><code>pub(all) enum Target {
+  Js
+  Wasm
+  WasmGc
+  Native
+}</code></pre><div class="api-doc"><p>MoonBit compilation target configured for the project.</p><div class="api-members"><div class="api-member"><code>Js</code><span>JavaScript backend.</span></div><div class="api-member"><code>Wasm</code><span>Linear-memory WebAssembly backend.</span></div><div class="api-member"><code>WasmGc</code><span>Garbage-collected WebAssembly backend.</span></div><div class="api-member"><code>Native</code><span>Native backend.</span></div></div></div></article>
+<article class="api-item" id="cli-target-as-str" data-search="moonbitstack/moonvite/cli Target::as_str pub fn Target::as_str(Self) -&gt; String Lowercase target name matching `moon` target flags."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#cli-target-as-str</span></div><pre class="api-sig scroll"><code>pub fn Target::as_str(Self) -&gt; String</code></pre><div class="api-doc"><p>Lowercase target name matching <code>moon</code> target flags.</p></div></article>
+<article class="api-item" id="cli-templatekind" data-search="moonbitstack/moonvite/cli TemplateKind pub(all) enum TemplateKind {
+  Etui
+  EguiCanvas
+  EguiHtml
+  Blank
+} Built-in project templates rendered by `scaffold_project`. Etui Etui Terminal UI application on `moonetui`. EguiCanvas EguiCanvas Canvas application on `moonegui`. EguiHtml EguiHtml DOM application on `moonegui`. Blank Blank Empty project with a single greeting entry point."><div class="api-item-head"><span class="api-kind k-type">enum</span><span class="api-anchor">#cli-templatekind</span></div><pre class="api-sig scroll"><code>pub(all) enum TemplateKind {
+  Etui
+  EguiCanvas
+  EguiHtml
+  Blank
+}</code></pre><div class="api-doc"><p>Built-in project templates rendered by <code>scaffold_project</code>.</p><div class="api-members"><div class="api-member"><code>Etui</code><span>Terminal UI application on <code>moonetui</code>.</span></div><div class="api-member"><code>EguiCanvas</code><span>Canvas application on <code>moonegui</code>.</span></div><div class="api-member"><code>EguiHtml</code><span>DOM application on <code>moonegui</code>.</span></div><div class="api-member"><code>Blank</code><span>Empty project with a single greeting entry point.</span></div></div></div></article>
+<article class="api-item" id="cli-templatekind-as-str" data-search="moonbitstack/moonvite/cli TemplateKind::as_str pub fn TemplateKind::as_str(Self) -&gt; String Lowercase template slug used in manifests and generated HTML."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#cli-templatekind-as-str</span></div><pre class="api-sig scroll"><code>pub fn TemplateKind::as_str(Self) -&gt; String</code></pre><div class="api-doc"><p>Lowercase template slug used in manifests and generated HTML.</p></div></article>
+</div>
+</section>
+<section class="api-package" id="pkg-moonvite-dev">
+<header class="pkg-head"><span class="pkg-index">03</span><h2>moonbitstack/moonvite/dev</h2><span class="pkg-source">14 items</span></header>
+<p class="pkg-desc">Jailed static dev server, filesystem snapshots, plugins and HMR frames.</p>
+<div class="api-section-label">Values</div>
+<div class="api-list">
+<article class="api-item" id="dev-decode-ws-frame" data-search="moonbitstack/moonvite/dev decode_ws_frame pub fn decode_ws_frame(BytesView, client? : Bool) -&gt; (String, Int32)? raise Refused Decodes one WebSocket frame and returns its UTF-8 text plus the number of
+bytes consumed, or `None` when the buffer does not yet hold a full frame."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#dev-decode-ws-frame</span></div><pre class="api-sig scroll"><code>pub fn decode_ws_frame(BytesView, client? : Bool) -&gt; (String, Int32)? raise Refused</code></pre><div class="api-doc"><p>Decodes one WebSocket frame and returns its UTF-8 text plus the number of bytes consumed, or <code>None</code> when the buffer does not yet hold a full frame.</p></div></article>
+<article class="api-item" id="dev-diff-snapshots" data-search="moonbitstack/moonvite/dev diff_snapshots pub fn diff_snapshots(Map[String, String], Map[String, String]) -&gt; Array[String] Returns the entry names that were added, changed, or removed between two
+snapshots."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#dev-diff-snapshots</span></div><pre class="api-sig scroll"><code>pub fn diff_snapshots(Map[String, String], Map[String, String]) -&gt; Array[String]</code></pre><div class="api-doc"><p>Returns the entry names that were added, changed, or removed between two snapshots.</p></div></article>
+<article class="api-item" id="dev-snapshot-fs" data-search="moonbitstack/moonvite/dev snapshot_fs pub fn snapshot_fs(&amp;@vfs.Fs, String, ignore_globs? : Array[String]) -&gt; Map[String, String] raise Refused Walks `root` in `fs` and returns a map from entry name to the CRC-32 hex
+fingerprint of its contents, skipping names matched by `ignore_globs`."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#dev-snapshot-fs</span></div><pre class="api-sig scroll"><code>pub fn snapshot_fs(&amp;@vfs.Fs, String, ignore_globs? : Array[String]) -&gt; Map[String, String] raise Refused</code></pre><div class="api-doc"><p>Walks <code>root</code> in <code>fs</code> and returns a map from entry name to the CRC-32 hex fingerprint of its contents, skipping names matched by <code>ignore_globs</code>.</p></div></article>
+</div>
+<div class="api-section-label">Errors</div>
+<div class="api-list">
+<article class="api-item" id="dev-refused" data-search="moonbitstack/moonvite/dev Refused pub(all) suberror Refused {
+  PathViolation(String)
+  FsError(String)
+  WsError(String)
+} Error raised by the dev server, filesystem snapshots, or WebSocket frames. PathViolation PathViolation(String) A path or glob failed the jail or pattern check. FsError FsError(String) A virtual filesystem operation failed. WsError WsError(String) A WebSocket frame could not be encoded or decoded."><div class="api-item-head"><span class="api-kind k-err">error</span><span class="api-anchor">#dev-refused</span></div><pre class="api-sig scroll"><code>pub(all) suberror Refused {
+  PathViolation(String)
+  FsError(String)
+  WsError(String)
+}</code></pre><div class="api-doc"><p>Error raised by the dev server, filesystem snapshots, or WebSocket frames.</p><div class="api-members"><div class="api-member"><code>PathViolation(String)</code><span>A path or glob failed the jail or pattern check.</span></div><div class="api-member"><code>FsError(String)</code><span>A virtual filesystem operation failed.</span></div><div class="api-member"><code>WsError(String)</code><span>A WebSocket frame could not be encoded or decoded.</span></div></div></div></article>
+<article class="api-item" id="dev-show-for-refused" data-search="moonbitstack/moonvite/dev Show for Refused pub impl Show for Refused Formats the error variants as `Refused::Variant(message)` text."><div class="api-item-head"><span class="api-kind k-impl">impl</span><span class="api-anchor">#dev-show-for-refused</span></div><pre class="api-sig scroll"><code>pub impl Show for Refused</code></pre><div class="api-doc"><p>Formats the error variants as <code>Refused::Variant(message)</code> text.</p></div></article>
+</div>
+<div class="api-section-label">Types and methods</div>
+<div class="api-list">
+<article class="api-item" id="dev-devserver" data-search="moonbitstack/moonvite/dev DevServer pub struct DevServer {
+  root : String
+  fs : &amp;@vfs.Fs
+  plugins : Array[&amp;VitePlugin]
+  mut version : Int32
+  index_html : String
+} Static development server with plugin hooks, path jailing and HMR status. root root : String  fs fs : &amp;@vfs.Fs  plugins plugins : Array[&amp;VitePlugin]  version version : Int32  index_html index_html : String "><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#dev-devserver</span></div><pre class="api-sig scroll"><code>pub struct DevServer {
+  root : String
+  fs : &amp;@vfs.Fs
+  plugins : Array[&amp;VitePlugin]
+  mut version : Int32
+  index_html : String
+}</code></pre><div class="api-doc"><p>Static development server with plugin hooks, path jailing and HMR status.</p><div class="api-members"><div class="api-member"><code>root : String</code><span></span></div><div class="api-member"><code>fs : &amp;@vfs.Fs</code><span></span></div><div class="api-member"><code>plugins : Array[&amp;VitePlugin]</code><span></span></div><div class="api-member"><code>version : Int32</code><span></span></div><div class="api-member"><code>index_html : String</code><span></span></div></div></div></article>
+<article class="api-item" id="dev-devserver-bump-version" data-search="moonbitstack/moonvite/dev DevServer::bump_version pub fn DevServer::bump_version(Self) -&gt; Int32 Increments and returns the build version broadcast in HMR events."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#dev-devserver-bump-version</span></div><pre class="api-sig scroll"><code>pub fn DevServer::bump_version(Self) -&gt; Int32</code></pre><div class="api-doc"><p>Increments and returns the build version broadcast in HMR events.</p></div></article>
+<article class="api-item" id="dev-devserver-handle-request" data-search="moonbitstack/moonvite/dev DevServer::handle_request pub fn DevServer::handle_request(Self, @http.Request) -&gt; @http.Response Handles a plain HTTP request: `/` and `/index.html` return `index_html`,
+`/__mvite_hmr` returns the current `Connected` event, and other paths are
+resolved through plugins, jailed under `root`, transformed, and served."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#dev-devserver-handle-request</span></div><pre class="api-sig scroll"><code>pub fn DevServer::handle_request(Self, @http.Request) -&gt; @http.Response</code></pre><div class="api-doc"><p>Handles a plain HTTP request: <code>/</code> and <code>/index.html</code> return <code>index_html</code>, <code>/__mvite_hmr</code> returns the current <code>Connected</code> event, and other paths are resolved through plugins, jailed under <code>root</code>, transformed, and served.</p></div></article>
+<article class="api-item" id="dev-devserver-new" data-search="moonbitstack/moonvite/dev DevServer::new pub fn DevServer::new(String, &amp;@vfs.Fs, index_html? : String, plugins? : Array[&amp;VitePlugin]) -&gt; Self Creates a dev server rooted at `root` over `fs`; every request path is
+jailed under `root` before it is read."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#dev-devserver-new</span></div><pre class="api-sig scroll"><code>pub fn DevServer::new(String, &amp;@vfs.Fs, index_html? : String, plugins? : Array[&amp;VitePlugin]) -&gt; Self</code></pre><div class="api-doc"><p>Creates a dev server rooted at <code>root</code> over <code>fs</code>; every request path is jailed under <code>root</code> before it is read.</p></div></article>
+<article class="api-item" id="dev-devserver-to-asgi" data-search="moonbitstack/moonvite/dev DevServer::to_asgi pub fn DevServer::to_asgi(Self) -&gt; async (@spec.Scope, async () -&gt; @spec.Event, async (@spec.Event) -&gt; Unit) -&gt; Unit Adapts the request handler to an ASGI application through `moonasgi` so
+`mooncat` or any ASGI host can serve it."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#dev-devserver-to-asgi</span></div><pre class="api-sig scroll"><code>pub fn DevServer::to_asgi(Self) -&gt; async (@spec.Scope, async () -&gt; @spec.Event, async (@spec.Event) -&gt; Unit) -&gt; Unit</code></pre><div class="api-doc"><p>Adapts the request handler to an ASGI application through <code>moonasgi</code> so <code>mooncat</code> or any ASGI host can serve it.</p></div></article>
+<article class="api-item" id="dev-hmrevent" data-search="moonbitstack/moonvite/dev HmrEvent pub(all) enum HmrEvent {
+  Connected(version~ : Int32)
+  FullReload(version~ : Int32)
+  ModuleUpdate(path~ : String, version~ : Int32)
+  BuildError(message~ : String, version~ : Int32)
+} Hot module replacement event pushed over the dev server WebSocket. Connected Connected(version~ : Int32) Sent when a client connects; carries the current build version. FullReload FullReload(version~ : Int32) Send a full page reload; carries the current build version. ModuleUpdate ModuleUpdate(path~ : String, version~ : Int32) Replace one module; `path` is the module path and `version` the build. BuildError BuildError(message~ : String, version~ : Int32) Report a build failure; carries the message and build version."><div class="api-item-head"><span class="api-kind k-type">enum</span><span class="api-anchor">#dev-hmrevent</span></div><pre class="api-sig scroll"><code>pub(all) enum HmrEvent {
+  Connected(version~ : Int32)
+  FullReload(version~ : Int32)
+  ModuleUpdate(path~ : String, version~ : Int32)
+  BuildError(message~ : String, version~ : Int32)
+}</code></pre><div class="api-doc"><p>Hot module replacement event pushed over the dev server WebSocket.</p><div class="api-members"><div class="api-member"><code>Connected(version~ : Int32)</code><span>Sent when a client connects; carries the current build version.</span></div><div class="api-member"><code>FullReload(version~ : Int32)</code><span>Send a full page reload; carries the current build version.</span></div><div class="api-member"><code>ModuleUpdate(path~ : String, version~ : Int32)</code><span>Replace one module; <code>path</code> is the module path and <code>version</code> the build.</span></div><div class="api-member"><code>BuildError(message~ : String, version~ : Int32)</code><span>Report a build failure; carries the message and build version.</span></div></div></div></article>
+<article class="api-item" id="dev-hmrevent-to-json-string" data-search="moonbitstack/moonvite/dev HmrEvent::to_json_string pub fn HmrEvent::to_json_string(Self) -&gt; String Serialises the event as compact JSON."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#dev-hmrevent-to-json-string</span></div><pre class="api-sig scroll"><code>pub fn HmrEvent::to_json_string(Self) -&gt; String</code></pre><div class="api-doc"><p>Serialises the event as compact JSON.</p></div></article>
+<article class="api-item" id="dev-hmrevent-to-ws-frame" data-search="moonbitstack/moonvite/dev HmrEvent::to_ws_frame pub fn HmrEvent::to_ws_frame(Self) -&gt; Bytes Encodes the event as an unmasked RFC 6455 text frame ready to send from a
+server WebSocket connection."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#dev-hmrevent-to-ws-frame</span></div><pre class="api-sig scroll"><code>pub fn HmrEvent::to_ws_frame(Self) -&gt; Bytes</code></pre><div class="api-doc"><p>Encodes the event as an unmasked RFC 6455 text frame ready to send from a server WebSocket connection.</p></div></article>
+</div>
+<div class="api-section-label">Traits</div>
+<div class="api-list">
+<article class="api-item" id="dev-viteplugin" data-search="moonbitstack/moonvite/dev VitePlugin pub(open) trait VitePlugin {
+  fn name(Self) -&gt; String
+  fn resolve_id(Self, String) -&gt; String?
+  fn transform(Self, String, String) -&gt; String?
+} Open plugin contract for custom asset resolution and transform hooks. name fn name(Self) -&gt; String Unique plugin name. resolve_id fn resolve_id(Self, String) -&gt; String? Map a requested path to another path, or return `None` to leave it as is. transform fn transform(Self, String, String) -&gt; String? Transform file contents before they are sent, or return `None` to leave
+them unchanged."><div class="api-item-head"><span class="api-kind k-type">trait</span><span class="api-anchor">#dev-viteplugin</span></div><pre class="api-sig scroll"><code>pub(open) trait VitePlugin {
+  fn name(Self) -&gt; String
+  fn resolve_id(Self, String) -&gt; String?
+  fn transform(Self, String, String) -&gt; String?
+}</code></pre><div class="api-doc"><p>Open plugin contract for custom asset resolution and transform hooks.</p><div class="api-members"><div class="api-member"><code>fn name(Self) -&gt; String</code><span>Unique plugin name.</span></div><div class="api-member"><code>fn resolve_id(Self, String) -&gt; String?</code><span>Map a requested path to another path, or return <code>None</code> to leave it as is.</span></div><div class="api-member"><code>fn transform(Self, String, String) -&gt; String?</code><span>Transform file contents before they are sent, or return <code>None</code> to leave
+them unchanged.</span></div></div></div></article>
+</div>
+</section>
+<section class="api-package" id="pkg-moonvite-bundle">
+<header class="pkg-head"><span class="pkg-index">04</span><h2>moonbitstack/moonvite/bundle</h2><span class="pkg-source">16 items</span></header>
+<p class="pkg-desc">Content-hashed bundling, gzip pre-compression and manifest HTML rewriting.</p>
+<div class="api-section-label">Values</div>
+<div class="api-list">
+<article class="api-item" id="bundle-build-bundle" data-search="moonbitstack/moonvite/bundle build_bundle pub fn build_bundle(ArrayView[Asset], options? : BundleOptions) -&gt; BundleOutput raise Refused Build a deterministic content-hashed bundle and JSON manifest."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#bundle-build-bundle</span></div><pre class="api-sig scroll"><code>pub fn build_bundle(ArrayView[Asset], options? : BundleOptions) -&gt; BundleOutput raise Refused</code></pre><div class="api-doc"><p>Build a deterministic content-hashed bundle and JSON manifest.</p></div></article>
+<article class="api-item" id="bundle-crc32-hex" data-search="moonbitstack/moonvite/bundle crc32_hex pub fn crc32_hex(BytesView) -&gt; String CRC-32 checksum of `data` as eight lowercase hexadecimal digits, matching
+`zlib.crc32` in Python."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#bundle-crc32-hex</span></div><pre class="api-sig scroll"><code>pub fn crc32_hex(BytesView) -&gt; String</code></pre><div class="api-doc"><p>CRC-32 checksum of <code>data</code> as eight lowercase hexadecimal digits, matching <code>zlib.crc32</code> in Python.</p></div></article>
+<article class="api-item" id="bundle-default-options" data-search="moonbitstack/moonvite/bundle default_options pub let default_options : BundleOptions Default options: root base URL, include everything, skip source maps and
+dotfiles, and pre-compress with gzip."><div class="api-item-head"><span class="api-kind k-let">let</span><span class="api-anchor">#bundle-default-options</span></div><pre class="api-sig scroll"><code>pub let default_options : BundleOptions</code></pre><div class="api-doc"><p>Default options: root base URL, include everything, skip source maps and dotfiles, and pre-compress with gzip.</p></div></article>
+<article class="api-item" id="bundle-encode-utf8" data-search="moonbitstack/moonvite/bundle encode_utf8 pub fn encode_utf8(String) -&gt; Bytes UTF-8 encodes a string into bytes for hashing or bundling."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#bundle-encode-utf8</span></div><pre class="api-sig scroll"><code>pub fn encode_utf8(String) -&gt; Bytes</code></pre><div class="api-doc"><p>UTF-8 encodes a string into bytes for hashing or bundling.</p></div></article>
+<article class="api-item" id="bundle-hashed-filename" data-search="moonbitstack/moonvite/bundle hashed_filename pub fn hashed_filename(String, String) -&gt; String Inserts `.\{hex}` before the extension of `path`; paths without an
+extension receive the hash as a suffix instead."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#bundle-hashed-filename</span></div><pre class="api-sig scroll"><code>pub fn hashed_filename(String, String) -&gt; String</code></pre><div class="api-doc"><p>Inserts <code>.\{hex}</code> before the extension of <code>path</code>; paths without an extension receive the hash as a suffix instead.</p></div></article>
+<article class="api-item" id="bundle-rewrite-html" data-search="moonbitstack/moonvite/bundle rewrite_html pub fn rewrite_html(String, BundleManifest) -&gt; String raise Refused Rewrite HTML entry script/style references using a built `BundleManifest`
+via `moonpug`; `{{ assets[&#x27;path&#x27;] }}` expands to the base URL plus hashed
+filename."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#bundle-rewrite-html</span></div><pre class="api-sig scroll"><code>pub fn rewrite_html(String, BundleManifest) -&gt; String raise Refused</code></pre><div class="api-doc"><p>Rewrite HTML entry script/style references using a built <code>BundleManifest</code> via <code>moonpug</code>; <code>{{ assets[&#x27;path&#x27;] }}</code> expands to the base URL plus hashed filename.</p></div></article>
+</div>
+<div class="api-section-label">Errors</div>
+<div class="api-list">
+<article class="api-item" id="bundle-refused" data-search="moonbitstack/moonvite/bundle Refused pub(all) suberror Refused {
+  Empty(String)
+  Glob(String)
+  Template(String)
+} Error raised by the bundler when inputs or options are invalid. Empty Empty(String) The asset list was empty. Glob Glob(String) A glob pattern in the bundle options was rejected. Template Template(String) An HTML template failed to render through `moonpug`."><div class="api-item-head"><span class="api-kind k-err">error</span><span class="api-anchor">#bundle-refused</span></div><pre class="api-sig scroll"><code>pub(all) suberror Refused {
+  Empty(String)
+  Glob(String)
+  Template(String)
+}</code></pre><div class="api-doc"><p>Error raised by the bundler when inputs or options are invalid.</p><div class="api-members"><div class="api-member"><code>Empty(String)</code><span>The asset list was empty.</span></div><div class="api-member"><code>Glob(String)</code><span>A glob pattern in the bundle options was rejected.</span></div><div class="api-member"><code>Template(String)</code><span>An HTML template failed to render through <code>moonpug</code>.</span></div></div></div></article>
+<article class="api-item" id="bundle-show-for-refused" data-search="moonbitstack/moonvite/bundle Show for Refused pub impl Show for Refused Formats the error variants as `Refused::Variant(message)` text."><div class="api-item-head"><span class="api-kind k-impl">impl</span><span class="api-anchor">#bundle-show-for-refused</span></div><pre class="api-sig scroll"><code>pub impl Show for Refused</code></pre><div class="api-doc"><p>Formats the error variants as <code>Refused::Variant(message)</code> text.</p></div></article>
+</div>
+<div class="api-section-label">Types and methods</div>
+<div class="api-list">
+<article class="api-item" id="bundle-asset" data-search="moonbitstack/moonvite/bundle Asset pub(all) struct Asset {
+  path : String
+  content : Bytes
+  mime : String
+} An input file to be hashed, emitted, and listed in the bundle manifest. path path : String Logical source path used as the manifest key. content content : Bytes Raw bytes to hash, emit, and optionally gzip. mime mime : String Media type recorded for the asset; defaults to `application/octet-stream`."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#bundle-asset</span></div><pre class="api-sig scroll"><code>pub(all) struct Asset {
+  path : String
+  content : Bytes
+  mime : String
+}</code></pre><div class="api-doc"><p>An input file to be hashed, emitted, and listed in the bundle manifest.</p><div class="api-members"><div class="api-member"><code>path : String</code><span>Logical source path used as the manifest key.</span></div><div class="api-member"><code>content : Bytes</code><span>Raw bytes to hash, emit, and optionally gzip.</span></div><div class="api-member"><code>mime : String</code><span>Media type recorded for the asset; defaults to <code>application/octet-stream</code>.</span></div></div></div></article>
+<article class="api-item" id="bundle-asset-new" data-search="moonbitstack/moonvite/bundle Asset::new pub fn Asset::new(String, Bytes, mime? : String) -&gt; Self Constructs an asset with an optional media type."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#bundle-asset-new</span></div><pre class="api-sig scroll"><code>pub fn Asset::new(String, Bytes, mime? : String) -&gt; Self</code></pre><div class="api-doc"><p>Constructs an asset with an optional media type.</p></div></article>
+<article class="api-item" id="bundle-bundlemanifest" data-search="moonbitstack/moonvite/bundle BundleManifest pub(all) struct BundleManifest {
+  base_url : String
+  entries : Map[String, ManifestEntry]
+} Deterministic map from source paths to their hashed outputs. base_url base_url : String Base URL prefixed to emitted files when rewriting HTML. entries entries : Map[String, ManifestEntry] Manifest entries keyed by source path."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#bundle-bundlemanifest</span></div><pre class="api-sig scroll"><code>pub(all) struct BundleManifest {
+  base_url : String
+  entries : Map[String, ManifestEntry]
+}</code></pre><div class="api-doc"><p>Deterministic map from source paths to their hashed outputs.</p><div class="api-members"><div class="api-member"><code>base_url : String</code><span>Base URL prefixed to emitted files when rewriting HTML.</span></div><div class="api-member"><code>entries : Map[String, ManifestEntry]</code><span>Manifest entries keyed by source path.</span></div></div></div></article>
+<article class="api-item" id="bundle-bundlemanifest-to-json-string" data-search="moonbitstack/moonvite/bundle BundleManifest::to_json_string pub fn BundleManifest::to_json_string(Self) -&gt; String Serialises the manifest as compact JSON through `moonjson`."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#bundle-bundlemanifest-to-json-string</span></div><pre class="api-sig scroll"><code>pub fn BundleManifest::to_json_string(Self) -&gt; String</code></pre><div class="api-doc"><p>Serialises the manifest as compact JSON through <code>moonjson</code>.</p></div></article>
+<article class="api-item" id="bundle-bundleoptions" data-search="moonbitstack/moonvite/bundle BundleOptions pub(all) struct BundleOptions {
+  base_url : String
+  include_globs : Array[String]
+  ignore_globs : Array[String]
+  gzip : Bool
+} Options controlling filtering, naming, and pre-compression. base_url base_url : String Base URL placed in the manifest and used by `rewrite_html`. include_globs include_globs : Array[String] Glob patterns an asset must match to be included. ignore_globs ignore_globs : Array[String] Glob patterns that exclude an asset before the include check. gzip gzip : Bool Whether to pre-compress assets with gzip."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#bundle-bundleoptions</span></div><pre class="api-sig scroll"><code>pub(all) struct BundleOptions {
+  base_url : String
+  include_globs : Array[String]
+  ignore_globs : Array[String]
+  gzip : Bool
+}</code></pre><div class="api-doc"><p>Options controlling filtering, naming, and pre-compression.</p><div class="api-members"><div class="api-member"><code>base_url : String</code><span>Base URL placed in the manifest and used by <code>rewrite_html</code>.</span></div><div class="api-member"><code>include_globs : Array[String]</code><span>Glob patterns an asset must match to be included.</span></div><div class="api-member"><code>ignore_globs : Array[String]</code><span>Glob patterns that exclude an asset before the include check.</span></div><div class="api-member"><code>gzip : Bool</code><span>Whether to pre-compress assets with gzip.</span></div></div></div></article>
+<article class="api-item" id="bundle-bundleoutput" data-search="moonbitstack/moonvite/bundle BundleOutput pub(all) struct BundleOutput {
+  files : Array[EmittedFile]
+  manifest : BundleManifest
+} Result of a bundle build: emitted files plus their manifest. files files : Array[EmittedFile] Files emitted in input order. manifest manifest : BundleManifest Manifest describing every emitted file."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#bundle-bundleoutput</span></div><pre class="api-sig scroll"><code>pub(all) struct BundleOutput {
+  files : Array[EmittedFile]
+  manifest : BundleManifest
+}</code></pre><div class="api-doc"><p>Result of a bundle build: emitted files plus their manifest.</p><div class="api-members"><div class="api-member"><code>files : Array[EmittedFile]</code><span>Files emitted in input order.</span></div><div class="api-member"><code>manifest : BundleManifest</code><span>Manifest describing every emitted file.</span></div></div></div></article>
+<article class="api-item" id="bundle-emittedfile" data-search="moonbitstack/moonvite/bundle EmittedFile pub(all) struct EmittedFile {
+  path : String
+  content : Bytes
+  gzip_content : Bytes?
+} A file ready to be written to the output directory. path path : String Hashed output path. content content : Bytes Original asset bytes. gzip_content gzip_content : Bytes? Pre-compressed gzip bytes when gzip is enabled."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#bundle-emittedfile</span></div><pre class="api-sig scroll"><code>pub(all) struct EmittedFile {
+  path : String
+  content : Bytes
+  gzip_content : Bytes?
+}</code></pre><div class="api-doc"><p>A file ready to be written to the output directory.</p><div class="api-members"><div class="api-member"><code>path : String</code><span>Hashed output path.</span></div><div class="api-member"><code>content : Bytes</code><span>Original asset bytes.</span></div><div class="api-member"><code>gzip_content : Bytes?</code><span>Pre-compressed gzip bytes when gzip is enabled.</span></div></div></div></article>
+<article class="api-item" id="bundle-manifestentry" data-search="moonbitstack/moonvite/bundle ManifestEntry pub(all) struct ManifestEntry {
+  source : String
+  file : String
+  crc32_hex : String
+  bytes : Int32
+  gzip_bytes : Int32?
+} One emitted asset in the bundle manifest. source source : String Source path exactly as passed in. file file : String Content-hashed output filename relative to the base URL. crc32_hex crc32_hex : String Eight lowercase hexadecimal digits of the CRC-32 checksum. bytes bytes : Int32 Raw byte length of the asset. gzip_bytes gzip_bytes : Int32? Byte length of the gzip pre-compression, or none when gzip is disabled."><div class="api-item-head"><span class="api-kind k-type">struct</span><span class="api-anchor">#bundle-manifestentry</span></div><pre class="api-sig scroll"><code>pub(all) struct ManifestEntry {
+  source : String
+  file : String
+  crc32_hex : String
+  bytes : Int32
+  gzip_bytes : Int32?
+}</code></pre><div class="api-doc"><p>One emitted asset in the bundle manifest.</p><div class="api-members"><div class="api-member"><code>source : String</code><span>Source path exactly as passed in.</span></div><div class="api-member"><code>file : String</code><span>Content-hashed output filename relative to the base URL.</span></div><div class="api-member"><code>crc32_hex : String</code><span>Eight lowercase hexadecimal digits of the CRC-32 checksum.</span></div><div class="api-member"><code>bytes : Int32</code><span>Raw byte length of the asset.</span></div><div class="api-member"><code>gzip_bytes : Int32?</code><span>Byte length of the gzip pre-compression, or none when gzip is disabled.</span></div></div></div></article>
+</div>
+</section>
+<section class="api-package" id="pkg-moonvite-laws">
+<header class="pkg-head"><span class="pkg-index">05</span><h2>moonbitstack/moonvite/laws</h2><span class="pkg-source">5 items</span></header>
+<p class="pkg-desc">Formally proved invariants for hashing, manifests, HMR versions and paths.</p>
+<div class="api-section-label">Values</div>
+<div class="api-list">
+<article class="api-item" id="laws-law-gzip-size-non-negative" data-search="moonbitstack/moonvite/laws law_gzip_size_non_negative pub fn law_gzip_size_non_negative(Int32, Int32) -&gt; Bool Pre-compressed gzip byte length is non-negative."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#laws-law-gzip-size-non-negative</span></div><pre class="api-sig scroll"><code>pub fn law_gzip_size_non_negative(Int32, Int32) -&gt; Bool</code></pre><div class="api-doc"><p>Pre-compressed gzip byte length is non-negative.</p></div></article>
+<article class="api-item" id="laws-law-hash-hex-len-non-negative" data-search="moonbitstack/moonvite/laws law_hash_hex_len_non_negative pub fn law_hash_hex_len_non_negative(Int32) -&gt; Bool Hash hex string length is fixed at 8 characters."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#laws-law-hash-hex-len-non-negative</span></div><pre class="api-sig scroll"><code>pub fn law_hash_hex_len_non_negative(Int32) -&gt; Bool</code></pre><div class="api-doc"><p>Hash hex string length is fixed at 8 characters.</p></div></article>
+<article class="api-item" id="laws-law-hmr-version-monotonic" data-search="moonbitstack/moonvite/laws law_hmr_version_monotonic pub fn law_hmr_version_monotonic(Int32, Int32) -&gt; Bool HMR version monotonically increases on each rebuild."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#laws-law-hmr-version-monotonic</span></div><pre class="api-sig scroll"><code>pub fn law_hmr_version_monotonic(Int32, Int32) -&gt; Bool</code></pre><div class="api-doc"><p>HMR version monotonically increases on each rebuild.</p></div></article>
+<article class="api-item" id="laws-law-manifest-count-bounded" data-search="moonbitstack/moonvite/laws law_manifest_count_bounded pub fn law_manifest_count_bounded(Int32, Int32) -&gt; Bool Bundle manifest entry count cannot exceed input asset count."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#laws-law-manifest-count-bounded</span></div><pre class="api-sig scroll"><code>pub fn law_manifest_count_bounded(Int32, Int32) -&gt; Bool</code></pre><div class="api-doc"><p>Bundle manifest entry count cannot exceed input asset count.</p></div></article>
+<article class="api-item" id="laws-law-path-depth-non-negative" data-search="moonbitstack/moonvite/laws law_path_depth_non_negative pub fn law_path_depth_non_negative(Int32) -&gt; Bool Path segment depth is non-negative."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span class="api-anchor">#laws-law-path-depth-non-negative</span></div><pre class="api-sig scroll"><code>pub fn law_path_depth_non_negative(Int32) -&gt; Bool</code></pre><div class="api-doc"><p>Path segment depth is non-negative.</p></div></article>
+</div>
+</section>
+<section class="api-package" id="pkg-moonvite-cmd-mvite">
+<header class="pkg-head"><span class="pkg-index">06</span><h2>moonbitstack/moonvite/cmd/mvite</h2><span class="pkg-source">0 items</span></header>
+<p class="pkg-desc">Executable entry point for the mvite command.</p>
+<div class="api-list"><p class="api-empty">Executable package with no published declarations.</p></div>
+</section>
+
+    <p class="api-empty" id="apiEmpty" hidden>No public item matches that filter.</p>
+  </div>
+</div>
+</main>
+<footer class="rack-foot">
+  <div class="foot-tape" aria-hidden="true"></div>
+  <div class="foot-inner">
+    <div>
+      <a class="brand foot-brand" href="./index.html" aria-label="moonvite home">
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/></svg>
+        <span class="brand-text"><span class="brand-name">moonvite</span><span class="brand-sub">scaffold · hmr · hash</span></span>
+      </a>
+      <p class="foot-note">A multi-target frontend loop for MoonBit: scaffold a project, watch it rebuild, hash what changed, and push one WebSocket frame.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="./index.html">Home</a>
+      <a href="./guide.html">Guide</a>
+      <a href="./api.html">API</a>
+      <a href="./playground.html">Playground</a>
+      <a href="https://mooncakes.io/docs/moonbitstack/moonvite">mooncakes</a>
+      <a class="foot-gh" href="https://github.com/moonbitstack/moonvite">GitHub ↗</a>
+    </nav>
+    <div class="foot-meta">
+      <span>Apache-2.0 · moonbitstack/moonvite · v<span data-src="version">0.1.1</span></span>
+      <span>Repository: <a href="https://github.com/moonbitstack/moonvite">github.com/moonbitstack/moonvite</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
