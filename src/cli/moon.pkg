@@ -1,3 +1,4 @@
+// Project configuration, template scaffolding and the mvite command spec.
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",

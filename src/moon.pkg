@@ -1,3 +1,4 @@
+// Facade package for moonvite: re-exports the cli, dev and bundle packages.
 import {
   "moonbitstack/moonvite/bundle",
   "moonbitstack/moonvite/cli",

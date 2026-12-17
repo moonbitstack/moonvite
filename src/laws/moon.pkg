@@ -1,1 +1,2 @@
+// Formally proved invariants for hashing, manifests, HMR versions and paths.
 proof_enabled = true

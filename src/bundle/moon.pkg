@@ -1,3 +1,4 @@
+// Content-hashed bundling, gzip pre-compression and manifest HTML rewriting.
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/json",

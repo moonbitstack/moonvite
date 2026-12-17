@@ -1,12 +1,17 @@
 ///|
+/// Error raised by the dev server, filesystem snapshots, or WebSocket frames.
 #derive(Eq, @debug.Debug)
 pub(all) suberror Refused {
+  /// A path or glob failed the jail or pattern check.
   PathViolation(String)
+  /// A virtual filesystem operation failed.
   FsError(String)
+  /// A WebSocket frame could not be encoded or decoded.
   WsError(String)
 }
 
 ///|
+/// Formats the error variants as `Refused::Variant(message)` text.
 pub impl Show for Refused with fn output(self, logger) {
   match self {
     PathViolation(m) => logger.write_string("Refused::PathViolation(\{m})")
@@ -18,21 +23,31 @@ pub impl Show for Refused with fn output(self, logger) {
 ///|
 /// Open plugin contract for custom asset resolution and transform hooks.
 pub(open) trait VitePlugin {
+  /// Unique plugin name.
   fn name(Self) -> String
+  /// Map a requested path to another path, or return `None` to leave it as is.
   fn resolve_id(Self, String) -> String?
+  /// Transform file contents before they are sent, or return `None` to leave
+  /// them unchanged.
   fn transform(Self, String, String) -> String?
 }
 
 ///|
+/// Hot module replacement event pushed over the dev server WebSocket.
 #derive(Eq, @debug.Debug, @json.ToJson, @json.FromJson)
 pub(all) enum HmrEvent {
+  /// Sent when a client connects; carries the current build version.
   Connected(version~ : Int32)
+  /// Send a full page reload; carries the current build version.
   FullReload(version~ : Int32)
+  /// Replace one module; `path` is the module path and `version` the build.
   ModuleUpdate(path~ : String, version~ : Int32)
+  /// Report a build failure; carries the message and build version.
   BuildError(message~ : String, version~ : Int32)
 }
 
 ///|
+/// Serialises the event as compact JSON.
 pub fn HmrEvent::to_json_string(self : HmrEvent) -> String {
   match self {
     Connected(version~) => "{\"type\":\"connected\",\"version\":\{version}}"
@@ -45,6 +60,8 @@ pub fn HmrEvent::to_json_string(self : HmrEvent) -> String {
 }
 
 ///|
+/// Encodes the event as an unmasked RFC 6455 text frame ready to send from a
+/// server WebSocket connection.
 pub fn HmrEvent::to_ws_frame(self : HmrEvent) -> Bytes {
   let payload = @utf8.encode(self.to_json_string())
   let frame : @ws.Frame = { fin: true, opcode: @ws.Opcode::Text, payload, }
@@ -52,6 +69,8 @@ pub fn HmrEvent::to_ws_frame(self : HmrEvent) -> Bytes {
 }
 
 ///|
+/// Decodes one WebSocket frame and returns its UTF-8 text plus the number of
+/// bytes consumed, or `None` when the buffer does not yet hold a full frame.
 pub fn decode_ws_frame(
   bytes : BytesView,
   client~ : Bool = false,
@@ -71,6 +90,8 @@ pub fn decode_ws_frame(
 }
 
 ///|
+/// Walks `root` in `fs` and returns a map from entry name to the CRC-32 hex
+/// fingerprint of its contents, skipping names matched by `ignore_globs`.
 pub fn snapshot_fs(
   fs : &@vfs.Fs,
   root : String,
@@ -112,6 +133,8 @@ pub fn snapshot_fs(
 }
 
 ///|
+/// Returns the entry names that were added, changed, or removed between two
+/// snapshots.
 pub fn diff_snapshots(
   prev : Map[String, String],
   next : Map[String, String],
@@ -132,6 +155,7 @@ pub fn diff_snapshots(
 }
 
 ///|
+/// Static development server with plugin hooks, path jailing and HMR status.
 pub struct DevServer {
   root : String
   fs : &@vfs.Fs
@@ -141,6 +165,8 @@ pub struct DevServer {
 }
 
 ///|
+/// Creates a dev server rooted at `root` over `fs`; every request path is
+/// jailed under `root` before it is read.
 pub fn DevServer::new(
   root : String,
   fs : &@vfs.Fs,
@@ -151,6 +177,7 @@ pub fn DevServer::new(
 }
 
 ///|
+/// Increments and returns the build version broadcast in HMR events.
 pub fn DevServer::bump_version(self : DevServer) -> Int32 {
   self.version = self.version + 1
   self.version
@@ -174,6 +201,9 @@ fn guess_mime(path : String) -> String {
 }
 
 ///|
+/// Handles a plain HTTP request: `/` and `/index.html` return `index_html`,
+/// `/__mvite_hmr` returns the current `Connected` event, and other paths are
+/// resolved through plugins, jailed under `root`, transformed, and served.
 pub fn DevServer::handle_request(
   self : DevServer,
   req : @http.Request,
@@ -245,6 +275,8 @@ pub fn DevServer::handle_request(
 }
 
 ///|
+/// Adapts the request handler to an ASGI application through `moonasgi` so
+/// `mooncat` or any ASGI host can serve it.
 pub fn DevServer::to_asgi(
   self : DevServer,
 ) -> async (

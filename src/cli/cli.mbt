@@ -1,12 +1,19 @@
 ///|
+/// Error raised when project configuration, MoonBit version constraints, or
+/// scaffold templates are invalid.
 #derive(Eq, @debug.Debug)
 pub(all) suberror Refused {
+  /// The TOML document is malformed or missing required fields.
   Config(String)
+  /// The toolchain version does not satisfy `moon_range`, or the range is
+  /// itself invalid.
   Version(String)
+  /// A template failed to render through `moonpug`.
   Template(String)
 }
 
 ///|
+/// Formats the error variants as `Refused::Variant(message)` text.
 pub impl Show for Refused with fn output(self, logger) {
   match self {
     Config(m) => logger.write_string("Refused::Config(\{m})")
@@ -16,15 +23,21 @@ pub impl Show for Refused with fn output(self, logger) {
 }
 
 ///|
+/// Built-in project templates rendered by `scaffold_project`.
 #derive(Eq, @debug.Debug)
 pub(all) enum TemplateKind {
+  /// Terminal UI application on `moonetui`.
   Etui
+  /// Canvas application on `moonegui`.
   EguiCanvas
+  /// DOM application on `moonegui`.
   EguiHtml
+  /// Empty project with a single greeting entry point.
   Blank
 }
 
 ///|
+/// Lowercase template slug used in manifests and generated HTML.
 pub fn TemplateKind::as_str(self : TemplateKind) -> String {
   match self {
     Etui => "etui"
@@ -35,15 +48,21 @@ pub fn TemplateKind::as_str(self : TemplateKind) -> String {
 }
 
 ///|
+/// MoonBit compilation target configured for the project.
 #derive(Eq, @debug.Debug)
 pub(all) enum Target {
+  /// JavaScript backend.
   Js
+  /// Linear-memory WebAssembly backend.
   Wasm
+  /// Garbage-collected WebAssembly backend.
   WasmGc
+  /// Native backend.
   Native
 }
 
 ///|
+/// Lowercase target name matching `moon` target flags.
 pub fn Target::as_str(self : Target) -> String {
   match self {
     Js => "js"
@@ -54,17 +73,25 @@ pub fn Target::as_str(self : Target) -> String {
 }
 
 ///|
+/// Project settings read from `mvite.toml` or built programmatically.
 #derive(Eq, @debug.Debug)
 pub(all) struct ProjectConfig {
+  /// Project name written into `moon.mod` and the page title.
   name : String
+  /// Template used for the generated entry point and HTML shell.
   template : TemplateKind
+  /// Compilation target recorded in the config.
   target : Target
+  /// SemVer range the local MoonBit toolchain must satisfy.
   moon_range : String
+  /// Dev server port; defaults to 5173.
   port : Int32
+  /// Public base URL used for generated asset references.
   base_url : String
 }
 
 ///|
+/// Builds a configuration with per-field defaults.
 pub fn ProjectConfig::new(
   name : String,
   template~ : TemplateKind = Etui,
@@ -99,6 +126,8 @@ fn parse_target(s : String) -> Target raise Refused {
 }
 
 ///|
+/// Parses a `mvite.toml` document through `moonconf` and checks the local
+/// toolchain version against `moon_range` through `moonsver`.
 pub fn ProjectConfig::parse_toml(
   toml_str : String,
   moon_version~ : String = "0.8.0",
@@ -144,9 +173,12 @@ pub fn ProjectConfig::parse_toml(
 }
 
 ///|
+/// A generated file: its relative path and full text contents.
 #derive(Eq, @debug.Debug)
 pub(all) struct ScaffoldFile {
+  /// Path relative to the new project root.
   path : String
+  /// Complete file contents.
   content : String
 }
 
@@ -189,6 +221,8 @@ let index_html_template : String =
   #|
 
 ///|
+/// Generates `moon.mod`, `index.html` (rendered through `moonpug`), and
+/// `src/main.mbt` for the selected template.
 pub fn scaffold_project(
   cfg : ProjectConfig,
 ) -> Array[ScaffoldFile] raise Refused {
@@ -217,6 +251,8 @@ pub fn scaffold_project(
 }
 
 ///|
+/// Declarative `mooncli` specification for the `mvite` command with the
+/// `new`, `dev`, `build`, and `preview` subcommands.
 pub fn cli_spec() -> @mooncli.Spec {
   @mooncli.Spec::of(
     "mvite",

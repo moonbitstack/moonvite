@@ -1,3 +1,4 @@
+// Jailed static dev server, filesystem snapshots, plugins and HMR frames.
 import {
   "moonbitlang/core/debug",
   "moonbitlang/core/encoding/utf8",
@@ -11,3 +12,9 @@ import {
   "moonbitstack/moonnet/vfs",
   "moonbitstack/moonvite/bundle",
 }
+
+import {
+  "moonbitlang/core/encoding/utf8",
+  "moonbitstack/moonvite/bundle",
+  "moonbitstack/moonnet/vfs",
+} for "test"

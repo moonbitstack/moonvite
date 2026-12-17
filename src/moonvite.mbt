@@ -1,4 +1,6 @@
 ///|
+/// Facade re-exporting the `cli` configuration, scaffolding, target and
+/// template types plus the `cli_spec` command description.
 pub using @cli {
   cli_spec,
   scaffold_project,
@@ -9,6 +11,8 @@ pub using @cli {
 }
 
 ///|
+/// Facade re-exporting the `dev` server, plugin contract, filesystem snapshot
+/// helpers and HMR event types.
 pub using @dev {
   decode_ws_frame,
   diff_snapshots,
@@ -19,6 +23,8 @@ pub using @dev {
 }
 
 ///|
+/// Facade re-exporting the `bundle` pipeline: UTF-8 input, CRC-32 hashing,
+/// content-hashed names, bundle building and manifest-driven HTML rewriting.
 pub using @bundle {
   build_bundle,
   crc32_hex,

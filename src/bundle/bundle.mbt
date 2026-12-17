@@ -1,12 +1,17 @@
 ///|
+/// Error raised by the bundler when inputs or options are invalid.
 #derive(Eq, @debug.Debug)
 pub(all) suberror Refused {
+  /// The asset list was empty.
   Empty(String)
+  /// A glob pattern in the bundle options was rejected.
   Glob(String)
+  /// An HTML template failed to render through `moonpug`.
   Template(String)
 }
 
 ///|
+/// Formats the error variants as `Refused::Variant(message)` text.
 pub impl Show for Refused with fn output(self, logger) {
   match self {
     Empty(m) => logger.write_string("Refused::Empty(\{m})")
@@ -16,14 +21,19 @@ pub impl Show for Refused with fn output(self, logger) {
 }
 
 ///|
+/// An input file to be hashed, emitted, and listed in the bundle manifest.
 #derive(Eq, @debug.Debug)
 pub(all) struct Asset {
+  /// Logical source path used as the manifest key.
   path : String
+  /// Raw bytes to hash, emit, and optionally gzip.
   content : Bytes
+  /// Media type recorded for the asset; defaults to `application/octet-stream`.
   mime : String
 }
 
 ///|
+/// Constructs an asset with an optional media type.
 pub fn Asset::new(
   path : String,
   content : Bytes,
@@ -33,52 +43,76 @@ pub fn Asset::new(
 }
 
 ///|
+/// One emitted asset in the bundle manifest.
 #derive(Eq, @debug.Debug, @json.ToJson, @json.FromJson)
 pub(all) struct ManifestEntry {
+  /// Source path exactly as passed in.
   source : String
+  /// Content-hashed output filename relative to the base URL.
   file : String
+  /// Eight lowercase hexadecimal digits of the CRC-32 checksum.
   crc32_hex : String
+  /// Raw byte length of the asset.
   bytes : Int32
+  /// Byte length of the gzip pre-compression, or none when gzip is disabled.
   gzip_bytes : Int32?
 }
 
 ///|
+/// Deterministic map from source paths to their hashed outputs.
 #derive(Eq, @debug.Debug, @json.ToJson, @json.FromJson)
 pub(all) struct BundleManifest {
+  /// Base URL prefixed to emitted files when rewriting HTML.
   base_url : String
+  /// Manifest entries keyed by source path.
   entries : Map[String, ManifestEntry]
 }
 
 ///|
+/// Serialises the manifest as compact JSON through `moonjson`.
 pub fn BundleManifest::to_json_string(self : BundleManifest) -> String {
   @moonjson.dumps(@json.ToJson::to_json(self))
 }
 
 ///|
+/// A file ready to be written to the output directory.
 #derive(Eq, @debug.Debug)
 pub(all) struct EmittedFile {
+  /// Hashed output path.
   path : String
+  /// Original asset bytes.
   content : Bytes
+  /// Pre-compressed gzip bytes when gzip is enabled.
   gzip_content : Bytes?
 }
 
 ///|
+/// Result of a bundle build: emitted files plus their manifest.
 #derive(Eq, @debug.Debug)
 pub(all) struct BundleOutput {
+  /// Files emitted in input order.
   files : Array[EmittedFile]
+  /// Manifest describing every emitted file.
   manifest : BundleManifest
 }
 
 ///|
+/// Options controlling filtering, naming, and pre-compression.
 #derive(Eq, @debug.Debug)
 pub(all) struct BundleOptions {
+  /// Base URL placed in the manifest and used by `rewrite_html`.
   base_url : String
+  /// Glob patterns an asset must match to be included.
   include_globs : Array[String]
+  /// Glob patterns that exclude an asset before the include check.
   ignore_globs : Array[String]
+  /// Whether to pre-compress assets with gzip.
   gzip : Bool
 }
 
 ///|
+/// Default options: root base URL, include everything, skip source maps and
+/// dotfiles, and pre-compress with gzip.
 pub let default_options : BundleOptions = {
   base_url: "/",
   include_globs: ["**"],
@@ -87,6 +121,8 @@ pub let default_options : BundleOptions = {
 }
 
 ///|
+/// CRC-32 checksum of `data` as eight lowercase hexadecimal digits, matching
+/// `zlib.crc32` in Python.
 pub fn crc32_hex(data : BytesView) -> String {
   let v = @moonzip.crc32(data)
   let digits = "0123456789abcdef"
@@ -100,6 +136,8 @@ pub fn crc32_hex(data : BytesView) -> String {
 }
 
 ///|
+/// Inserts `.\{hex}` before the extension of `path`; paths without an
+/// extension receive the hash as a suffix instead.
 pub fn hashed_filename(path : String, hex : String) -> String {
   match path.rev_find(".") {
     Some(dot) => {
@@ -172,7 +210,9 @@ pub fn build_bundle(
 }
 
 ///|
-/// Rewrite HTML entry script/style references using a built BundleManifest via moonpug.
+/// Rewrite HTML entry script/style references using a built `BundleManifest`
+/// via `moonpug`; `{{ assets['path'] }}` expands to the base URL plus hashed
+/// filename.
 pub fn rewrite_html(
   template_html : String,
   manifest : BundleManifest,
@@ -190,6 +230,7 @@ pub fn rewrite_html(
 }
 
 ///|
+/// UTF-8 encodes a string into bytes for hashing or bundling.
 pub fn encode_utf8(s : String) -> Bytes {
   @utf8.encode(s)
 }
