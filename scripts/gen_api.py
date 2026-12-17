@@ -559,7 +559,7 @@ def main() -> int:
             f'<section class="api-package" id="{pkg_anchor}">\n'
             '<header class="pkg-head">'
             f'<span class="pkg-index">{pidx:02d}</span>'
-            f"<h2>{html.escape(pkg_name)}</h2>"
+            f"<h2>{html.escape(pkg_name).replace('/', '/<wbr>')}</h2>"
             f'<span class="pkg-source">{count} items</span>'
             "</header>\n"
             + (f'<p class="pkg-desc">{inline_doc(pkg_desc)}</p>\n' if pkg_desc else "")

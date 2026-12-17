@@ -240,6 +240,15 @@
     });
   }
 
+  var tzChips = document.querySelectorAll(".tz-chip");
+  for (var tc = 0; tc < tzChips.length; tc++) {
+    tzChips[tc].addEventListener("click", function (ev) {
+      if (!tzInput) return;
+      tzInput.value = ev.currentTarget.getAttribute("data-tz") || "UTC";
+      tzInput.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+  }
+
   document.addEventListener("click", function () {
     closeDrawer();
   });

@@ -476,6 +476,29 @@ button {
   outline-offset: 2px;
 }
 
+.tz-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tz-chip {
+  padding: 5px 8px 6px;
+  border: 0;
+  background: var(--bg-b);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+  clip-path: polygon(7% 0, 100% 8%, 93% 100%, 0 92%);
+}
+
+.tz-chip:hover {
+  background: var(--coral);
+  color: var(--on-bright);
+}
+
 .tz-msg {
   min-height: 1.1em;
   font-family: var(--font-mono);

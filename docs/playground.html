@@ -50,16 +50,16 @@
       </div>
       <div class="drawer-block">
         <label class="micro" for="tzInput">IANA TIME ZONE · SCHED USES 07:00–19:00</label>
-        <input class="field" id="tzInput" type="text" list="tzList" autocomplete="off" spellcheck="false" placeholder="Asia/Tokyo">
-        <datalist id="tzList">
-          <option value="UTC"></option>
-          <option value="Asia/Tokyo"></option>
-          <option value="Asia/Shanghai"></option>
-          <option value="Europe/London"></option>
-          <option value="Europe/Berlin"></option>
-          <option value="America/New_York"></option>
-          <option value="America/Los_Angeles"></option>
-        </datalist>
+        <input class="field" id="tzInput" type="text" autocomplete="off" spellcheck="false" placeholder="Asia/Tokyo">
+        <div class="tz-quick" role="group" aria-label="Quick time zones">
+          <button type="button" class="tz-chip" data-tz="UTC">UTC</button>
+          <button type="button" class="tz-chip" data-tz="Asia/Tokyo">Asia/Tokyo</button>
+          <button type="button" class="tz-chip" data-tz="Asia/Shanghai">Asia/Shanghai</button>
+          <button type="button" class="tz-chip" data-tz="Europe/London">Europe/London</button>
+          <button type="button" class="tz-chip" data-tz="Europe/Berlin">Europe/Berlin</button>
+          <button type="button" class="tz-chip" data-tz="America/New_York">America/New_York</button>
+          <button type="button" class="tz-chip" data-tz="America/Los_Angeles">America/Los_Angeles</button>
+        </div>
         <span class="tz-msg" id="tzMsg" role="status"></span>
       </div>
     </div>

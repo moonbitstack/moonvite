@@ -156,7 +156,7 @@ def main() -> int:
         check('id="themeDrawer"' in text, f"{name}: missing theme drawer")
         for mode in ("system", "light", "dark", "scheduled"):
             check(f'data-mode="{mode}"' in text, f"{name}: missing theme mode {mode}")
-        check('id="tzInput"' in text and 'list="tzList"' in text, f"{name}: missing IANA timezone field")
+        check('id="tzInput"' in text and 'class="tz-quick"' in text, f"{name}: missing IANA timezone field")
         check('id="tzMsg"' in text, f"{name}: missing timezone message")
         check("CHANGE-ME" not in text and "BODY_TOKEN" not in text and "Lorem ipsum" not in text, f"{name}: placeholder residue")
         check(not CJK.search(text), f"{name}: contains non-English CJK characters")
@@ -289,6 +289,7 @@ def main() -> int:
     check("navigator.languages" in js and '"zh"' in js and '"en"' in js, "site.js: missing first-visit language detection")
     check("apiFilter" in js, "site.js: missing API filter wiring")
     check("data-copy" in js, "site.js: missing copy key wiring")
+    check("tz-chip" in js, "site.js: missing quick timezone wiring")
 
     # 8. Logo + README.
     logo = read("docs/assets/logo.svg")

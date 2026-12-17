@@ -49,16 +49,16 @@
       </div>
       <div class="drawer-block">
         <label class="micro" for="tzInput">IANA TIME ZONE · SCHED USES 07:00–19:00</label>
-        <input class="field" id="tzInput" type="text" list="tzList" autocomplete="off" spellcheck="false" placeholder="Asia/Tokyo">
-        <datalist id="tzList">
-          <option value="UTC"></option>
-          <option value="Asia/Tokyo"></option>
-          <option value="Asia/Shanghai"></option>
-          <option value="Europe/London"></option>
-          <option value="Europe/Berlin"></option>
-          <option value="America/New_York"></option>
-          <option value="America/Los_Angeles"></option>
-        </datalist>
+        <input class="field" id="tzInput" type="text" autocomplete="off" spellcheck="false" placeholder="Asia/Tokyo">
+        <div class="tz-quick" role="group" aria-label="Quick time zones">
+          <button type="button" class="tz-chip" data-tz="UTC">UTC</button>
+          <button type="button" class="tz-chip" data-tz="Asia/Tokyo">Asia/Tokyo</button>
+          <button type="button" class="tz-chip" data-tz="Asia/Shanghai">Asia/Shanghai</button>
+          <button type="button" class="tz-chip" data-tz="Europe/London">Europe/London</button>
+          <button type="button" class="tz-chip" data-tz="Europe/Berlin">Europe/Berlin</button>
+          <button type="button" class="tz-chip" data-tz="America/New_York">America/New_York</button>
+          <button type="button" class="tz-chip" data-tz="America/Los_Angeles">America/Los_Angeles</button>
+        </div>
         <span class="tz-msg" id="tzMsg" role="status"></span>
       </div>
     </div>
@@ -102,7 +102,7 @@
     </header>
 
     <section class="api-package" id="pkg-moonvite">
-<header class="pkg-head"><span class="pkg-index">01</span><h2>moonbitstack/moonvite</h2><span class="pkg-source">24 items</span></header>
+<header class="pkg-head"><span class="pkg-index">01</span><h2>moonbitstack/<wbr>moonvite</h2><span class="pkg-source">24 items</span></header>
 <p class="pkg-desc">Facade package for moonvite: re-exports the cli, dev and bundle packages.</p>
 <div class="api-section-label">Values</div>
 <div class="api-list">
@@ -146,7 +146,7 @@ fingerprint of its contents, skipping names matched by `ignore_globs`."><div cla
 </div>
 </section>
 <section class="api-package" id="pkg-moonvite-cli">
-<header class="pkg-head"><span class="pkg-index">02</span><h2>moonbitstack/moonvite/cli</h2><span class="pkg-source">12 items</span></header>
+<header class="pkg-head"><span class="pkg-index">02</span><h2>moonbitstack/<wbr>moonvite/<wbr>cli</h2><span class="pkg-source">12 items</span></header>
 <p class="pkg-desc">Project configuration, template scaffolding and the mvite command spec.</p>
 <div class="api-section-label">Values</div>
 <div class="api-list">
@@ -225,7 +225,7 @@ toolchain version against `moon_range` through `moonsver`."><div class="api-item
 </div>
 </section>
 <section class="api-package" id="pkg-moonvite-dev">
-<header class="pkg-head"><span class="pkg-index">03</span><h2>moonbitstack/moonvite/dev</h2><span class="pkg-source">14 items</span></header>
+<header class="pkg-head"><span class="pkg-index">03</span><h2>moonbitstack/<wbr>moonvite/<wbr>dev</h2><span class="pkg-source">14 items</span></header>
 <p class="pkg-desc">Jailed static dev server, filesystem snapshots, plugins and HMR frames.</p>
 <div class="api-section-label">Values</div>
 <div class="api-list">
@@ -303,7 +303,7 @@ them unchanged.</span></div></div></div></article>
 </div>
 </section>
 <section class="api-package" id="pkg-moonvite-bundle">
-<header class="pkg-head"><span class="pkg-index">04</span><h2>moonbitstack/moonvite/bundle</h2><span class="pkg-source">16 items</span></header>
+<header class="pkg-head"><span class="pkg-index">04</span><h2>moonbitstack/<wbr>moonvite/<wbr>bundle</h2><span class="pkg-source">16 items</span></header>
 <p class="pkg-desc">Content-hashed bundling, gzip pre-compression and manifest HTML rewriting.</p>
 <div class="api-section-label">Values</div>
 <div class="api-list">
@@ -395,7 +395,7 @@ filename."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span
 </div>
 </section>
 <section class="api-package" id="pkg-moonvite-laws">
-<header class="pkg-head"><span class="pkg-index">05</span><h2>moonbitstack/moonvite/laws</h2><span class="pkg-source">5 items</span></header>
+<header class="pkg-head"><span class="pkg-index">05</span><h2>moonbitstack/<wbr>moonvite/<wbr>laws</h2><span class="pkg-source">5 items</span></header>
 <p class="pkg-desc">Formally proved invariants for hashing, manifests, HMR versions and paths.</p>
 <div class="api-section-label">Values</div>
 <div class="api-list">
@@ -407,7 +407,7 @@ filename."><div class="api-item-head"><span class="api-kind k-fn">fn</span><span
 </div>
 </section>
 <section class="api-package" id="pkg-moonvite-cmd-mvite">
-<header class="pkg-head"><span class="pkg-index">06</span><h2>moonbitstack/moonvite/cmd/mvite</h2><span class="pkg-source">0 items</span></header>
+<header class="pkg-head"><span class="pkg-index">06</span><h2>moonbitstack/<wbr>moonvite/<wbr>cmd/<wbr>mvite</h2><span class="pkg-source">0 items</span></header>
 <p class="pkg-desc">Executable entry point for the mvite command.</p>
 <div class="api-list"><p class="api-empty">Executable package with no published declarations.</p></div>
 </section>
