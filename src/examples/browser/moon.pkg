@@ -1,0 +1,11 @@
+// Site engine: compiled from MoonBit to a JavaScript foreign library for the
+// live multi-target module graph on docs/playground.html. Every hash, manifest,
+// diff, invalidation trace and HMR WebSocket frame in the page comes from the
+// library functions compiled here; the browser script only renders the JSON.
+pkgtype(kind: "foreign_library")
+
+supported_targets = "js"
+
+import {
+  "moonbitstack/moonvite",
+}
