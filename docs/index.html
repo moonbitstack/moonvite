@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>moonvite — edit, hash, reload</title>
-<meta name="description" content="moonvite is a multi-target frontend loop for MoonBit: scaffold projects, watch changes over a jailed HMR dev server, and emit content-hashed bundles for js, wasm, wasm-gc and native.">
-<meta name="theme-color" content="#f8f3e6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#090a0e" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%23FF5C3B' d='M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z'/%3E%3Cpath fill='%23D6FF4B' d='M93 21L58 68L80 68L64 111L111 56L86 56Z'/%3E%3C/svg%3E">
+<meta name="description" content="moonvite is a multi-target frontend scaffold for MoonBit: scaffold projects, watch changes over a jailed HMR dev server, and emit content-hashed bundles for js, wasm, wasm-gc and native.">
+<meta name="theme-color" content="#fbf6e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b10" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cg fill='%2314151a'%3E%3Cpath d='M20 12H108L114 18V26H14V18Z'/%3E%3Cpath d='M14 26H28V112H14Z'/%3E%3Cpath d='M100 26H114V112H100Z'/%3E%3Cpath d='M4 112H36L38 121H2Z'/%3E%3Cpath d='M92 112H124L126 121H90Z'/%3E%3Cpath d='M28 26H40L28 40Z'/%3E%3Cpath d='M87 26H93V47H87Z'/%3E%3C/g%3E%3Cpath fill='%23ff5a36' transform='translate(22 37) scale(.56)' d='M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z'/%3E%3Cpath fill='%23d2f24a' transform='translate(46 36) scale(.48)' d='M93 21L58 68L80 68L64 111L111 56L86 56Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap">
@@ -20,7 +20,7 @@
 <header class="rack-head">
   <div class="head-inner">
     <a class="brand" href="./index.html" aria-label="moonvite home">
-      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/></svg>
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><g class="mark-frame"><path d="M20 12H108L114 18V26H14V18Z"/><path d="M14 26H28V112H14Z"/><path d="M100 26H114V112H100Z"/><path d="M4 112H36L38 121H2Z"/><path d="M92 112H124L126 121H90Z"/><path d="M28 26H40L28 40Z"/><path d="M87 26H93V47H87Z"/></g><path class="mark-moon" transform="translate(22 37) scale(0.56)" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" transform="translate(46 36) scale(0.48)" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/><g class="mark-coupler"><path d="M15 13H27V25H15Z"/><path d="M101 13H113V25H101Z"/></g></svg>
       <span class="brand-text"><span class="brand-name">moonvite</span><span class="brand-sub">scaffold · hmr · hash</span></span>
     </a>
     <nav class="rack-nav" aria-label="Site">
@@ -66,52 +66,15 @@
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <svg class="hero-collage" viewBox="0 0 1440 920" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <pattern id="heroDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" class="hc-dots"/></pattern>
-      </defs>
-      <rect x="760" y="40" width="300" height="250" fill="url(#heroDots)"/>
-      <polygon class="hc-lime" points="1024,0 1440,0 1440,468 1310,536 1130,468 986,258"/>
-      <polygon class="hc-blue" points="1198,520 1440,430 1440,826 1248,920 1082,704"/>
-      <polygon class="hc-coral" points="0,706 250,626 420,760 334,920 0,920"/>
-      <polygon class="hc-paper" points="806,548 1006,492 1082,676 894,748 770,674"/>
-      <polygon class="hc-lime" points="568,712 700,676 744,776 640,836 552,798"/>
-      <path class="hc-cable" d="M640 760 C 760 700 860 620 980 600"/>
-      <path class="hc-cable-flow" d="M640 760 C 760 700 860 620 980 600"/>
-      <g class="hc-orbit-orbit">
-        <circle class="hc-orbit" cx="1010" cy="392" r="318"/>
-      </g>
-      <g transform="translate(846 156) scale(2.86)">
-        <path class="hc-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/>
-        <path class="hc-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/>
-      </g>
-      <g transform="translate(1308 206)">
-        <polygon class="hc-ink" points="-54,-24 44,-30 58,4 14,28 -48,20"/>
-        <text class="hc-tag-on-dark" x="-34" y="7">js</text>
-      </g>
-      <g transform="translate(716 214)">
-        <polygon class="hc-lime" points="-54,-22 44,-30 60,-2 30,26 -46,20"/>
-        <text class="hc-tag" x="-38" y="6">wasm</text>
-      </g>
-      <g transform="translate(796 690)">
-        <polygon class="hc-coral" points="-68,-22 54,-28 70,0 38,26 -60,20"/>
-        <text class="hc-tag" x="-54" y="6">wasm-gc</text>
-      </g>
-      <g transform="translate(1240 692)">
-        <polygon class="hc-paper" points="-56,-24 48,-28 64,4 16,26 -50,18"/>
-        <text class="hc-tag" x="-38" y="6">native</text>
-      </g>
-      <path class="hc-dash" d="M88 628 L 430 470 M 106 676 L 500 520"/>
-    </svg>
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-key">MOONBIT FRONTEND LOOP</span>js · wasm · wasm-gc · native</p>
+        <p class="eyebrow"><span class="eyebrow-key">MOONBIT FRONTEND SCAFFOLD</span>js · wasm · wasm-gc · native</p>
         <h1 class="hero-title" id="hero-title">
           <span class="title-row">Edit<span class="title-dot">.</span></span>
           <span class="title-row title-shift">Hash<span class="title-dot">.</span></span>
           <span class="title-row title-outline">Reload<span class="title-dot">.</span></span>
         </h1>
-        <p class="hero-lede">moonvite is the frontend loop for MoonBit. Scaffold a project from a <strong>mvite.toml</strong> line, fingerprint the tree with CRC-32, rebuild only what changed, and push the update as an RFC 6455 WebSocket frame to a jailed dev server. The same content-hashed bundler emits <strong>js</strong>, <strong>wasm</strong>, <strong>wasm-gc</strong> and <strong>native</strong> targets.</p>
+        <p class="hero-lede">moonvite raises a MoonBit frontend project from one <strong>mvite.toml</strong> line, fingerprints the tree with CRC-32, rebuilds only the shards that changed, and ships the update as a single RFC 6455 WebSocket frame. The same content-hashed bundler lands on <strong>js</strong>, <strong>wasm</strong>, <strong>wasm-gc</strong> and <strong>native</strong>.</p>
         <div class="hero-actions">
           <a class="shard-btn" href="./playground.html">Run the live loop<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h14M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
           <a class="shard-btn ghost" href="./guide.html">Read the 9-step guide</a>
@@ -122,28 +85,97 @@
           <button class="copy-key" type="button" data-copy="#installCmd">Copy</button>
         </div>
       </div>
-      <aside class="hero-board" aria-label="Package ledger at a glance">
-        <div class="board-card">
-          <div class="board-head">
-            <span class="micro">LIVE LEDGER · FROM SOURCE</span>
-            <span class="board-dot" aria-hidden="true"></span>
+      <div class="hero-stage">
+        <svg class="hero-collage" viewBox="0 0 600 560" role="img" aria-label="A lunar scaffold tower hoisting a lightning bolt, with js, wasm, wasm-gc and native tags hanging from its ledgers">
+      <defs>
+        <pattern id="haDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" class="ha-dots"/></pattern>
+      </defs>
+      <polygon class="ha-lime" points="470,0 596,0 600,92 578,146 522,128 486,58"/>
+      <polygon class="ha-blue" points="22,300 118,272 168,336 128,404 44,392 6,350"/>
+      <polygon class="ha-coral" points="468,470 596,436 600,560 512,560 444,520"/>
+      <rect x="46" y="42" width="196" height="126" fill="url(#haDots)"/>
+      <circle cx="428" cy="296" r="232" class="ha-dim"/>
+      <text class="ha-caption" x="34" y="36">FIG. 01 / LUNAR SCAFFOLD</text>
+      <path class="ha-ink" d="M34 46 H262 V50 H34 Z"/>
+      <path class="ha-coral" d="M34 46 H120 V50 H34 Z"/>
+      <path class="ha-dim" d="M306 70 H550 M306 64 V76 M428 64 V76 M550 64 V76"/>
+      <text class="ha-caption" x="292" y="88" text-anchor="end">THREE BAYS · 5.4 M</text>
+      <path class="ha-dim" d="M276 96 V490 M270 96 H282 M270 222 H282 M270 348 H282 M270 490 H282"/>
+      <text class="ha-caption" x="262" y="300" text-anchor="middle" transform="rotate(-90 262 300)">LIFT 3.2 M</text>
+      <path class="ha-coral" transform="translate(118 132) scale(2.05)" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/>
+      <g class="ha-line" stroke-width="5" opacity="0.8">
+        <path d="M318 112 L422 238"/>
+        <path d="M422 112 L318 238"/>
+        <path d="M434 238 L538 364"/>
+        <path d="M318 364 L422 490"/>
+        <path d="M422 364 L318 490"/>
+        <path d="M538 238 L434 364"/>
+      </g>
+      <g class="ha-ink">
+        <path d="M306 96 H318 V490 H306 Z"/>
+        <path d="M422 96 H434 V490 H422 Z"/>
+        <path d="M538 96 H550 V490 H538 Z"/>
+        <path d="M292 490 H332 L336 502 H288 Z"/>
+        <path d="M408 490 H448 L452 502 H404 Z"/>
+        <path d="M524 490 H564 L568 502 H520 Z"/>
+        <path d="M296 96 H560 V108 H296 Z"/>
+        <path d="M296 222 H560 V234 H296 Z"/>
+        <path d="M296 348 H560 V360 H296 Z"/>
+        <path d="M296 474 H560 V486 H296 Z"/>
+      </g>
+      <g class="ha-lime">
+        <path d="M300 98 H324 V122 H300 Z"/>
+        <path d="M416 98 H440 V122 H416 Z"/>
+        <path d="M532 98 H556 V122 H532 Z"/>
+        <path d="M300 470 H324 V494 H300 Z"/>
+        <path d="M416 470 H440 V494 H416 Z"/>
+        <path d="M532 470 H556 V494 H532 Z"/>
+      </g>
+      <circle cx="509" cy="106" r="14" class="ha-ink"/>
+      <circle cx="509" cy="106" r="5" class="ha-lime ha-beacon"/>
+      <g class="ha-swing">
+        <path class="ha-ink" d="M506 108 H512 V174 H506 Z"/>
+        <path class="ha-lime ha-cut" transform="translate(463 162) scale(0.5)" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/>
+      </g>
+      <path class="ha-ink" d="M361 108 H365 V132 H361 Z"/>
+      <polygon class="ha-tag-ink ha-cut" points="332,130 396,126 402,158 338,164"/>
+      <text class="ha-tag-text-inv" x="353" y="153">js</text>
+      <path class="ha-ink" d="M454 234 H458 V258 H454 Z"/>
+      <polygon class="ha-tag-lime ha-cut" points="414,258 492,254 498,288 420,294"/>
+      <text class="ha-tag-text" x="430" y="282">wasm</text>
+      <path class="ha-ink" d="M366 360 H370 V382 H366 Z"/>
+      <polygon class="ha-tag-coral ha-cut" points="316,382 420,378 426,412 322,418"/>
+      <text class="ha-tag-text" x="332" y="406" style="font-size:17px">wasm-gc</text>
+      <path class="ha-ink" d="M474 486 H478 V506 H474 Z"/>
+      <polygon class="ha-tag-paper" points="434,506 528,502 534,536 440,542"/>
+      <text class="ha-tag-text" x="452" y="529">native</text>
+      <path class="ha-dim" d="M40 532 H268"/>
+      <path class="ha-flow" d="M40 532 H268"/>
+      <path class="ha-ink" d="M40 524 V540 M268 524 V540"/>
+    </svg>
+        <aside class="hero-board" aria-label="Package ledger at a glance">
+          <div class="board-card plate">
+            <div class="board-head">
+              <span class="micro">SITE LEDGER · FROM SOURCE</span>
+              <span class="board-dot" aria-hidden="true"></span>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><span class="stat-num" data-src="version">0.1.1</span><span class="stat-label">module version</span></div>
+              <div class="stat"><span class="stat-num accent" data-src="packages">6</span><span class="stat-label">published packages</span></div>
+              <div class="stat"><span class="stat-num" data-src="targets">4</span><span class="stat-label">compile targets</span></div>
+              <div class="stat"><span class="stat-num" data-src="api_items">71</span><span class="stat-label">public API items</span></div>
+            </div>
+            <div class="board-chips">
+              <span class="chip lime">crc32</span>
+              <span class="chip">gzip</span>
+              <span class="chip coral">hmr</span>
+              <span class="chip">moonpug</span>
+              <span class="chip">moonconf</span>
+              <span class="chip">mooncli</span>
+            </div>
           </div>
-          <div class="stat-grid">
-            <div class="stat"><span class="stat-num" data-src="version">0.1.1</span><span class="stat-label">module version</span></div>
-            <div class="stat"><span class="stat-num accent" data-src="packages">6</span><span class="stat-label">published packages</span></div>
-            <div class="stat"><span class="stat-num" data-src="targets">4</span><span class="stat-label">compile targets</span></div>
-            <div class="stat"><span class="stat-num" data-src="api_items">71</span><span class="stat-label">public API items</span></div>
-          </div>
-          <div class="board-chips">
-            <span class="chip lime">crc32</span>
-            <span class="chip">gzip</span>
-            <span class="chip coral">hmr</span>
-            <span class="chip">moonpug</span>
-            <span class="chip">moonconf</span>
-            <span class="chip">mooncli</span>
-          </div>
-        </div>
-      </aside>
+        </aside>
+      </div>
     </div>
     <div class="tape" aria-hidden="true"><div class="tape-track"><span>SCAFFOLD</span><span>EDIT</span><span>SNAPSHOT</span><span>DIFF</span><span>REBUILD</span><span>FRAME</span><span>RELOAD</span><span>CRC-32</span><span>GZIP</span><span>FOUR TARGETS</span><span>SCAFFOLD</span><span>EDIT</span><span>SNAPSHOT</span><span>DIFF</span><span>REBUILD</span><span>FRAME</span><span>RELOAD</span><span>CRC-32</span><span>GZIP</span><span>FOUR TARGETS</span></div></div>
   </section>
@@ -156,46 +188,47 @@
           <p class="eyebrow">WHAT SHIPS IN THE BOX</p>
           <h2 class="section-title" id="moves-title">Three moves,<br><span class="hi">one tight loop.</span></h2>
         </div>
-        <p class="section-lede">Four packages with one job each. The facade re-exports them so a single <code>moonbitstack/moonvite</code> import is enough, while each subpackage stays independently small.</p>
+        <p class="section-lede">Four packages with one job each. The facade re-exports them so a single <code>moonbitstack/moonvite</code> import is enough, while every subpackage stays independently small.</p>
       </div>
 
       <div class="feature-grid">
-        <article class="shard-card card-cli" aria-labelledby="card-cli-title">
-          <svg class="card-frame" viewBox="0 0 420 340" preserveAspectRatio="none" aria-hidden="true">
-            <polygon class="frame-fill" points="0,28 386,0 420,278 346,330 20,312 0,196"/>
-            <polyline class="frame-stroke" points="8,30 384,4 412,274 344,322 24,306 8,194"/>
-          </svg>
+        <article class="shard-card card-cli plate" aria-labelledby="card-cli-title">
+          <svg class="card-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="frame-stroke" d="M22 40 V22 H40 M360 22 H378 V40 M378 260 V278 H360 M40 278 H22 V260"/></svg>
           <div class="card-inner">
             <div class="card-top">
               <span class="card-tag">moonvite/cli</span>
-              <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><polygon points="6,10 30,4 42,16 38,40 14,44 4,30" fill="var(--coral)"/><path d="M14 18 L24 15 L34 20 M14 26 L28 22 L36 28 M16 34 L30 30" fill="none" stroke="var(--ink)" stroke-width="3"/></svg>
+              <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8 H36 V40 H10 Z M10 20 H36 M22 20 V40" fill="none" stroke="var(--coral)" stroke-width="4"/><path d="M10 8 H36 V20 H10 Z" fill="var(--coral)"/></svg>
             </div>
             <h3 id="card-cli-title">Scaffold from a TOML line.</h3>
             <p>One <code>ProjectConfig</code> validates <code>mvite.toml</code> through <code>moonconf</code> and <code>moonsver</code>, then renders <code>moon.mod</code>, <code>index.html</code> and <code>src/main.mbt</code> through <code>moonpug</code>.</p>
             <ul class="card-list">
               <li>Four templates: <code>etui</code>, <code>egui-canvas</code>, <code>egui-html</code>, <code>blank</code></li>
               <li><code>new</code> · <code>dev</code> · <code>build</code> · <code>preview</code> as a <code>mooncli</code> spec</li>
-              <li>Generated page boots four-state theme + language detection</li>
+              <li>Generated page boots four-state theme and language detection</li>
             </ul>
-            <svg class="card-art" viewBox="0 0 320 90" aria-hidden="true">
-              <polygon points="6,64 92,38 138,54 112,86 24,84" fill="var(--coral)"/>
-              <polygon points="110,34 208,16 244,46 210,78 132,74" fill="var(--lime)"/>
-              <polygon points="216,46 290,24 314,56 282,84 232,82" fill="var(--blue)"/>
-              <path d="M28 60 L70 50 M120 44 L186 32 M230 52 L280 40" stroke="var(--ink)" stroke-width="3" fill="none" stroke-dasharray="8 7"/>
+            <svg class="card-art" viewBox="0 0 360 110" role="img" aria-label="Three scaffolded files: moon.mod, index.html and src/main.mbt">
+              <path class="ha-line-thin" d="M26 12 V98 M26 30 H46 M26 55 H46 M26 80 H46"/>
+              <g class="ha-lime"><path d="M20 26 H32 V38 H20 Z"/><path d="M20 51 H32 V63 H20 Z"/><path d="M20 76 H32 V88 H20 Z"/></g>
+              <g class="ha-file">
+                <path d="M50 12 H190 L200 22 V42 H58 L50 34 Z"/>
+                <path d="M50 48 H214 L222 58 V78 H58 L50 70 Z"/>
+                <path d="M50 84 H186 L194 94 V106 H58 L50 98 Z"/>
+              </g>
+              <text class="ha-code-text" x="64" y="33">moon.mod</text>
+              <text class="ha-code-text" x="64" y="69">index.html</text>
+              <text class="ha-code-text" x="64" y="101">src/main.mbt</text>
+              <polygon class="ha-coral" points="252,30 334,22 344,52 318,84 262,80 246,56"/>
+              <text class="ha-tag-text" x="260" y="59" style="font-size:15px">3 FILES</text>
             </svg>
           </div>
         </article>
 
-        <article class="shard-card card-dev" aria-labelledby="card-dev-title">
-          <svg class="card-frame" viewBox="0 0 420 340" preserveAspectRatio="none" aria-hidden="true">
-            <polygon class="frame-fill" points="0,14 352,0 420,44 414,300 320,332 10,320 0,182"/>
-            <polyline class="frame-stroke" points="8,20 348,6 412,48 408,296 320,324 16,314 8,184"/>
-            <polyline class="frame-stroke" points="14,30 34,12" />
-          </svg>
+        <article class="shard-card card-dev plate" aria-labelledby="card-dev-title">
+          <svg class="card-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="frame-stroke" d="M22 40 V22 H40 M360 22 H378 V40 M378 260 V278 H360 M40 278 H22 V260"/></svg>
           <div class="card-inner">
             <div class="card-top">
               <span class="card-tag">moonvite/dev</span>
-              <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="none" stroke="var(--lime)" stroke-width="4" stroke-dasharray="7 6"/><polygon points="24,12 34,30 14,30" fill="var(--coral)"/></svg>
+              <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="none" stroke="var(--lime)" stroke-width="3.6" stroke-dasharray="6 6"/><path d="M24 13 L34 31 H14 Z" fill="var(--coral)"/></svg>
             </div>
             <h3 id="card-dev-title">Watch the tree, not the clock.</h3>
             <p><code>snapshot_fs</code> fingerprints every file with CRC-32, <code>diff_snapshots</code> reports edits, additions and removals, and <code>DevServer</code> jails requests under the project root before serving or transforming them.</p>
@@ -204,24 +237,27 @@
               <li><code>HmrEvent</code> encodes to an RFC 6455 text frame with <code>to_ws_frame</code></li>
               <li>Traversal attempts return 403, misses return 404</li>
             </ul>
-            <svg class="card-art" viewBox="0 0 320 90" aria-hidden="true">
-              <ellipse cx="160" cy="48" rx="134" ry="32" fill="none" stroke="var(--lime)" stroke-width="3" stroke-dasharray="10 9"/>
-              <polygon points="144,26 178,22 188,44 168,66 136,62 128,44" fill="var(--coral)"/>
-              <path d="M60 48 C 96 12 220 12 262 46" fill="none" stroke="var(--lime)" stroke-width="3"/>
-              <circle cx="262" cy="46" r="7" fill="var(--lime)"/>
+            <svg class="card-art" viewBox="0 0 360 110" role="img" aria-label="Two snapshots compared: changed files highlighted and one WebSocket frame emitted">
+              <g fill="none" stroke="#f4efe2" stroke-width="2.2" opacity="0.85">
+                <path d="M16 24 H42 V50 H16 Z M52 24 H78 V50 H52 Z M124 24 H150 V50 H124 Z M160 24 H186 V50 H160 Z"/>
+                <path d="M16 66 H42 V92 H16 Z M88 66 H114 V92 H88 Z M124 66 H150 V92 H124 Z M160 66 H186 V92 H160 Z"/>
+              </g>
+              <path class="ha-coral" d="M88 24 H114 V50 H88 Z"/>
+              <path class="ha-lime" d="M52 66 H78 V92 H52 Z"/>
+              <path class="ha-dim" d="M198 58 H236 M230 52 L238 58 L230 64"/>
+              <polygon class="ha-lime" points="246,32 346,26 352,56 322,84 256,80 240,58"/>
+              <text class="ha-tag-text" x="256" y="59" style="font-size:14px">HMR FRAME</text>
+              <path class="ha-dim" d="M246 96 H350"/>
             </svg>
           </div>
         </article>
 
-        <article class="shard-card card-bundle" aria-labelledby="card-bundle-title">
-          <svg class="card-frame" viewBox="0 0 420 340" preserveAspectRatio="none" aria-hidden="true">
-            <polygon class="frame-fill" points="0,42 366,0 420,54 400,312 300,336 18,324 0,164"/>
-            <polyline class="frame-stroke" points="8,44 362,8 412,58 394,304 298,328 22,316 8,166"/>
-          </svg>
+        <article class="shard-card card-bundle plate" aria-labelledby="card-bundle-title">
+          <svg class="card-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="frame-stroke" d="M22 40 V22 H40 M360 22 H378 V40 M378 260 V278 H360 M40 278 H22 V260"/></svg>
           <div class="card-inner">
             <div class="card-top">
               <span class="card-tag">moonvite/bundle</span>
-              <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 16h32M8 32h32M18 6l-4 36M34 6l-4 36" fill="none" stroke="#14151a" stroke-width="4"/></svg>
+              <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 14 H39 M9 24 H39 M9 34 H39 M17 6 L13 42 M31 6 L27 42" fill="none" stroke="#14151a" stroke-width="3.6"/></svg>
             </div>
             <h3 id="card-bundle-title">A filename is the checksum.</h3>
             <p><code>build_bundle</code> hashes every asset, rewrites its name in place, optionally pre-compresses with gzip, and returns a deterministic <code>BundleManifest</code>. <code>rewrite_html</code> pushes those names into your HTML through <code>moonpug</code>.</p>
@@ -230,23 +266,28 @@
               <li>Glob filters: include patterns, ignore source maps and dotfiles</li>
               <li><code>BundleManifest::to_json_string</code> through <code>moonjson</code></li>
             </ul>
-            <svg class="card-art" viewBox="0 0 320 90" aria-hidden="true">
-              <g fill="#14151a"><rect x="14" y="20" width="9" height="50"/><rect x="30" y="20" width="4" height="50"/><rect x="42" y="20" width="13" height="50"/><rect x="62" y="20" width="5" height="50"/><rect x="74" y="20" width="9" height="50"/><rect x="120" y="20" width="4" height="50"/><rect x="132" y="20" width="12" height="50"/><rect x="152" y="20" width="5" height="50"/><rect x="164" y="20" width="9" height="50"/><rect x="182" y="20" width="4" height="50"/><rect x="210" y="20" width="11" height="50"/><rect x="230" y="20" width="5" height="50"/><rect x="244" y="20" width="9" height="50"/><rect x="260" y="20" width="4" height="50"/><rect x="272" y="20" width="14" height="50"/></g>
-              <polygon points="238,26 296,14 308,44 280,72 236,66" fill="var(--coral)" opacity=".92"/>
+            <svg class="card-art" viewBox="0 0 360 110" role="img" aria-label="Pipeline: main.js hashed by crc32 into main.bf963f72.js and pre-compressed with gzip">
+              <polygon class="ha-ink" points="8,28 84,22 92,44 72,76 18,72 4,52"/>
+              <text class="ha-tag-text-inv" x="18" y="54" style="font-size:14px">main.js</text>
+              <path class="ha-ink" d="M98 48 H118 M112 42 L120 48 L112 54"/>
+              <polygon class="ha-file" points="126,28 190,22 198,44 180,76 136,72 120,54"/>
+              <text class="ha-tag-text" x="136" y="54" style="font-size:14px">crc32</text>
+              <path class="ha-ink" d="M204 48 H224 M218 42 L226 48 L218 54"/>
+              <polygon class="ha-ink" points="232,26 346,20 356,46 334,78 244,74 226,54"/>
+              <text class="ha-tag-text-inv" x="238" y="53" style="font-size:11.5px">main.bf963f72.js</text>
+              <polygon class="ha-coral" points="322,82 352,78 358,94 342,106 316,102"/>
+              <text class="ha-tag-text" x="331" y="98" style="font-size:13px">gz</text>
             </svg>
           </div>
         </article>
 
-        <article class="shard-card card-laws" aria-labelledby="card-laws-title">
-          <svg class="card-frame" viewBox="0 0 980 220" preserveAspectRatio="none" aria-hidden="true">
-            <polygon class="frame-fill" points="0,34 920,0 980,52 948,190 760,220 22,196 0,120"/>
-            <polyline class="frame-stroke" points="8,36 916,8 972,56 942,184 758,212 26,190 8,120"/>
-          </svg>
+        <article class="shard-card card-laws plate" aria-labelledby="card-laws-title">
+          <svg class="card-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="frame-stroke" d="M22 40 V22 H40 M360 22 H378 V40 M378 260 V278 H360 M40 278 H22 V260"/></svg>
           <div class="card-inner">
             <div>
               <div class="card-top">
                 <span class="card-tag">moonvite/laws</span>
-                <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><polygon points="24,5 42,16 38,38 24,44 10,38 6,16" fill="none" stroke="var(--coral)" stroke-width="4"/><path d="M15 25l6 6 12-14" fill="none" stroke="var(--ink)" stroke-width="4"/></svg>
+                <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 L42 15 V33 L24 43 L6 33 V15 Z" fill="none" stroke="var(--coral)" stroke-width="3.6"/><path d="M15 24 L21 30 L33 17" fill="none" stroke="var(--ink)" stroke-width="3.6"/></svg>
               </div>
               <h3 id="card-laws-title">Small laws, checked by a prover.</h3>
               <p>Five invariants cover hex width, manifest bounds, monotonic HMR versions, non-negative gzip sizes and path depth. They are discharged with <code>moon prove</code> and run alongside the ordinary tests.</p>
@@ -258,12 +299,24 @@
               <li><code>law_gzip_size_non_negative</code> · compressed sizes stay valid</li>
               <li><code>law_path_depth_non_negative</code> · jailed path depth is well formed</li>
             </ul>
-            <svg class="card-art" viewBox="0 0 920 86" aria-hidden="true">
-              <polygon points="10,50 150,22 240,46 200,76 40,72" fill="var(--coral)"/>
-              <polygon points="250,46 400,16 472,38 430,76 280,74" fill="var(--lime)"/>
-              <polygon points="482,40 610,20 672,42 636,74 508,72" fill="var(--blue)"/>
-              <polygon points="682,46 830,18 904,44 864,78 706,72" fill="var(--ink)"/>
-              <path d="M34 54 L112 42 M276 54 L420 40 M510 50 L628 40 M712 54 L850 42" stroke="var(--paper)" stroke-width="3" fill="none" stroke-dasharray="9 8" opacity=".75"/>
+            <svg class="card-art" viewBox="0 0 920 78" role="img" aria-label="Five proved invariants clamped on one scaffold beam">
+              <path class="ha-ink" d="M14 34 H760 V42 H14 Z"/>
+              <g class="ha-file">
+                <polygon points="40,18 100,14 108,34 98,58 44,60 30,40"/>
+                <polygon points="184,18 244,14 252,34 242,58 188,60 174,40"/>
+                <polygon points="328,18 388,14 396,34 386,58 332,60 318,40"/>
+                <polygon points="472,18 532,14 540,34 530,58 476,60 462,40"/>
+                <polygon points="616,18 676,14 684,34 674,58 620,60 606,40"/>
+              </g>
+              <g fill="none" stroke="#14151a" stroke-width="5" stroke-linecap="square">
+                <path d="M50 38 L62 50 L84 26"/>
+                <path d="M194 38 L206 50 L228 26"/>
+                <path d="M338 38 L350 50 L372 26"/>
+                <path d="M482 38 L494 50 L516 26"/>
+                <path d="M626 38 L638 50 L660 26"/>
+              </g>
+              <polygon class="ha-coral" points="782,16 900,10 908,38 888,68 796,66 774,44"/>
+              <text class="ha-tag-text" x="798" y="46">PROVED</text>
             </svg>
           </div>
         </article>
@@ -307,29 +360,33 @@
         <p class="section-lede">Nothing is fenced off behind <code>supported_targets</code>. The scaffold, dev server, bundler and proof packages compile and test on every backend.</p>
       </div>
       <div class="target-rail">
-        <article class="target-sail target-js">
+        <article class="target-sail target-js plate">
           <span class="target-index">T–01</span>
           <span class="target-name">js</span>
           <p class="target-desc">Browser ESM. This site's playground compiles a MoonBit example straight to it.</p>
           <code class="target-flag">--target js --release</code>
+          <svg class="sail-glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M14 10 L5 20 L14 30 M26 10 L35 20 L26 30" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg>
         </article>
-        <article class="target-sail target-wasm">
+        <article class="target-sail target-wasm plate">
           <span class="target-index">T–02</span>
           <span class="target-name">wasm</span>
           <p class="target-desc">Linear-memory WebAssembly module for portable hosts and runtimes.</p>
           <code class="target-flag">--target wasm --release</code>
+          <svg class="sail-glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 L34 13 V27 L20 35 L6 27 V13 Z M20 20 L34 13 M20 20 V35 M20 20 L6 13" fill="none" stroke="currentColor" stroke-width="3"/></svg>
         </article>
-        <article class="target-sail target-wasm-gc">
+        <article class="target-sail target-wasm-gc plate">
           <span class="target-index">T–03</span>
           <span class="target-name">wasm-gc</span>
           <p class="target-desc">Managed GC proposal module for compact browser runtimes.</p>
           <code class="target-flag">--target wasm-gc --release</code>
+          <svg class="sail-glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L34 12 V28 L20 36 L6 28 V12 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="3"/></svg>
         </article>
-        <article class="target-sail target-native">
+        <article class="target-sail target-native plate">
           <span class="target-index">T–04</span>
           <span class="target-name">native</span>
           <p class="target-desc">Ahead-of-time executable for command-line tools and test runs.</p>
           <code class="target-flag">--target native --release</code>
+          <svg class="sail-glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 11 L17 20 L8 29 M20 29 H32" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg>
         </article>
       </div>
     </div>
@@ -346,30 +403,30 @@
         <p class="section-lede">Add the module, call two functions, print the hashed filename. Every block on this site compiles against the module source.</p>
       </div>
       <div class="start-grid">
-        <div class="code-panel">
+        <div class="code-panel plate">
           <div class="panel-head">
             <span class="panel-label">MOONBIT · main.mbt</span>
             <button class="copy-key" type="button" data-copy="#quickCode">Copy</button>
           </div>
-          <pre class="code scroll" data-lang="mbt" id="quickCode"><code>test &quot;quick start&quot; {
-  let cfg = @moonvite.ProjectConfig::new(&quot;demo-app&quot;)
-  let files = try! @moonvite.scaffold_project(cfg)
-  let bundle = try! @moonvite.build_bundle([
-    @moonvite.Asset::new(
-      &quot;main.js&quot;,
-      @moonvite.encode_utf8(&quot;export const app = &#x27;moonvite&#x27;;\n&quot;),
+          <pre class="code scroll" data-lang="mbt" id="quickCode"><code><span class="tok-k">test</span> <span class="tok-s">&quot;quick start&quot;</span> {
+  <span class="tok-k">let</span> cfg = <span class="tok-t">@moonvite</span>.<span class="tok-t">ProjectConfig</span>::new(<span class="tok-s">&quot;demo-app&quot;</span>)
+  <span class="tok-k">let</span> files = try! <span class="tok-t">@moonvite</span>.scaffold_project(cfg)
+  <span class="tok-k">let</span> bundle = try! <span class="tok-t">@moonvite</span>.build_bundle([
+    <span class="tok-t">@moonvite</span>.<span class="tok-t">Asset</span>::new(
+      <span class="tok-s">&quot;main.js&quot;</span>,
+      <span class="tok-t">@moonvite</span>.encode_utf8(<span class="tok-s">&quot;export const app = &#x27;moonvite&#x27;;\n&quot;</span>),
     ),
   ])
-  let entry = bundle.manifest.entries.get(&quot;main.js&quot;).unwrap()
-  println(&quot;\{files.length()} files · \{entry.file}&quot;)
+  <span class="tok-k">let</span> entry = bundle.manifest.entries.get(<span class="tok-s">&quot;main.js&quot;</span>).unwrap()
+  println(<span class="tok-s">&quot;\{files.length()} files · \{entry.file}&quot;</span>)
 }</code></pre>
         </div>
         <div class="start-aside">
-          <div class="output-panel">
+          <div class="output-panel plate">
             <div class="panel-head"><span class="panel-label">ACTUAL OUTPUT · native</span></div>
             <pre class="output-body scroll">3 files · main.bf963f72.js</pre>
           </div>
-          <div class="start-note">
+          <div class="start-note plate">
             <h3>The command surface</h3>
             <p>The same package also describes the <code>mvite</code> binary through <code>mooncli</code>.</p>
             <ul class="cmd-list">
@@ -379,7 +436,7 @@
               <li><b>preview</b><span>serve the built bundle</span></li>
             </ul>
           </div>
-          <div class="start-note">
+          <div class="start-note plate">
             <h3>Explore next</h3>
             <p>Follow the <a href="./guide.html">nine-step guide</a>, try the <a href="./playground.html">live module graph</a>, or scan the <a href="./api.html">complete API reference</a>.</p>
           </div>
@@ -390,13 +447,14 @@
 </main>
 <footer class="rack-foot">
   <div class="foot-tape" aria-hidden="true"></div>
+  <span class="foot-ghost" aria-hidden="true">moonvite</span>
   <div class="foot-inner">
     <div>
       <a class="brand foot-brand" href="./index.html" aria-label="moonvite home">
-        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/></svg>
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><g class="mark-frame"><path d="M20 12H108L114 18V26H14V18Z"/><path d="M14 26H28V112H14Z"/><path d="M100 26H114V112H100Z"/><path d="M4 112H36L38 121H2Z"/><path d="M92 112H124L126 121H90Z"/><path d="M28 26H40L28 40Z"/><path d="M87 26H93V47H87Z"/></g><path class="mark-moon" transform="translate(22 37) scale(0.56)" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" transform="translate(46 36) scale(0.48)" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/><g class="mark-coupler"><path d="M15 13H27V25H15Z"/><path d="M101 13H113V25H101Z"/></g></svg>
         <span class="brand-text"><span class="brand-name">moonvite</span><span class="brand-sub">scaffold · hmr · hash</span></span>
       </a>
-      <p class="foot-note">A multi-target frontend loop for MoonBit: scaffold a project, watch it rebuild, hash what changed, and push one WebSocket frame.</p>
+      <p class="foot-note">A multi-target frontend scaffold for MoonBit: raise a project, watch the tree, hash what changed, and push one WebSocket frame.</p>
     </div>
     <nav class="foot-links" aria-label="Footer">
       <a href="./index.html">Home</a>

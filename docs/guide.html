@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guide — moonvite</title>
 <meta name="description" content="A progressive nine-step guide to moonvite: scaffold a MoonBit project, parse mvite.toml, build content-hashed bundles, fingerprint files, serve behind a jail, write plugins and push HMR WebSocket frames.">
-<meta name="theme-color" content="#f8f3e6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#090a0e" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%23FF5C3B' d='M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z'/%3E%3Cpath fill='%23D6FF4B' d='M93 21L58 68L80 68L64 111L111 56L86 56Z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#fbf6e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b10" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cg fill='%2314151a'%3E%3Cpath d='M20 12H108L114 18V26H14V18Z'/%3E%3Cpath d='M14 26H28V112H14Z'/%3E%3Cpath d='M100 26H114V112H100Z'/%3E%3Cpath d='M4 112H36L38 121H2Z'/%3E%3Cpath d='M92 112H124L126 121H90Z'/%3E%3Cpath d='M28 26H40L28 40Z'/%3E%3Cpath d='M87 26H93V47H87Z'/%3E%3C/g%3E%3Cpath fill='%23ff5a36' transform='translate(22 37) scale(.56)' d='M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z'/%3E%3Cpath fill='%23d2f24a' transform='translate(46 36) scale(.48)' d='M93 21L58 68L80 68L64 111L111 56L86 56Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap">
@@ -20,7 +20,7 @@
 <header class="rack-head">
   <div class="head-inner">
     <a class="brand" href="./index.html" aria-label="moonvite home">
-      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/></svg>
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><g class="mark-frame"><path d="M20 12H108L114 18V26H14V18Z"/><path d="M14 26H28V112H14Z"/><path d="M100 26H114V112H100Z"/><path d="M4 112H36L38 121H2Z"/><path d="M92 112H124L126 121H90Z"/><path d="M28 26H40L28 40Z"/><path d="M87 26H93V47H87Z"/></g><path class="mark-moon" transform="translate(22 37) scale(0.56)" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" transform="translate(46 36) scale(0.48)" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/><g class="mark-coupler"><path d="M15 13H27V25H15Z"/><path d="M101 13H113V25H101Z"/></g></svg>
       <span class="brand-text"><span class="brand-name">moonvite</span><span class="brand-sub">scaffold · hmr · hash</span></span>
     </a>
     <nav class="rack-nav" aria-label="Site">
@@ -67,16 +67,11 @@
 <!-- imports: "moonbitstack/moonnet/vfs" @vfs "moonbitstack/moonasgi/http" @asgi_http -->
 <main id="main">
   <section class="page-hero" aria-labelledby="guide-title">
-    <svg class="page-hero-art" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <polygon class="hc-lime" points="1010,0 1440,0 1440,330 1260,398 1084,300 930,120"/>
-        <polygon class="hc-coral" points="1190,286 1440,228 1440,560 1218,560 1080,448"/>
-        <polygon class="hc-blue" points="0,430 300,340 470,470 380,560 0,560"/>
-        <polygon class="hc-ink" points="80,64 220,24 284,104 150,160 58,128"/>
-        <g transform="translate(1018 92) scale(1.5)">
-          <path class="hc-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/>
-          <path class="hc-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/>
-        </g>
-        <path class="hc-dash" d="M760 64 L 980 180 M 800 120 L 1030 250"/>
+    <svg class="page-hero-art" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <polygon class="ha-lime" points="1150,0 1440,0 1440,214 1320,280 1196,196 1096,74"/>
+        <polygon class="ha-coral" points="1272,300 1440,244 1440,500 1310,500 1210,412"/>
+        <polygon class="ha-blue" points="0,404 190,352 286,438 214,500 0,500"/>
+        <path class="ha-dim" d="M760 62 H1090 M760 56 V68 M1090 56 V68"/>
       </svg>
     <div class="wrap page-hero-grid">
       <div>
@@ -85,38 +80,70 @@
         <p class="page-lede">Start at a template and end with a WebSocket frame. Each step below is a complete MoonBit test that compiles against the module source; the dark panel underneath shows the output it actually printed when run on the native target.</p>
         <nav class="guide-progress" aria-label="Guide steps"><a href="#scaffold">01 Start from a template</a><a href="#config">02 Declare mvite.toml</a><a href="#bundle">03 Hash an asset</a><a href="#manifest">04 Emit a manifest and rewrite HTML</a><a href="#options">05 Trim with bundle options</a><a href="#snapshot">06 Fingerprint the working tree</a><a href="#serve">07 Serve behind the jail</a><a href="#plugin">08 Hook a plugin</a><a href="#hmr">09 Push an HMR frame</a></nav>
       </div>
+      <div class="page-hero-side">
+        <svg viewBox="0 0 420 360" role="img" aria-label="A nine-rung scaffold tower carrying a crescent and a bolt">
+        <polygon class="ha-lime" points="252,12 408,0 414,150 376,196 292,182 236,88"/>
+        <polygon class="ha-coral" points="18,244 120,212 176,272 136,342 40,330 4,292"/>
+        <circle cx="210" cy="180" r="152" class="ha-dim"/>
+        <path class="ha-coral" transform="translate(52 42) scale(1.12)" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/>
+        <g class="ha-ink">
+          <path d="M132 44 H142 V316 H132 Z"/>
+          <path d="M288 44 H298 V316 H288 Z"/>
+          <path d="M116 316 H158 L162 330 H112 Z"/>
+          <path d="M272 316 H314 L318 330 H268 Z"/>
+        </g>
+        <g class="ha-line" stroke-width="4" opacity="0.85">
+          <path d="M142 70 L288 96 M142 96 L288 70"/>
+          <path d="M142 122 L288 148 M142 148 L288 122"/>
+          <path d="M142 174 L288 200 M142 200 L288 174"/>
+          <path d="M142 226 L288 252 M142 226 L288 252"/>
+          <path d="M142 278 L288 304 M142 304 L288 278"/>
+        </g>
+        <g class="ha-lime">
+          <path d="M126 40 H148 V62 H126 Z"/>
+          <path d="M282 40 H304 V62 H282 Z"/>
+          <path d="M126 304 H148 V326 H126 Z"/>
+          <path d="M282 304 H304 V326 H282 Z"/>
+        </g>
+        <path class="ha-lime" transform="translate(232 66) scale(0.56)" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/>
+        <polygon class="ha-tag-ink" points="42,296 156,290 162,326 48,332"/>
+        <text class="ha-tag-text-inv" x="58" y="319">09 STEPS</text>
+        <text class="ha-caption" x="36" y="38">FIG. 02 / THE LOOP</text>
+      </svg>
+      </div>
     </div>
   </section>
 
-  <section class="guide-steps-wrap" aria-label="Guide steps" style="padding-bottom: 18px;">
+  <section class="guide-steps-wrap" aria-label="Guide steps">
     <div class="wrap guide-steps">
       <article class="step" id="scaffold">
         <header class="step-head">
           <span class="step-num" aria-hidden="true">01</span>
           <h2 class="step-title">Start from a template</h2>
+          <span class="step-tag">scaffold</span>
         </header>
         <div class="step-copy">
           <p><code>ProjectConfig::new</code> takes a project name plus optional template, target, version range, port and base URL. <code>scaffold_project</code> returns three <code>ScaffoldFile</code> records: <code>moon.mod</code>, a <code>moonpug</code>-rendered <code>index.html</code> with a four-state theme boot script, and <code>src/main.mbt</code>.</p><ul><li>Templates: <code>etui</code>, <code>egui-canvas</code>, <code>egui-html</code>, <code>blank</code></li><li>The generated page loads <code>base_url + main.js</code> and opens <code>/__mvite_hmr</code></li><li>Four files in, three files out; nothing is written until you choose a directory</li></ul>
         </div>
         <div class="step-work">
-          <div class="code-panel">
+          <div class="code-panel plate">
             <div class="panel-head">
               <span class="panel-label">MOONBIT · scaffold.mbt</span>
               <button class="copy-key" type="button" data-copy="#code-scaffold">Copy</button>
             </div>
-            <pre class="code scroll" data-lang="mbt" id="code-scaffold"><code>test &quot;step 1 scaffold&quot; {
-  let cfg = @moonvite.ProjectConfig::new(
-    &quot;lunar-app&quot;,
-    template=EguiHtml,
-    base_url=&quot;/app/&quot;,
+            <pre class="code scroll" data-lang="mbt" id="code-scaffold"><code><span class="tok-k">test</span> <span class="tok-s">&quot;step 1 scaffold&quot;</span> {
+  <span class="tok-k">let</span> cfg = <span class="tok-t">@moonvite</span>.<span class="tok-t">ProjectConfig</span>::new(
+    <span class="tok-s">&quot;lunar-app&quot;</span>,
+    template=<span class="tok-t">EguiHtml</span>,
+    base_url=<span class="tok-s">&quot;/app/&quot;</span>,
   )
-  let files = try! @moonvite.scaffold_project(cfg)
-  for file in files {
-    println(&quot;\{file.path} (\{file.content.length()} chars)&quot;)
+  <span class="tok-k">let</span> files = try! <span class="tok-t">@moonvite</span>.scaffold_project(cfg)
+  <span class="tok-k">for</span> file <span class="tok-k">in</span> files {
+    println(<span class="tok-s">&quot;\{file.path} (\{file.content.length()} chars)&quot;</span>)
   }
-  let page = files[1].content
-  println(page.contains(&quot;data-template=\&quot;egui-html\&quot;&quot;))
-  println(page.contains(&quot;/app/main.js&quot;))
+  <span class="tok-k">let</span> page = files[<span class="tok-n">1</span>].content
+  println(page.contains(<span class="tok-s">&quot;data-template=\&quot;egui-html\&quot;&quot;</span>))
+  println(page.contains(<span class="tok-s">&quot;/app/main.js&quot;</span>))
 }</code></pre>
           </div>
           <div class="output-panel">
@@ -133,42 +160,43 @@ true</pre>
         <header class="step-head">
           <span class="step-num" aria-hidden="true">02</span>
           <h2 class="step-title">Declare mvite.toml</h2>
+          <span class="step-tag">config</span>
         </header>
         <div class="step-copy">
           <p><code>ProjectConfig::parse_toml</code> reads the document through <code>moonconf</code>, resolves defaults for omitted keys, and checks <code>moon_range</code> against the toolchain version with <code>moonsver</code>. Unknown templates, unknown targets, malformed TOML and unsatisfied ranges all raise a typed <code>Refused</code>.</p><ul><li>Absent keys fall back to <code>etui</code>, <code>js</code>, <code>&gt;=0.1.0</code>, port <code>5173</code>, base URL <code>/</code></li><li>Pass <code>moon_version</code> to model the local compiler version</li><li>The error variant names the failing field or range</li></ul>
         </div>
         <div class="step-work">
-          <div class="code-panel">
+          <div class="code-panel plate">
             <div class="panel-head">
               <span class="panel-label">MOONBIT · config.mbt</span>
               <button class="copy-key" type="button" data-copy="#code-config">Copy</button>
             </div>
-            <pre class="code scroll" data-lang="mbt" id="code-config"><code>test &quot;step 2 toml&quot; {
-  let toml =
-    #|name = &quot;lunar-app&quot;
-    #|template = &quot;egui-html&quot;
-    #|target = &quot;wasm-gc&quot;
-    #|moon_range = &quot;&gt;=0.1.0&quot;
-    #|port = 5173
-    #|base_url = &quot;/app/&quot;
+            <pre class="code scroll" data-lang="mbt" id="code-config"><code><span class="tok-k">test</span> <span class="tok-s">&quot;step 2 toml&quot;</span> {
+  <span class="tok-k">let</span> toml =
+    #|name = <span class="tok-s">&quot;lunar-app&quot;</span>
+    #|template = <span class="tok-s">&quot;egui-html&quot;</span>
+    #|target = <span class="tok-s">&quot;wasm-gc&quot;</span>
+    #|moon_range = <span class="tok-s">&quot;&gt;=0.1.0&quot;</span>
+    #|port = <span class="tok-n">5173</span>
+    #|base_url = <span class="tok-s">&quot;/app/&quot;</span>
     #|
-  let cfg = @moonvite.ProjectConfig::parse_toml(
+  <span class="tok-k">let</span> cfg = <span class="tok-t">@moonvite</span>.<span class="tok-t">ProjectConfig</span>::parse_toml(
     toml,
-    moon_version=&quot;0.9.0&quot;,
+    moon_version=<span class="tok-s">&quot;0.9.0&quot;</span>,
   )
   println(
-    &quot;\{cfg.name} · \{cfg.template.as_str()} · \{cfg.target.as_str()} · port \{cfg.port} · \{cfg.base_url}&quot;,
+    <span class="tok-s">&quot;\{cfg.name} · \{cfg.template.as_str()} · \{cfg.target.as_str()} · port \{cfg.port} · \{cfg.base_url}&quot;</span>,
   )
-  let mut verdict = &quot;accepted&quot;
-  let _ = @moonvite.ProjectConfig::parse_toml(
-    &quot;name = \&quot;x\&quot;\nmoon_range = \&quot;&gt;=0.9.0\&quot;\n&quot;,
-  ) catch {
+  <span class="tok-k">let</span> <span class="tok-k">mut</span> verdict = <span class="tok-s">&quot;accepted&quot;</span>
+  <span class="tok-k">let</span> _ = <span class="tok-t">@moonvite</span>.<span class="tok-t">ProjectConfig</span>::parse_toml(
+    <span class="tok-s">&quot;name = \&quot;x\&quot;\nmoon_range = \&quot;&gt;=0.9.0\&quot;\n&quot;</span>,
+  ) <span class="tok-k">catch</span> {
     _ =&gt; {
-      verdict = &quot;rejected&quot;
-      @moonvite.ProjectConfig::new(&quot;fallback&quot;)
+      verdict = <span class="tok-s">&quot;rejected&quot;</span>
+      <span class="tok-t">@moonvite</span>.<span class="tok-t">ProjectConfig</span>::new(<span class="tok-s">&quot;fallback&quot;</span>)
     }
   }
-  println(&quot;moon 0.8.0 vs &gt;=0.9.0: \{verdict}&quot;)
+  println(<span class="tok-s">&quot;moon 0.8.0 vs &gt;=0.9.0: \{verdict}&quot;</span>)
 }</code></pre>
           </div>
           <div class="output-panel">
@@ -182,30 +210,31 @@ moon 0.8.0 vs &gt;=0.9.0: rejected</pre>
         <header class="step-head">
           <span class="step-num" aria-hidden="true">03</span>
           <h2 class="step-title">Hash an asset</h2>
+          <span class="step-tag">bundle</span>
         </header>
         <div class="step-copy">
           <p><code>encode_utf8</code> turns text into bytes; <code>crc32_hex</code> turns those bytes into eight lowercase hex digits matching <code>zlib.crc32</code>; <code>build_bundle</code> inserts that hash before the file extension and returns both emitted files and a <code>BundleManifest</code>.</p><ul><li>The manifest records source path, hashed file, checksum, raw size and gzip size</li><li>gzip pre-compression uses a zero mtime so output is deterministic</li><li>The same input bytes always produce the same output filename</li></ul>
         </div>
         <div class="step-work">
-          <div class="code-panel">
+          <div class="code-panel plate">
             <div class="panel-head">
               <span class="panel-label">MOONBIT · bundle.mbt</span>
               <button class="copy-key" type="button" data-copy="#code-bundle">Copy</button>
             </div>
-            <pre class="code scroll" data-lang="mbt" id="code-bundle"><code>test &quot;step 3 bundle&quot; {
-  let source = &quot;export const app = &#x27;moonvite&#x27;;\n&quot;
-  let bytes = @moonvite.encode_utf8(source)
-  println(&quot;crc32 = \{@moonvite.crc32_hex(bytes[:])}&quot;)
-  let out = try! @moonvite.build_bundle([
-    @moonvite.Asset::new(
-      &quot;assets/main.js&quot;,
+            <pre class="code scroll" data-lang="mbt" id="code-bundle"><code><span class="tok-k">test</span> <span class="tok-s">&quot;step 3 bundle&quot;</span> {
+  <span class="tok-k">let</span> source = <span class="tok-s">&quot;export const app = &#x27;moonvite&#x27;;\n&quot;</span>
+  <span class="tok-k">let</span> bytes = <span class="tok-t">@moonvite</span>.encode_utf8(source)
+  println(<span class="tok-s">&quot;crc32 = \{@moonvite.crc32_hex(bytes[:])}&quot;</span>)
+  <span class="tok-k">let</span> out = try! <span class="tok-t">@moonvite</span>.build_bundle([
+    <span class="tok-t">@moonvite</span>.<span class="tok-t">Asset</span>::new(
+      <span class="tok-s">&quot;assets/main.js&quot;</span>,
       bytes,
-      mime=&quot;application/javascript&quot;,
+      mime=<span class="tok-s">&quot;application/javascript&quot;</span>,
     ),
   ])
-  let entry = out.manifest.entries.get(&quot;assets/main.js&quot;).unwrap()
+  <span class="tok-k">let</span> entry = out.manifest.entries.get(<span class="tok-s">&quot;assets/main.js&quot;</span>).unwrap()
   println(
-    &quot;\{entry.file} · \{entry.bytes} bytes · gzip \{entry.gzip_bytes.unwrap_or(0)} bytes&quot;,
+    <span class="tok-s">&quot;\{entry.file} · \{entry.bytes} bytes · gzip \{entry.gzip_bytes.unwrap_or(0)} bytes&quot;</span>,
   )
 }</code></pre>
           </div>
@@ -220,26 +249,27 @@ assets/main.bf963f72.js · 31 bytes · gzip 51 bytes</pre>
         <header class="step-head">
           <span class="step-num" aria-hidden="true">04</span>
           <h2 class="step-title">Emit a manifest and rewrite HTML</h2>
+          <span class="step-tag">manifest</span>
         </header>
         <div class="step-copy">
           <p><code>BundleManifest::to_json_string</code> serialises the whole manifest through <code>moonjson</code>, ready to write as <code>manifest.json</code>. <code>rewrite_html</code> renders your HTML through <code>moonpug</code> with an <code>assets</code> map whose keys are source paths and whose values are <code>base_url + hashed file</code>.</p><ul><li>Manifest keys are the original source paths</li><li><code>assets['main.js']</code> expands to <code>/main.71fdee07.js</code></li><li>Template errors raise <code>Refused::Template</code></li></ul>
         </div>
         <div class="step-work">
-          <div class="code-panel">
+          <div class="code-panel plate">
             <div class="panel-head">
               <span class="panel-label">MOONBIT · manifest.mbt</span>
               <button class="copy-key" type="button" data-copy="#code-manifest">Copy</button>
             </div>
-            <pre class="code scroll" data-lang="mbt" id="code-manifest"><code>test &quot;step 4 manifest&quot; {
-  let out = try! @moonvite.build_bundle([
-    @moonvite.Asset::new(
-      &quot;main.js&quot;,
-      @moonvite.encode_utf8(&quot;console.log(1)\n&quot;),
+            <pre class="code scroll" data-lang="mbt" id="code-manifest"><code><span class="tok-k">test</span> <span class="tok-s">&quot;step 4 manifest&quot;</span> {
+  <span class="tok-k">let</span> out = try! <span class="tok-t">@moonvite</span>.build_bundle([
+    <span class="tok-t">@moonvite</span>.<span class="tok-t">Asset</span>::new(
+      <span class="tok-s">&quot;main.js&quot;</span>,
+      <span class="tok-t">@moonvite</span>.encode_utf8(<span class="tok-s">&quot;console.log(1)\n&quot;</span>),
     ),
   ])
   println(out.manifest.to_json_string())
-  let page = try! @moonvite.rewrite_html(
-    &quot;&lt;script type=\&quot;module\&quot; src=\&quot;{{ assets[&#x27;main.js&#x27;] }}\&quot;&gt;&lt;/script&gt;&quot;,
+  <span class="tok-k">let</span> page = try! <span class="tok-t">@moonvite</span>.rewrite_html(
+    <span class="tok-s">&quot;&lt;script type=\&quot;module\&quot; src=\&quot;{{ assets[&#x27;main.js&#x27;] }}\&quot;&gt;&lt;/script&gt;&quot;</span>,
     out.manifest,
   )
   println(page)
@@ -256,38 +286,39 @@ assets/main.bf963f72.js · 31 bytes · gzip 51 bytes</pre>
         <header class="step-head">
           <span class="step-num" aria-hidden="true">05</span>
           <h2 class="step-title">Trim with bundle options</h2>
+          <span class="step-tag">options</span>
         </header>
         <div class="step-copy">
           <p><code>BundleOptions</code> controls filtering and compression. Assets are first checked against <code>ignore_globs</code>, then must match <code>include_globs</code> when that list is non-empty. Turning <code>gzip</code> off leaves <code>gzip_content</code> as <code>None</code> and <code>gzip_bytes</code> absent in the manifest.</p><ul><li>Defaults include everything and ignore <code>**/*.map</code> and <code>**/.*</code></li><li>Include and ignore patterns use <code>moonglob</code> matching</li><li><code>base_url</code> is copied into the manifest for later rewriting</li></ul>
         </div>
         <div class="step-work">
-          <div class="code-panel">
+          <div class="code-panel plate">
             <div class="panel-head">
               <span class="panel-label">MOONBIT · options.mbt</span>
               <button class="copy-key" type="button" data-copy="#code-options">Copy</button>
             </div>
-            <pre class="code scroll" data-lang="mbt" id="code-options"><code>test &quot;step 5 options&quot; {
-  let opts : @moonvite.BundleOptions = {
-    base_url: &quot;/app/&quot;,
-    include_globs: [&quot;src/**&quot;],
-    ignore_globs: [&quot;**/*.map&quot;],
-    gzip: false,
+            <pre class="code scroll" data-lang="mbt" id="code-options"><code><span class="tok-k">test</span> <span class="tok-s">&quot;step 5 options&quot;</span> {
+  <span class="tok-k">let</span> opts : <span class="tok-t">@moonvite</span>.<span class="tok-t">BundleOptions</span> = {
+    base_url: <span class="tok-s">&quot;/app/&quot;</span>,
+    include_globs: [<span class="tok-s">&quot;src/**&quot;</span>],
+    ignore_globs: [<span class="tok-s">&quot;**/*.map&quot;</span>],
+    gzip: <span class="tok-k">false</span>,
   }
-  let out = try! @moonvite.build_bundle(
+  <span class="tok-k">let</span> out = try! <span class="tok-t">@moonvite</span>.build_bundle(
     [
-      @moonvite.Asset::new(&quot;src/main.js&quot;, @moonvite.encode_utf8(&quot;main&quot;)),
-      @moonvite.Asset::new(&quot;src/main.js.map&quot;, @moonvite.encode_utf8(&quot;map&quot;)),
-      @moonvite.Asset::new(&quot;docs/note.txt&quot;, @moonvite.encode_utf8(&quot;note&quot;)),
+      <span class="tok-t">@moonvite</span>.<span class="tok-t">Asset</span>::new(<span class="tok-s">&quot;src/main.js&quot;</span>, <span class="tok-t">@moonvite</span>.encode_utf8(<span class="tok-s">&quot;main&quot;</span>)),
+      <span class="tok-t">@moonvite</span>.<span class="tok-t">Asset</span>::new(<span class="tok-s">&quot;src/main.js.map&quot;</span>, <span class="tok-t">@moonvite</span>.encode_utf8(<span class="tok-s">&quot;map&quot;</span>)),
+      <span class="tok-t">@moonvite</span>.<span class="tok-t">Asset</span>::new(<span class="tok-s">&quot;docs/note.txt&quot;</span>, <span class="tok-t">@moonvite</span>.encode_utf8(<span class="tok-s">&quot;note&quot;</span>)),
     ],
     options=opts,
   )
-  println(&quot;files = \{out.files.length()}&quot;)
-  let entry = out.manifest.entries.get(&quot;src/main.js&quot;).unwrap()
-  let gz = match entry.gzip_bytes {
-    Some(n) =&gt; &quot;\{n} bytes&quot;
-    None =&gt; &quot;skipped&quot;
+  println(<span class="tok-s">&quot;files = \{out.files.length()}&quot;</span>)
+  <span class="tok-k">let</span> entry = out.manifest.entries.get(<span class="tok-s">&quot;src/main.js&quot;</span>).unwrap()
+  <span class="tok-k">let</span> gz = <span class="tok-k">match</span> entry.gzip_bytes {
+    <span class="tok-t">Some</span>(n) =&gt; <span class="tok-s">&quot;\{n} bytes&quot;</span>
+    <span class="tok-t">None</span> =&gt; <span class="tok-s">&quot;skipped&quot;</span>
   }
-  println(&quot;\{entry.file} · gzip = \{gz}&quot;)
+  println(<span class="tok-s">&quot;\{entry.file} · gzip = \{gz}&quot;</span>)
 }</code></pre>
           </div>
           <div class="output-panel">
@@ -301,30 +332,31 @@ src/main.bf28cd64.js · gzip = skipped</pre>
         <header class="step-head">
           <span class="step-num" aria-hidden="true">06</span>
           <h2 class="step-title">Fingerprint the working tree</h2>
+          <span class="step-tag">snapshot</span>
         </header>
         <div class="step-copy">
           <p><code>snapshot_fs</code> lists a directory on any <code>moonnet/vfs</code> filesystem, hashes each regular file and skips names matched by <code>ignore_globs</code>. <code>diff_snapshots</code> compares two maps and returns names that were changed, added or removed.</p><ul><li>Works over <code>MemFs</code> in tests and over the OS filesystem in the dev loop</li><li>Directories are ignored by the snapshot pass</li><li>The diff includes both sides of the change</li></ul>
         </div>
         <div class="step-work">
-          <div class="code-panel">
+          <div class="code-panel plate">
             <div class="panel-head">
               <span class="panel-label">MOONBIT · snapshot.mbt</span>
               <button class="copy-key" type="button" data-copy="#code-snapshot">Copy</button>
             </div>
-            <pre class="code scroll" data-lang="mbt" id="code-snapshot"><code>test &quot;step 6 snapshot&quot; {
-  let fs = @vfs.MemFs::new()
-  fs.write(&quot;main.js&quot;, @moonvite.encode_utf8(&quot;console.log(1)\n&quot;))
-  fs.write(&quot;style.css&quot;, @moonvite.encode_utf8(&quot;body{}\n&quot;))
-  let before = try! @moonvite.snapshot_fs(fs, &quot;&quot;)
-  fs.write(&quot;main.js&quot;, @moonvite.encode_utf8(&quot;console.log(2)\n&quot;))
-  fs.write(&quot;new.mbt&quot;, @moonvite.encode_utf8(&quot;fn main {}\n&quot;))
-  let _ = fs.remove(&quot;style.css&quot;) catch { _ =&gt; () }
-  let after = try! @moonvite.snapshot_fs(fs, &quot;&quot;)
-  let changed = @moonvite.diff_snapshots(before, after)
+            <pre class="code scroll" data-lang="mbt" id="code-snapshot"><code><span class="tok-k">test</span> <span class="tok-s">&quot;step 6 snapshot&quot;</span> {
+  <span class="tok-k">let</span> fs = <span class="tok-t">@vfs</span>.<span class="tok-t">MemFs</span>::new()
+  fs.write(<span class="tok-s">&quot;main.js&quot;</span>, <span class="tok-t">@moonvite</span>.encode_utf8(<span class="tok-s">&quot;console.log(1)\n&quot;</span>))
+  fs.write(<span class="tok-s">&quot;style.css&quot;</span>, <span class="tok-t">@moonvite</span>.encode_utf8(<span class="tok-s">&quot;body{}\n&quot;</span>))
+  <span class="tok-k">let</span> before = try! <span class="tok-t">@moonvite</span>.snapshot_fs(fs, <span class="tok-s">&quot;&quot;</span>)
+  fs.write(<span class="tok-s">&quot;main.js&quot;</span>, <span class="tok-t">@moonvite</span>.encode_utf8(<span class="tok-s">&quot;console.log(2)\n&quot;</span>))
+  fs.write(<span class="tok-s">&quot;new.mbt&quot;</span>, <span class="tok-t">@moonvite</span>.encode_utf8(<span class="tok-s">&quot;fn main {}\n&quot;</span>))
+  <span class="tok-k">let</span> _ = fs.remove(<span class="tok-s">&quot;style.css&quot;</span>) <span class="tok-k">catch</span> { _ =&gt; () }
+  <span class="tok-k">let</span> after = try! <span class="tok-t">@moonvite</span>.snapshot_fs(fs, <span class="tok-s">&quot;&quot;</span>)
+  <span class="tok-k">let</span> changed = <span class="tok-t">@moonvite</span>.diff_snapshots(before, after)
   changed.sort()
-  println(&quot;before: \{before.length()} files&quot;)
-  for name in changed {
-    println(&quot;changed: &quot; + name)
+  println(<span class="tok-s">&quot;before: \{before.length()} files&quot;</span>)
+  <span class="tok-k">for</span> name <span class="tok-k">in</span> changed {
+    println(<span class="tok-s">&quot;changed: &quot;</span> + name)
   }
 }</code></pre>
           </div>
@@ -341,35 +373,36 @@ changed: style.css</pre>
         <header class="step-head">
           <span class="step-num" aria-hidden="true">07</span>
           <h2 class="step-title">Serve behind the jail</h2>
+          <span class="step-tag">serve</span>
         </header>
         <div class="step-copy">
           <p><code>DevServer::handle_request</code> is plain synchronous request handling. <code>/</code> and <code>/index.html</code> return the configured shell, <code>/__mvite_hmr</code> returns a <code>Connected</code> event with the current version, and every other path is resolved with <code>moonglob.jail_resolve</code> under the project root.</p><ul><li>Traversal such as <code>/../etc/passwd</code> returns 403</li><li>Missing files return 404; content types are inferred from the extension</li><li><code>to_asgi</code> adapts the same handler to <code>moonasgi</code></li></ul>
         </div>
         <div class="step-work">
-          <div class="code-panel">
+          <div class="code-panel plate">
             <div class="panel-head">
               <span class="panel-label">MOONBIT · serve.mbt</span>
               <button class="copy-key" type="button" data-copy="#code-serve">Copy</button>
             </div>
-            <pre class="code scroll" data-lang="mbt" id="code-serve"><code>test &quot;step 7 serve&quot; {
-  let fs = @vfs.MemFs::new()
-  fs.write(&quot;/app/main.js&quot;, @moonvite.encode_utf8(&quot;console.log(1)\n&quot;))
-  let server = @moonvite.DevServer::new(&quot;/app&quot;, fs)
-  for path in [
-    &quot;/&quot;,
-    &quot;/main.js&quot;,
-    &quot;/__mvite_hmr&quot;,
-    &quot;/../etc/passwd&quot;,
-    &quot;/missing.js&quot;,
+            <pre class="code scroll" data-lang="mbt" id="code-serve"><code><span class="tok-k">test</span> <span class="tok-s">&quot;step 7 serve&quot;</span> {
+  <span class="tok-k">let</span> fs = <span class="tok-t">@vfs</span>.<span class="tok-t">MemFs</span>::new()
+  fs.write(<span class="tok-s">&quot;/app/main.js&quot;</span>, <span class="tok-t">@moonvite</span>.encode_utf8(<span class="tok-s">&quot;console.log(1)\n&quot;</span>))
+  <span class="tok-k">let</span> server = <span class="tok-t">@moonvite</span>.<span class="tok-t">DevServer</span>::new(<span class="tok-s">&quot;/app&quot;</span>, fs)
+  <span class="tok-k">for</span> path <span class="tok-k">in</span> [
+    <span class="tok-s">&quot;/&quot;</span>,
+    <span class="tok-s">&quot;/main.js&quot;</span>,
+    <span class="tok-s">&quot;/__mvite_hmr&quot;</span>,
+    <span class="tok-s">&quot;/../etc/passwd&quot;</span>,
+    <span class="tok-s">&quot;/missing.js&quot;</span>,
   ] {
-    let res = server.handle_request(@asgi_http.Request::{
-      http_method: &quot;GET&quot;,
+    <span class="tok-k">let</span> res = server.handle_request(<span class="tok-t">@asgi_http</span>.<span class="tok-t">Request</span>::{
+      http_method: <span class="tok-s">&quot;GET&quot;</span>,
       path,
-      query_string: b&quot;&quot;,
+      query_string: b<span class="tok-s">&quot;&quot;</span>,
       headers: [],
-      body: b&quot;&quot;,
+      body: b<span class="tok-s">&quot;&quot;</span>,
     })
-    println(&quot;\{path} -&gt; \{res.status}&quot;)
+    println(<span class="tok-s">&quot;\{path} -&gt; \{res.status}&quot;</span>)
   }
 }</code></pre>
           </div>
@@ -387,55 +420,56 @@ changed: style.css</pre>
         <header class="step-head">
           <span class="step-num" aria-hidden="true">08</span>
           <h2 class="step-title">Hook a plugin</h2>
+          <span class="step-tag">plugin</span>
         </header>
         <div class="step-copy">
           <p>Any struct can implement the open <code>VitePlugin</code> trait. <code>resolve_id</code> may map a request path to another one, and <code>transform</code> may return rewritten text for a file before it leaves the server. Plugins run in array order.</p><ul><li>Here <code>/alias.js</code> resolves to <code>main.js</code> and gets a banner comment</li><li>Transform only runs when the file decodes as UTF-8 text</li><li>Binary files pass through untouched</li></ul>
         </div>
         <div class="step-work">
-          <div class="code-panel">
+          <div class="code-panel plate">
             <div class="panel-head">
               <span class="panel-label">MOONBIT · plugin.mbt</span>
               <button class="copy-key" type="button" data-copy="#code-plugin">Copy</button>
             </div>
-            <pre class="code scroll" data-lang="mbt" id="code-plugin"><code>priv struct BannerPlugin {}
+            <pre class="code scroll" data-lang="mbt" id="code-plugin"><code><span class="tok-k">priv</span> <span class="tok-k">struct</span> <span class="tok-t">BannerPlugin</span> {}
 
-impl @moonvite.VitePlugin for BannerPlugin with fn name(_self) {
-  &quot;banner&quot;
+<span class="tok-k">impl</span> <span class="tok-t">@moonvite</span>.<span class="tok-t">VitePlugin</span> <span class="tok-k">for</span> <span class="tok-t">BannerPlugin</span> <span class="tok-k">with</span> <span class="tok-k">fn</span> name(_self) {
+  <span class="tok-s">&quot;banner&quot;</span>
 }
 
-impl @moonvite.VitePlugin for BannerPlugin with fn resolve_id(_self, id) {
-  if id == &quot;alias.js&quot; {
-    Some(&quot;main.js&quot;)
-  } else {
-    None
+<span class="tok-k">impl</span> <span class="tok-t">@moonvite</span>.<span class="tok-t">VitePlugin</span> <span class="tok-k">for</span> <span class="tok-t">BannerPlugin</span> <span class="tok-k">with</span> <span class="tok-k">fn</span> resolve_id(_self, id) {
+  <span class="tok-k">if</span> id == <span class="tok-s">&quot;alias.js&quot;</span> {
+    <span class="tok-t">Some</span>(<span class="tok-s">&quot;main.js&quot;</span>)
+  } <span class="tok-k">else</span> {
+    <span class="tok-t">None</span>
   }
 }
 
-impl @moonvite.VitePlugin for BannerPlugin with fn transform(_self, id, src) {
-  if id.has_suffix(&quot;.js&quot;) {
-    Some(&quot;/* built by mvite */\n&quot; + src)
-  } else {
-    None
+<span class="tok-k">impl</span> <span class="tok-t">@moonvite</span>.<span class="tok-t">VitePlugin</span> <span class="tok-k">for</span> <span class="tok-t">BannerPlugin</span> <span class="tok-k">with</span> <span class="tok-k">fn</span> transform(_self, id, src) {
+  <span class="tok-k">if</span> id.has_suffix(<span class="tok-s">&quot;.js&quot;</span>) {
+    <span class="tok-t">Some</span>(<span class="tok-s">&quot;/* built by mvite */\n&quot;</span> + src)
+  } <span class="tok-k">else</span> {
+    <span class="tok-t">None</span>
   }
 }
 
-test &quot;step 8 plugin&quot; {
-  let fs = @vfs.MemFs::new()
-  fs.write(&quot;/app/main.js&quot;, @moonvite.encode_utf8(&quot;console.log(1)\n&quot;))
-  let server = @moonvite.DevServer::new(
-    &quot;/app&quot;,
+<span class="tok-k">test</span> <span class="tok-s">&quot;step 8 plugin&quot;</span> {
+  <span class="tok-k">let</span> fs = <span class="tok-t">@vfs</span>.<span class="tok-t">MemFs</span>::new()
+  fs.write(<span class="tok-s">&quot;/app/main.js&quot;</span>, <span class="tok-t">@moonvite</span>.encode_utf8(<span class="tok-s">&quot;console.log(1)\n&quot;</span>))
+  <span class="tok-k">let</span> server = <span class="tok-t">@moonvite</span>.<span class="tok-t">DevServer</span>::new(
+    <span class="tok-s">&quot;/app&quot;</span>,
     fs,
-    plugins=[BannerPlugin::{ }],
+    plugins=[<span class="tok-t">BannerPlugin</span>::{ }],
   )
-  let res = server.handle_request(@asgi_http.Request::{
-    http_method: &quot;GET&quot;,
-    path: &quot;/alias.js&quot;,
-    query_string: b&quot;&quot;,
+  <span class="tok-k">let</span> res = server.handle_request(<span class="tok-t">@asgi_http</span>.<span class="tok-t">Request</span>::{
+    http_method: <span class="tok-s">&quot;GET&quot;</span>,
+    path: <span class="tok-s">&quot;/alias.js&quot;</span>,
+    query_string: b<span class="tok-s">&quot;&quot;</span>,
     headers: [],
-    body: b&quot;&quot;,
+    body: b<span class="tok-s">&quot;&quot;</span>,
   })
-  println(&quot;status = \{res.status}&quot;)
-  let body = @utf8.decode(res.body[:]) catch { _ =&gt; &quot;&quot; }
+  println(<span class="tok-s">&quot;status = \{res.status}&quot;</span>)
+  <span class="tok-k">let</span> body = <span class="tok-t">@utf8</span>.decode(res.body[:]) <span class="tok-k">catch</span> { _ =&gt; <span class="tok-s">&quot;&quot;</span> }
   println(body)
 }</code></pre>
           </div>
@@ -451,38 +485,39 @@ console.log(1)</pre>
         <header class="step-head">
           <span class="step-num" aria-hidden="true">09</span>
           <h2 class="step-title">Push an HMR frame</h2>
+          <span class="step-tag">hmr</span>
         </header>
         <div class="step-copy">
           <p><code>HmrEvent</code> has four shapes: <code>Connected</code>, <code>FullReload</code>, <code>ModuleUpdate</code> and <code>BuildError</code>. <code>to_json_string</code> writes compact JSON and <code>to_ws_frame</code> wraps it in an unmasked RFC 6455 text frame; <code>decode_ws_frame</code> reads a frame back and returns the text plus consumed bytes.</p><ul><li>JSON field names are fixed: <code>type</code>, plus <code>version</code>, <code>path</code> or <code>message</code></li><li>The frame is a single text frame with FIN set</li><li>Truncated frames return <code>None</code>; invalid UTF-8 raises <code>Refused::WsError</code></li></ul>
         </div>
         <div class="step-work">
-          <div class="code-panel">
+          <div class="code-panel plate">
             <div class="panel-head">
               <span class="panel-label">MOONBIT · hmr.mbt</span>
               <button class="copy-key" type="button" data-copy="#code-hmr">Copy</button>
             </div>
-            <pre class="code scroll" data-lang="mbt" id="code-hmr"><code>fn frame_hex(bytes : Bytes) -&gt; String {
-  let digits = &quot;0123456789abcdef&quot;
-  let out = StringBuilder()
-  for b in bytes {
-    let i = b.to_int()
-    out.write_char(digits[(i &gt;&gt; 4) &amp; 0xf].to_int().unsafe_to_char())
+            <pre class="code scroll" data-lang="mbt" id="code-hmr"><code><span class="tok-k">fn</span> frame_hex(bytes : <span class="tok-t">Bytes</span>) -&gt; <span class="tok-t">String</span> {
+  <span class="tok-k">let</span> digits = <span class="tok-s">&quot;0123456789abcdef&quot;</span>
+  <span class="tok-k">let</span> out = <span class="tok-t">StringBuilder</span>()
+  <span class="tok-k">for</span> b <span class="tok-k">in</span> bytes {
+    <span class="tok-k">let</span> i = b.to_int()
+    out.write_char(digits[(i &gt;&gt; <span class="tok-n">4</span>) &amp; 0xf].to_int().unsafe_to_char())
     out.write_char(digits[i &amp; 0xf].to_int().unsafe_to_char())
   }
   out.to_string()
 }
 
-test &quot;step 9 hmr&quot; {
-  let event = @moonvite.HmrEvent::ModuleUpdate(
-    path=&quot;src/ui.mbt&quot;,
-    version=4,
+<span class="tok-k">test</span> <span class="tok-s">&quot;step 9 hmr&quot;</span> {
+  <span class="tok-k">let</span> event = <span class="tok-t">@moonvite</span>.<span class="tok-t">HmrEvent</span>::<span class="tok-t">ModuleUpdate</span>(
+    path=<span class="tok-s">&quot;src/ui.mbt&quot;</span>,
+    version=<span class="tok-n">4</span>,
   )
-  let json = event.to_json_string()
-  let frame = event.to_ws_frame()
+  <span class="tok-k">let</span> json = event.to_json_string()
+  <span class="tok-k">let</span> frame = event.to_ws_frame()
   println(json)
-  println(&quot;\{frame.length()} bytes: \{frame_hex(frame)}&quot;)
-  let decoded = @moonvite.decode_ws_frame(frame[:]).unwrap()
-  println(&quot;roundtrip = \{decoded.0 == json}&quot;)
+  println(<span class="tok-s">&quot;\{frame.length()} bytes: \{frame_hex(frame)}&quot;</span>)
+  <span class="tok-k">let</span> decoded = <span class="tok-t">@moonvite</span>.decode_ws_frame(frame[:]).unwrap()
+  println(<span class="tok-s">&quot;roundtrip = \{decoded.0 == json}&quot;</span>)
 }</code></pre>
           </div>
           <div class="output-panel">
@@ -495,7 +530,7 @@ roundtrip = true</pre>
       </article>
     </div>
     <div class="wrap">
-      <div class="guide-foot">
+      <div class="guide-foot plate">
         <div>
           <h2>Next: break something on purpose.</h2>
           <p>The playground runs a MoonBit module graph compiled to JavaScript. Edit a shard and watch invalidation stop at an HMR boundary.</p>
@@ -507,13 +542,14 @@ roundtrip = true</pre>
 </main>
 <footer class="rack-foot">
   <div class="foot-tape" aria-hidden="true"></div>
+  <span class="foot-ghost" aria-hidden="true">moonvite</span>
   <div class="foot-inner">
     <div>
       <a class="brand foot-brand" href="./index.html" aria-label="moonvite home">
-        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/></svg>
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><g class="mark-frame"><path d="M20 12H108L114 18V26H14V18Z"/><path d="M14 26H28V112H14Z"/><path d="M100 26H114V112H100Z"/><path d="M4 112H36L38 121H2Z"/><path d="M92 112H124L126 121H90Z"/><path d="M28 26H40L28 40Z"/><path d="M87 26H93V47H87Z"/></g><path class="mark-moon" transform="translate(22 37) scale(0.56)" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" transform="translate(46 36) scale(0.48)" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/><g class="mark-coupler"><path d="M15 13H27V25H15Z"/><path d="M101 13H113V25H101Z"/></g></svg>
         <span class="brand-text"><span class="brand-name">moonvite</span><span class="brand-sub">scaffold · hmr · hash</span></span>
       </a>
-      <p class="foot-note">A multi-target frontend loop for MoonBit: scaffold a project, watch it rebuild, hash what changed, and push one WebSocket frame.</p>
+      <p class="foot-note">A multi-target frontend scaffold for MoonBit: raise a project, watch the tree, hash what changed, and push one WebSocket frame.</p>
     </div>
     <nav class="foot-links" aria-label="Footer">
       <a href="./index.html">Home</a>

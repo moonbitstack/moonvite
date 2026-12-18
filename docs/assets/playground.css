@@ -1,29 +1,33 @@
 /* moonvite playground — live multi-target module graph studio. */
 
 .play-hero {
-  padding-bottom: clamp(18px, 3vw, 30px);
+  padding-bottom: clamp(20px, 3vw, 34px);
+}
+
+.play-hero .page-hero-grid {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .play-flags {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 9px 12px;
-  margin-top: 18px;
+  gap: 10px 14px;
+  margin-top: 20px;
 }
 
 .engine-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 7px 12px;
+  padding: 7px 12px 8px;
   background: var(--lime);
   color: var(--on-bright);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  clip-path: polygon(6% 0, 100% 8%, 94% 100%, 0 90%);
+  clip-path: var(--chamfer-sm);
 }
 
 .engine-badge.is-off {
@@ -35,19 +39,19 @@
 }
 
 .engine-warning {
-  margin: 12px 0 0;
+  margin: 14px 0 0;
   padding: 12px 14px;
   background: var(--paper);
+  border: 2px solid var(--coral);
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  clip-path: polygon(0 6px, calc(100% - 12px) 0, 100% 10px, calc(100% - 6px) 100%, 6px calc(100% - 6px), 0 90%);
 }
 
 .studio-wrap {
-  padding: clamp(10px, 2vw, 20px) 0 clamp(20px, 4vw, 44px);
+  padding: clamp(12px, 2vw, 22px) 0 clamp(20px, 4vw, 44px);
 }
 
 .studio {
@@ -55,16 +59,15 @@
   margin: 0 auto;
   padding: 0 var(--pad);
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: clamp(14px, 2vw, 22px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(16px, 2vw, 24px);
+  align-items: stretch;
 }
 
 .panel-cut {
   min-width: 0;
-  padding: clamp(16px, 2.2vw, 24px);
-  background: var(--paper);
-  clip-path: polygon(0 14px, calc(100% - 22px) 0, 100% 24px, calc(100% - 8px) 100%, 14px calc(100% - 10px), 0 calc(100% - 28px));
+  padding: clamp(18px, 2.2vw, 26px);
+  --plate-bg: var(--paper);
 }
 
 .studio-graph,
@@ -79,43 +82,44 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 10px 16px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--ink);
 }
 
 .studio-head h2 {
-  margin: 4px 0 0;
+  margin: 5px 0 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
 }
 
 .target-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
 }
 
 .target-tab {
   padding: 8px 13px 9px;
   border: 0;
-  background: var(--bg);
+  background: var(--paper-2);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   cursor: pointer;
-  clip-path: polygon(7% 0, 100% 8%, 93% 100%, 0 90%);
-  transition: background-color 0.16s ease, transform 0.16s ease;
+  clip-path: var(--chamfer-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .target-tab:hover {
   background: var(--coral);
   color: var(--on-bright);
-  transform: translateY(-2px);
 }
 
 .target-tab.is-active {
@@ -125,11 +129,14 @@
 
 .graph-stage {
   position: relative;
-  padding: 6px;
-  background:
-    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 14%, transparent) 1.2px, transparent 1.4px) 0 0 / 22px 22px,
-    var(--bg);
-  clip-path: polygon(0 12px, calc(100% - 18px) 0, 100% 16px, 100% 100%, 12px 100%, 0 calc(100% - 18px));
+  padding: 8px;
+  border: 2px solid var(--ink);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 6%, transparent) 1px, transparent 1px),
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--ink) 22%, transparent) 1.2px, transparent 1.5px);
+  background-size: 48px 48px, 48px 48px, 24px 24px;
 }
 
 .module-graph {
@@ -142,12 +149,15 @@
 .graph-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px 14px;
-  margin-top: 12px;
+  gap: 8px 16px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-2);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
+  font-weight: 600;
   letter-spacing: 0.04em;
-  color: var(--ink-soft);
+  color: var(--ink-2);
 }
 
 .legend-key {
@@ -160,8 +170,8 @@
   display: inline-block;
   width: 11px;
   height: 11px;
-  clip-path: polygon(0 0, 100% 18%, 86% 100%, 10% 82%);
   background: var(--ink);
+  clip-path: polygon(0 0, 100% 18%, 86% 100%, 10% 82%);
 }
 
 .lg.clean {
@@ -190,10 +200,10 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 18px;
-  margin-top: 8px;
+  margin-top: 10px;
   font-family: var(--font-mono);
-  font-size: 0.66rem;
-  color: var(--ink-soft);
+  font-size: 0.65rem;
+  color: var(--ink-2);
 }
 
 /* SVG nodes and edges */
@@ -201,28 +211,25 @@
 .module-graph .edge {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 2.4;
-  opacity: 0.45;
+  stroke-width: 2.2;
+  opacity: 0.42;
 }
 
 .module-graph .edge.is-live {
-  stroke: var(--coral);
+  stroke: var(--coral-deep);
   stroke-width: 3.4;
-  stroke-dasharray: 10 12;
+  stroke-dasharray: 10 11;
   opacity: 1;
   animation: edge-flow 1.1s linear infinite;
 }
 
-.module-graph #graphArrow path {
-  fill: var(--ink);
-  opacity: 0.5;
+html[data-theme="dark"] .module-graph .edge.is-live {
+  stroke: var(--coral);
 }
 
-.module-graph .edge-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  fill: var(--ink-soft);
-  opacity: 0.7;
+.module-graph #graphArrow path {
+  fill: var(--ink);
+  opacity: 0.55;
 }
 
 .module-graph .node {
@@ -240,7 +247,7 @@
 
 .module-graph .node-shadow {
   fill: var(--shadow);
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .module-graph .node-shape {
@@ -317,22 +324,22 @@
 .module-graph .node-hash {
   font-family: var(--font-mono);
   font-size: 9.5px;
-  fill: var(--ink-soft);
+  fill: var(--ink-2);
   pointer-events: none;
 }
 
 /* editor */
 
 .editor-state {
-  padding: 4px 9px;
-  background: var(--bg);
+  padding: 4px 9px 5px;
+  background: var(--paper-2);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  clip-path: polygon(6% 0, 100% 8%, 94% 100%, 0 90%);
+  clip-path: var(--chamfer-sm);
 }
 
 .editor-state.is-dirty,
@@ -354,15 +361,15 @@
 .source-editor {
   display: block;
   width: 100%;
-  min-height: 270px;
+  min-height: 264px;
   padding: 14px 15px;
   border: 2px solid var(--ink);
   border-radius: 0;
-  background: var(--night);
+  background: var(--slab);
   color: var(--night-ink);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.65;
+  font-size: 0.77rem;
+  line-height: 1.66;
   tab-size: 2;
   resize: vertical;
 }
@@ -376,54 +383,49 @@
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
-  margin-top: 10px;
-}
-
-.shard-btn.small {
-  padding: 9px 13px 10px;
-  font-size: 0.66rem;
+  margin-top: 12px;
 }
 
 .mini-key {
   padding: 8px 11px 9px;
   border: 0;
-  background: var(--bg);
+  background: var(--paper-2);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.63rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   cursor: pointer;
-  clip-path: polygon(7% 0, 100% 7%, 93% 100%, 0 92%);
-  transition: background-color 0.16s ease, transform 0.16s ease;
+  clip-path: var(--chamfer-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .mini-key:hover {
   background: var(--lime);
   color: var(--on-bright);
-  transform: translateY(-2px);
 }
 
 .sample-rail {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 11px;
-  padding-top: 11px;
-  border-top: 1px dashed var(--line);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line-2);
 }
 
 .sample-key {
-  padding: 6px 9px;
+  padding: 6px 9px 7px;
   border: 0;
-  background: var(--paper-2);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.61rem;
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  clip-path: polygon(5% 0, 100% 6%, 95% 100%, 0 94%);
+  clip-path: var(--chamfer-sm);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .sample-key:hover {
@@ -432,12 +434,47 @@
 }
 
 .edit-hint {
-  margin: 10px 0 0;
-  color: var(--ink-soft);
+  margin: 11px 0 0;
+  color: var(--ink-2);
   font-size: 0.78rem;
 }
 
 /* trace */
+
+.studio-trace {
+  display: flex;
+  flex-direction: column;
+}
+
+.trace-rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+
+.trace-rail span {
+  padding: 4px 8px 5px;
+  background: var(--paper-2);
+  clip-path: var(--chamfer-sm);
+}
+
+.trace-rail i {
+  font-style: normal;
+  color: var(--coral-deep);
+}
+
+html[data-theme="dark"] .trace-rail i {
+  color: var(--coral);
+}
 
 .trace-lines {
   display: flex;
@@ -456,28 +493,32 @@
   padding: 9px 11px;
   background: var(--bg);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   overflow-wrap: anywhere;
-  clip-path: polygon(0 4px, calc(100% - 8px) 0, 100% 7px, calc(100% - 4px) 100%, 4px calc(100% - 3px), 0 88%);
+}
+
+.trace-lines li.trace-note {
+  background: transparent;
+  padding: 4px 2px;
 }
 
 .trace-lines .trace-note {
   font-family: var(--font-body);
   font-size: 0.78rem;
-  color: var(--ink-soft);
+  color: var(--ink-2);
 }
 
 .trace-tag {
   flex: 0 0 auto;
-  padding: 3px 7px;
+  padding: 3px 7px 4px;
   background: var(--ink);
   color: var(--paper);
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  clip-path: polygon(6% 0, 100% 8%, 94% 100%, 0 90%);
+  clip-path: var(--chamfer-sm);
 }
 
 .trace-tag.changed {
@@ -491,7 +532,7 @@
 }
 
 .trace-tag.dirty {
-  background: color-mix(in srgb, var(--coral) 45%, var(--paper));
+  background: color-mix(in srgb, var(--coral) 40%, var(--paper));
   color: var(--ink);
 }
 
@@ -510,7 +551,7 @@
 .event-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
-  gap: 12px 16px;
+  gap: 14px 16px;
 }
 
 .event-grid > div:last-child {
@@ -518,18 +559,18 @@
 }
 
 .wire-block {
-  min-height: 50px;
-  margin: 5px 0 0;
+  min-height: 52px;
+  margin: 6px 0 0;
   padding: 11px 13px;
-  background: var(--night);
+  background: var(--slab);
+  border: 2px solid var(--night);
   color: var(--night-ink);
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  line-height: 1.55;
+  font-size: 0.73rem;
+  line-height: 1.56;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   overflow-x: auto;
-  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
 }
 
 .wire-block.hex {
@@ -546,6 +587,10 @@
   font-family: var(--font-mono);
   font-size: 0.62rem;
   font-weight: 700;
+  color: var(--coral-deep);
+}
+
+html[data-theme="dark"] .frame-state {
   color: var(--coral);
 }
 
@@ -558,61 +603,87 @@
 .target-ledgers {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(8px, 1.4vw, 14px);
+  gap: clamp(10px, 1.5vw, 16px);
 }
 
 .target-ledger {
+  --plate-bg: var(--paper);
+  position: relative;
+  isolation: isolate;
+  filter: drop-shadow(6px 7px 0 var(--shadow));
   min-width: 0;
-  padding: 14px 14px 16px;
-  background: var(--bg);
-  clip-path: polygon(0 8px, calc(100% - 12px) 0, 100% 12px, calc(100% - 6px) 100%, 8px calc(100% - 6px), 0 92%);
+  padding: 15px 14px 17px;
   display: flex;
   flex-direction: column;
   gap: 5px;
   transition: transform 0.18s ease;
 }
 
+.target-ledger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--ink);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.target-ledger::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  background: var(--plate-bg);
+  clip-path: polygon(0 0, calc(100% - 11px) 0, 100% 11px, 100% 100%, 11px 100%, 0 calc(100% - 11px));
+}
+
 .target-ledger.is-active {
-  background: var(--lime);
+  --plate-bg: var(--lime);
   color: var(--on-bright);
-  transform: translateY(-4px) rotate(-0.5deg);
+  transform: translateY(-4px);
 }
 
 .target-ledger h3 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.3rem, 2vw, 1.8rem);
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
   line-height: 0.88;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
 }
 
 .target-ledger .ledger-note {
   margin: 0;
   font-size: 0.72rem;
-  color: var(--ink-soft);
+  color: var(--ink-2);
   overflow-wrap: anywhere;
 }
 
 .target-ledger.is-active .ledger-note,
 .target-ledger.is-active .ledger-flag {
-  color: rgba(20, 21, 26, 0.74);
+  color: rgba(20, 21, 26, 0.76);
 }
 
 .target-ledger .ledger-flag {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  color: var(--ink-soft);
+  font-size: 0.59rem;
+  color: var(--ink-2);
   overflow-wrap: anywhere;
 }
 
 .target-ledger .entry-file {
-  margin-top: 4px;
+  margin-top: 5px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--line-2);
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   font-weight: 600;
   overflow-wrap: anywhere;
   word-break: break-all;
+}
+
+.target-ledger.is-active .entry-file {
+  border-top-color: rgba(20, 21, 26, 0.3);
 }
 
 .target-ledger dl {
@@ -621,13 +692,13 @@
   gap: 2px 8px;
   margin: 4px 0 0;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.63rem;
 }
 
 .target-ledger dt {
-  color: var(--ink-soft);
+  color: var(--ink-2);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 
 .target-ledger dd {
@@ -637,7 +708,7 @@
 }
 
 .target-ledger.is-active dt {
-  color: rgba(20, 21, 26, 0.64);
+  color: rgba(20, 21, 26, 0.66);
 }
 
 .sr-only {
@@ -654,7 +725,7 @@
 
 @keyframes edge-flow {
   from {
-    stroke-dashoffset: 44;
+    stroke-dashoffset: 42;
   }
 
   to {

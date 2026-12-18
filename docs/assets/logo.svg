@@ -1,14 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="moonvite">
   <defs>
-    <linearGradient id="mv-moon" x1="8" y1="20" x2="100" y2="118" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FF5C3B"/>
-      <stop offset="1" stop-color="#FF8E3C"/>
+    <linearGradient id="mv-moon" x1="10" y1="20" x2="100" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FF6A3D"/>
+      <stop offset="1" stop-color="#F23A1E"/>
     </linearGradient>
-    <linearGradient id="mv-bolt" x1="58" y1="24" x2="108" y2="106" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#D6FF4B"/>
-      <stop offset="1" stop-color="#9BE82E"/>
+    <linearGradient id="mv-bolt" x1="60" y1="40" x2="105" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E4FF63"/>
+      <stop offset="1" stop-color="#B9E81F"/>
     </linearGradient>
   </defs>
-  <path fill="url(#mv-moon)" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/>
-  <path fill="url(#mv-bolt)" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/>
+  <g fill="#14151a">
+    <path d="M20 12H108L114 18V26H14V18Z"/>
+    <path d="M14 26H28V112H14Z"/>
+    <path d="M100 26H114V112H100Z"/>
+    <path d="M4 112H36L38 121H2Z"/>
+    <path d="M92 112H124L126 121H90Z"/>
+    <path d="M28 26H40L28 40Z"/>
+    <path d="M87 26H93V47H87Z"/>
+  </g>
+  <path fill="url(#mv-moon)" transform="translate(22 37) scale(0.56)" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/>
+  <path fill="url(#mv-bolt)" transform="translate(46 36) scale(0.48)" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/>
+  <g fill="#C8F43F">
+    <path d="M15 13H27V25H15Z"/>
+    <path d="M101 13H113V25H101Z"/>
+  </g>
 </svg>

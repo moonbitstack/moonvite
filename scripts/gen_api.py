@@ -585,10 +585,10 @@ def main() -> int:
     body = f'''<main id="main">
 <div class="api-layout">
   <aside class="api-side scroll" aria-label="API navigation">
-    <div class="side-filter">
+    <div class="side-filter plate">
       <label class="micro" for="apiFilter">FILTER ITEMS</label>
       <input class="field" id="apiFilter" type="search" placeholder="Filter by name…" autocomplete="off" spellcheck="false">
-      <span class="micro"><span id="apiCount" data-total="{total_items}">{total_items}</span> items</span>
+      <span class="micro"><b id="apiCount" data-total="{total_items}">{total_items}</b> items indexed</span>
     </div>
     <nav aria-label="Packages">
       {"".join(sidebar_links)}
@@ -596,15 +596,26 @@ def main() -> int:
   </aside>
 
   <div class="api-main">
-    <header class="api-mast">
-      <p class="eyebrow"><span class="eyebrow-key">API REFERENCE</span>generated from pkg.generated.mbti</p>
-      <h1>Every name,<br>on the panel.</h1>
-      <p>This page is generated from each package's <code>pkg.generated.mbti</code> and the <code>///</code> comments above the declarations. Every public type, function, value, error, trait and impl emitted by the compiler appears below.</p>
-      <div class="api-meta-row">
-        <span class="meta-chip">version <b data-src="version">{version}</b></span>
-        <span class="meta-chip"><b>{len(packages)}</b> packages</span>
-        <span class="meta-chip"><b>{total_items}</b> public items</span>
-        <span class="meta-chip">{html.escape(kind_summary)}</span>
+    <header class="api-mast plate">
+      <div class="api-mast-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-key">API REFERENCE</span>generated from pkg.generated.mbti</p>
+          <h1>Every name,<br><span class="hot">on the panel.</span></h1>
+          <p>This page is generated from each package's <code>pkg.generated.mbti</code> and the <code>///</code> comments above the declarations. Every public type, function, value, error, trait and impl emitted by the compiler appears below.</p>
+          <div class="api-meta-row">
+            <span class="meta-chip">version <b data-src="version">{version}</b></span>
+            <span class="meta-chip"><b>{len(packages)}</b> packages</span>
+            <span class="meta-chip"><b>{total_items}</b> public items</span>
+            <span class="meta-chip">{html.escape(kind_summary)}</span>
+          </div>
+        </div>
+        <div class="title-block" aria-label="Document title block">
+          <div class="title-block-row"><span>Project</span><span>moonvite</span></div>
+          <div class="title-block-row"><span>Sheet</span><span>API · 01/01</span></div>
+          <div class="title-block-row"><span>Revision</span><span>{version}</span></div>
+          <div class="title-block-row"><span>Packages</span><span>{len(packages)}</span></div>
+          <div class="title-block-row"><span>Items</span><span>{total_items}</span></div>
+        </div>
       </div>
     </header>
 

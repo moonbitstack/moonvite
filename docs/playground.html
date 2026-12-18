@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Playground — moonvite</title>
 <meta name="description" content="Interactive moonvite playground: a MoonBit module graph compiled to JavaScript, live incremental invalidation traces, HMR WebSocket frames and four target ledgers.">
-<meta name="theme-color" content="#f8f3e6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#090a0e" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cpath fill='%23FF5C3B' d='M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z'/%3E%3Cpath fill='%23D6FF4B' d='M93 21L58 68L80 68L64 111L111 56L86 56Z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#fbf6e9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b10" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cg fill='%2314151a'%3E%3Cpath d='M20 12H108L114 18V26H14V18Z'/%3E%3Cpath d='M14 26H28V112H14Z'/%3E%3Cpath d='M100 26H114V112H100Z'/%3E%3Cpath d='M4 112H36L38 121H2Z'/%3E%3Cpath d='M92 112H124L126 121H90Z'/%3E%3Cpath d='M28 26H40L28 40Z'/%3E%3Cpath d='M87 26H93V47H87Z'/%3E%3C/g%3E%3Cpath fill='%23ff5a36' transform='translate(22 37) scale(.56)' d='M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z'/%3E%3Cpath fill='%23d2f24a' transform='translate(46 36) scale(.48)' d='M93 21L58 68L80 68L64 111L111 56L86 56Z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap">
@@ -16,12 +16,12 @@
 <script>(function(){var d=document.documentElement;var m="system";try{m=sessionStorage.getItem("moonvite-theme")||"system"}catch(e){}var dark=false;if(m==="dark")dark=true;else if(m==="light")dark=false;else if(m==="scheduled"){try{var tz=sessionStorage.getItem("moonvite-tz")||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";var h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(new Date()));dark=h<7||h>=19}catch(e){dark=matchMedia("(prefers-color-scheme: dark)").matches}}else{dark=matchMedia("(prefers-color-scheme: dark)").matches}d.dataset.theme=dark?"dark":"light";try{var lg=sessionStorage.getItem("moonvite-lang");if(!lg){var raw=(navigator.languages&&navigator.languages[0])||navigator.language||"en";var low=String(raw).toLowerCase();lg=low.indexOf("zh")===0?"zh":low.indexOf("en")===0?"en":"en";sessionStorage.setItem("moonvite-lang",lg)}d.lang=lg}catch(e){}})();</script>
 <script src="assets/site.js" defer></script>
 </head>
-<body class="page-playground">
+<body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="rack-head">
   <div class="head-inner">
     <a class="brand" href="./index.html" aria-label="moonvite home">
-      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/></svg>
+      <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><g class="mark-frame"><path d="M20 12H108L114 18V26H14V18Z"/><path d="M14 26H28V112H14Z"/><path d="M100 26H114V112H100Z"/><path d="M4 112H36L38 121H2Z"/><path d="M92 112H124L126 121H90Z"/><path d="M28 26H40L28 40Z"/><path d="M87 26H93V47H87Z"/></g><path class="mark-moon" transform="translate(22 37) scale(0.56)" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" transform="translate(46 36) scale(0.48)" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/><g class="mark-coupler"><path d="M15 13H27V25H15Z"/><path d="M101 13H113V25H101Z"/></g></svg>
       <span class="brand-text"><span class="brand-name">moonvite</span><span class="brand-sub">scaffold · hmr · hash</span></span>
     </a>
     <nav class="rack-nav" aria-label="Site">
@@ -67,16 +67,11 @@
 </header>
 <main id="main">
   <section class="page-hero play-hero" aria-labelledby="play-title">
-    <svg class="page-hero-art" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <polygon class="hc-lime" points="1080,0 1440,0 1440,270 1290,332 1100,220 966,86"/>
-        <polygon class="hc-coral" points="1210,330 1440,268 1440,500 1250,500 1108,420"/>
-        <polygon class="hc-blue" points="0,474 136,446 208,492 150,560 0,560"/>
-        <polygon class="hc-ink" points="72,58 212,22 270,96 140,144 52,114"/>
-        <g transform="translate(1090 68) scale(1.36)">
-          <path class="hc-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/>
-          <path class="hc-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/>
-        </g>
-        <path class="hc-dash" d="M700 84 L 960 190 M 740 138 L 1010 250"/>
+    <svg class="page-hero-art" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <polygon class="ha-lime" points="1180,0 1440,0 1440,190 1326,252 1204,170 1120,60"/>
+        <polygon class="ha-coral" points="1290,286 1440,236 1440,420 1322,420 1226,356"/>
+        <polygon class="ha-blue" points="0,344 172,296 256,376 192,420 0,420"/>
+        <path class="ha-dim" d="M720 50 H1020 M720 44 V56 M1020 44 V56"/>
       </svg>
     <div class="wrap page-hero-grid">
       <div>
@@ -95,7 +90,7 @@
 
   <section class="studio-wrap" aria-label="Interactive module graph studio">
     <div class="studio">
-      <div class="studio-graph panel-cut">
+      <div class="studio-graph panel-cut plate">
         <div class="studio-head">
           <div>
             <span class="micro">MULTI-TARGET MODULE DEPENDENCY GRAPH</span>
@@ -124,7 +119,7 @@
         </div>
       </div>
 
-      <div class="studio-editor panel-cut">
+      <div class="studio-editor panel-cut plate">
         <div class="studio-head">
           <div>
             <span class="micro">SOURCE SHARD</span>
@@ -150,7 +145,7 @@
         <p class="edit-hint" id="editHint">Pick a shard, edit the source, and the engine recomputes hashes, manifests, invalidation and frames.</p>
       </div>
 
-      <div class="studio-trace panel-cut">
+      <div class="studio-trace panel-cut plate">
         <div class="studio-head">
           <div>
             <span class="micro">INVALIDATION TRACE</span>
@@ -158,9 +153,12 @@
           </div>
         </div>
         <ol class="trace-lines" id="traceList"></ol>
+        <div class="trace-rail" aria-hidden="true">
+          <span>edit</span><i>→</i><span>dirty</span><i>→</i><span>invalidated</span><i>→</i><span>boundary</span><i>→</i><span>frame</span>
+        </div>
       </div>
 
-      <div class="studio-events panel-cut">
+      <div class="studio-events panel-cut plate">
         <div class="studio-head">
           <div>
             <span class="micro">HMR WIRE</span>
@@ -183,7 +181,7 @@
         </div>
       </div>
 
-      <div class="studio-targets panel-cut">
+      <div class="studio-targets panel-cut plate">
         <div class="studio-head">
           <div>
             <span class="micro">TARGET LEDGERS</span>
@@ -204,13 +202,14 @@
 <script type="module" src="assets/playground.js"></script>
 <footer class="rack-foot">
   <div class="foot-tape" aria-hidden="true"></div>
+  <span class="foot-ghost" aria-hidden="true">moonvite</span>
   <div class="foot-inner">
     <div>
       <a class="brand foot-brand" href="./index.html" aria-label="moonvite home">
-        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-moon" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/></svg>
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><g class="mark-frame"><path d="M20 12H108L114 18V26H14V18Z"/><path d="M14 26H28V112H14Z"/><path d="M100 26H114V112H100Z"/><path d="M4 112H36L38 121H2Z"/><path d="M92 112H124L126 121H90Z"/><path d="M28 26H40L28 40Z"/><path d="M87 26H93V47H87Z"/></g><path class="mark-moon" transform="translate(22 37) scale(0.56)" d="M110 16C60 8 16 34 12 72C8 104 42 122 84 118C56 110 34 92 36 66C38 42 66 26 110 16Z"/><path class="mark-bolt" transform="translate(46 36) scale(0.48)" d="M93 21L58 68L80 68L64 111L111 56L86 56Z"/><g class="mark-coupler"><path d="M15 13H27V25H15Z"/><path d="M101 13H113V25H101Z"/></g></svg>
         <span class="brand-text"><span class="brand-name">moonvite</span><span class="brand-sub">scaffold · hmr · hash</span></span>
       </a>
-      <p class="foot-note">A multi-target frontend loop for MoonBit: scaffold a project, watch it rebuild, hash what changed, and push one WebSocket frame.</p>
+      <p class="foot-note">A multi-target frontend scaffold for MoonBit: raise a project, watch the tree, hash what changed, and push one WebSocket frame.</p>
     </div>
     <nav class="foot-links" aria-label="Footer">
       <a href="./index.html">Home</a>
