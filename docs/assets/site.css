@@ -146,6 +146,72 @@ button {
   outline-offset: 3px;
 }
 
+/* overlay scrollbar: floats above the page, never reserves a gutter */
+
+.mv-scrollbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  z-index: 400;
+  pointer-events: none;
+}
+
+.mv-scrollbar::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  background: linear-gradient(to left, color-mix(in srgb, var(--ink) 9%, transparent), transparent);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.mv-scrollbar.is-active::before,
+.mv-scrollbar:hover::before {
+  opacity: 1;
+}
+
+.mv-scrollbar-thumb {
+  position: absolute;
+  top: 0;
+  right: 3px;
+  width: 7px;
+  min-height: 40px;
+  border-radius: 99px;
+  background: var(--coral);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent);
+  opacity: 0;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  transition: opacity 0.22s ease, background-color 0.16s ease, width 0.16s ease, right 0.16s ease;
+}
+
+.mv-scrollbar.is-active .mv-scrollbar-thumb,
+.mv-scrollbar:hover .mv-scrollbar-thumb,
+.mv-scrollbar.is-dragging .mv-scrollbar-thumb {
+  opacity: 1;
+}
+
+.mv-scrollbar-thumb:hover,
+.mv-scrollbar.is-dragging .mv-scrollbar-thumb {
+  right: 2px;
+  width: 9px;
+  background: var(--lime-deep);
+}
+
+.mv-scrollbar.is-dragging .mv-scrollbar-thumb {
+  cursor: grabbing;
+}
+
+html.at-top .mv-scrollbar-thumb {
+  opacity: 0 !important;
+}
+
 .skip-link {
   position: absolute;
   left: 12px;
@@ -170,9 +236,11 @@ button {
 /* ---------- custom scrollbars ---------- */
 
 @supports selector(::-webkit-scrollbar) {
+  /* The page scrollbar is an overlay drawn by site.js (.mv-scrollbar): the
+     native gutter is removed so full-bleed layers span 100vw. */
   html::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
+    width: 0;
+    height: 0;
   }
 
   html::-webkit-scrollbar-track {
@@ -180,10 +248,7 @@ button {
   }
 
   html::-webkit-scrollbar-thumb {
-    border: 3px solid transparent;
-    border-radius: 99px;
-    background-color: var(--coral);
-    background-clip: content-box;
+    background-color: transparent;
   }
 
   html.at-top::-webkit-scrollbar-thumb {
@@ -191,7 +256,7 @@ button {
   }
 
   html::-webkit-scrollbar-thumb:hover {
-    background-color: var(--lime-deep);
+    background-color: transparent;
   }
 
   .scroll::-webkit-scrollbar,
@@ -301,6 +366,8 @@ button {
   position: sticky;
   top: 0;
   z-index: 80;
+  width: 100vw;
+  max-width: 100vw;
   background: var(--paper);
   border-bottom: 2px solid var(--ink);
 }
@@ -890,9 +957,10 @@ html[data-theme="dark"] .title-dot {
 
 .hero-lede {
   margin: 0 0 26px;
-  max-width: 56ch;
+  max-width: 55ch;
   color: var(--ink-2);
   font-size: clamp(0.96rem, 1.2vw, 1.08rem);
+  text-wrap: pretty;
 }
 
 .hero-lede strong {
@@ -1333,6 +1401,7 @@ html[data-theme="dark"] .stat-num.accent {
   font-size: 0.94rem;
   max-width: 42ch;
   justify-self: end;
+  text-wrap: pretty;
 }
 
 /* feature shards */
@@ -1415,6 +1484,7 @@ html[data-theme="dark"] .stat-num.accent {
   font-size: clamp(1.42rem, 2.3vw, 2rem);
   line-height: 0.98;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .shard-card p {
@@ -1422,6 +1492,7 @@ html[data-theme="dark"] .stat-num.accent {
   max-width: 48ch;
   color: var(--ink-2);
   font-size: 0.92rem;
+  text-wrap: pretty;
 }
 
 .card-list {
@@ -1521,22 +1592,8 @@ html[data-theme="dark"] .stat-num.accent {
   background: var(--on-bright);
 }
 
-.card-laws {
-  grid-column: 1 / -1;
-}
-
-.card-laws .card-inner {
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 14px 40px;
-  align-items: center;
-}
-
 .card-laws .card-art {
-  grid-column: 1 / -1;
-  max-height: 78px;
-  margin-top: 4px;
+  max-height: 96px;
 }
 
 /* loop band */
@@ -2034,6 +2091,7 @@ html[data-theme="dark"] .cmd-list b {
   max-width: 62ch;
   color: var(--ink-2);
   font-size: clamp(0.95rem, 1.2vw, 1.06rem);
+  text-wrap: pretty;
 }
 
 .page-hero-side {

@@ -402,6 +402,105 @@
     applyFilter();
   }
 
+  /* Overlay scrollbar: the page owns the full viewport width, and this thumb
+     floats above every layer instead of reserving a native gutter. */
+  (function overlayScrollbar() {
+    if (!document.body) return;
+    var bar = document.createElement("div");
+    bar.className = "mv-scrollbar";
+    bar.setAttribute("aria-hidden", "true");
+    var thumb = document.createElement("div");
+    thumb.className = "mv-scrollbar-thumb";
+    bar.appendChild(thumb);
+    document.body.appendChild(bar);
+
+    var dragging = false;
+    var startY = 0;
+    var startScroll = 0;
+    var hideTimer = 0;
+
+    function metrics() {
+      var view = window.innerHeight || 1;
+      var total = Math.max(document.documentElement.scrollHeight, view);
+      var max = Math.max(1, total - view);
+      var h = Math.round((view * view) / total);
+      if (h < 40) h = 40;
+      if (h > view - 16) h = view - 16;
+      var y = window.scrollY || document.documentElement.scrollTop || 0;
+      var top = Math.round((y / max) * (view - h));
+      return { h: h, top: top, max: max };
+    }
+
+    function render() {
+      var m = metrics();
+      thumb.style.height = m.h + "px";
+      thumb.style.transform = "translateY(" + m.top + "px)";
+    }
+
+    function wake() {
+      render();
+      if ((window.scrollY || 0) <= 0) return;
+      bar.classList.add("is-active");
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(function () {
+        bar.classList.remove("is-active");
+      }, 1500);
+    }
+
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("resize", render, { passive: true });
+    window.addEventListener("load", render);
+
+    thumb.addEventListener("pointerdown", function (ev) {
+      ev.preventDefault();
+      dragging = true;
+      startY = ev.clientY;
+      startScroll = window.scrollY || 0;
+      bar.classList.add("is-dragging", "is-active");
+      if (thumb.setPointerCapture) {
+        try {
+          thumb.setPointerCapture(ev.pointerId);
+        } catch (e) {
+          /* pointer capture is best effort */
+        }
+      }
+    });
+
+    thumb.addEventListener("pointermove", function (ev) {
+      if (!dragging) return;
+      var m = metrics();
+      var view = window.innerHeight || 1;
+      var travel = Math.max(1, view - m.h);
+      var delta = (ev.clientY - startY) * (m.max / travel);
+      window.scrollTo(0, Math.max(0, Math.min(m.max, startScroll + delta)));
+    });
+
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      bar.classList.remove("is-dragging");
+      wake();
+    }
+
+    thumb.addEventListener("pointerup", endDrag);
+    thumb.addEventListener("pointercancel", endDrag);
+    bar.addEventListener("pointerenter", function () {
+      if ((window.scrollY || 0) > 0) bar.classList.add("is-active");
+    });
+    bar.addEventListener("pointerleave", function () {
+      if (!dragging) bar.classList.remove("is-active");
+    });
+
+    if (window.ResizeObserver) {
+      try {
+        new ResizeObserver(render).observe(document.documentElement);
+      } catch (e) {
+        /* observer is best effort */
+      }
+    }
+    render();
+  })();
+
   applyLanguage();
   applyTheme();
   updateTimezoneMessage();

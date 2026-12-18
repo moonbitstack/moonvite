@@ -274,7 +274,7 @@
               <text class="ha-tag-text" x="136" y="54" style="font-size:14px">crc32</text>
               <path class="ha-ink" d="M204 48 H224 M218 42 L226 48 L218 54"/>
               <polygon class="ha-ink" points="232,26 346,20 356,46 334,78 244,74 226,54"/>
-              <text class="ha-tag-text-inv" x="238" y="53" style="font-size:11.5px">main.bf963f72.js</text>
+              <text class="ha-tag-text-inv" x="236" y="53" style="font-size:11px">main.bf963f72.js</text>
               <polygon class="ha-coral" points="322,82 352,78 358,94 342,106 316,102"/>
               <text class="ha-tag-text" x="331" y="98" style="font-size:13px">gz</text>
             </svg>
@@ -284,14 +284,12 @@
         <article class="shard-card card-laws plate" aria-labelledby="card-laws-title">
           <svg class="card-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="frame-stroke" d="M22 40 V22 H40 M360 22 H378 V40 M378 260 V278 H360 M40 278 H22 V260"/></svg>
           <div class="card-inner">
-            <div>
-              <div class="card-top">
-                <span class="card-tag">moonvite/laws</span>
-                <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 L42 15 V33 L24 43 L6 33 V15 Z" fill="none" stroke="var(--coral)" stroke-width="3.6"/><path d="M15 24 L21 30 L33 17" fill="none" stroke="var(--ink)" stroke-width="3.6"/></svg>
-              </div>
-              <h3 id="card-laws-title">Small laws, checked by a prover.</h3>
-              <p>Five invariants cover hex width, manifest bounds, monotonic HMR versions, non-negative gzip sizes and path depth. They are discharged with <code>moon prove</code> and run alongside the ordinary tests.</p>
+            <div class="card-top">
+              <span class="card-tag">moonvite/laws</span>
+              <svg class="card-glyph" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5 L42 15 V33 L24 43 L6 33 V15 Z" fill="none" stroke="var(--coral)" stroke-width="3.6"/><path d="M15 24 L21 30 L33 17" fill="none" stroke="var(--ink)" stroke-width="3.6"/></svg>
             </div>
+            <h3 id="card-laws-title">Small laws, checked by a prover.</h3>
+            <p>Five invariants cover hex width, manifest bounds, monotonic HMR versions, non-negative gzip sizes and path depth. They are discharged with <code>moon prove</code> and run alongside the ordinary tests.</p>
             <ul class="card-list">
               <li><code>law_hash_hex_len_non_negative</code> · fixed eight-digit hashes</li>
               <li><code>law_manifest_count_bounded</code> · emitted entries stay within inputs</li>
@@ -299,24 +297,26 @@
               <li><code>law_gzip_size_non_negative</code> · compressed sizes stay valid</li>
               <li><code>law_path_depth_non_negative</code> · jailed path depth is well formed</li>
             </ul>
-            <svg class="card-art" viewBox="0 0 920 78" role="img" aria-label="Five proved invariants clamped on one scaffold beam">
-              <path class="ha-ink" d="M14 34 H760 V42 H14 Z"/>
+            <svg class="card-art" viewBox="0 0 360 110" role="img" aria-label="Five proved invariants clamped on one scaffold beam with a PROVED stamp">
+              <path class="ha-ink" d="M8 52 H262 V60 H8 Z"/>
               <g class="ha-file">
-                <polygon points="40,18 100,14 108,34 98,58 44,60 30,40"/>
-                <polygon points="184,18 244,14 252,34 242,58 188,60 174,40"/>
-                <polygon points="328,18 388,14 396,34 386,58 332,60 318,40"/>
-                <polygon points="472,18 532,14 540,34 530,58 476,60 462,40"/>
-                <polygon points="616,18 676,14 684,34 674,58 620,60 606,40"/>
+                <path d="M20 42 H48 V70 H20 Z"/>
+                <path d="M158 42 H186 V70 H158 Z"/>
               </g>
-              <g fill="none" stroke="#14151a" stroke-width="5" stroke-linecap="square">
-                <path d="M50 38 L62 50 L84 26"/>
-                <path d="M194 38 L206 50 L228 26"/>
-                <path d="M338 38 L350 50 L372 26"/>
-                <path d="M482 38 L494 50 L516 26"/>
-                <path d="M626 38 L638 50 L660 26"/>
+              <path class="ha-coral" d="M66 42 H94 V70 H66 Z"/>
+              <path class="ha-lime" d="M112 42 H140 V70 H112 Z"/>
+              <path class="ha-blue" d="M204 42 H232 V70 H204 Z"/>
+              <g fill="none" stroke="#14151a" stroke-width="4" stroke-linecap="square">
+                <path d="M27 56 L32 61 L41 51"/>
+                <path d="M73 56 L78 61 L87 51"/>
+                <path d="M119 56 L124 61 L133 51"/>
               </g>
-              <polygon class="ha-coral" points="782,16 900,10 908,38 888,68 796,66 774,44"/>
-              <text class="ha-tag-text" x="798" y="46">PROVED</text>
+              <g fill="none" stroke="#f4efe2" stroke-width="4" stroke-linecap="square">
+                <path d="M165 56 L170 61 L179 51"/>
+                <path d="M211 56 L216 61 L225 51"/>
+              </g>
+              <polygon class="ha-coral" points="276,34 352,28 358,58 338,86 286,82 268,58"/>
+              <text class="ha-tag-text" x="286" y="62" style="font-size:14px">PROVED</text>
             </svg>
           </div>
         </article>
