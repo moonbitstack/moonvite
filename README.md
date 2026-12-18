@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" width="112" height="112" alt="moonvite logo: a coral crescent with a lime lightning bolt">
+  <img src="docs/assets/logo.svg" width="112" height="112" alt="moonvite logo: a two-tone coral and lime lightning bolt with an ink offset shadow">
 </p>
 
 <h1 align="center">moonvite</h1>

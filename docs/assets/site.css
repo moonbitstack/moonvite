@@ -409,19 +409,15 @@ html.at-top .mv-scrollbar-thumb {
   display: block;
 }
 
-.mark-frame {
+.mark-shadow {
   fill: var(--ink);
 }
 
-.mark-moon {
+.mark-bolt-a {
   fill: var(--coral);
 }
 
-.mark-bolt {
-  fill: var(--lime);
-}
-
-.mark-coupler {
+.mark-bolt-b {
   fill: var(--lime);
 }
 
@@ -812,7 +808,7 @@ html.at-top .mv-scrollbar-thumb {
   height: 52px;
 }
 
-.rack-foot .mark-frame {
+.rack-foot .mark-shadow {
   fill: var(--night-ink);
 }
 
