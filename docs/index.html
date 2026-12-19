@@ -14,7 +14,6 @@
 <link rel="stylesheet" href="assets/site.css">
 <script>(function(){var d=document.documentElement;var m="system";try{m=sessionStorage.getItem("moonvite-theme")||"system"}catch(e){}var dark=false;if(m==="dark")dark=true;else if(m==="light")dark=false;else if(m==="scheduled"){try{var tz=sessionStorage.getItem("moonvite-tz")||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";var h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(new Date()));dark=h<7||h>=19}catch(e){dark=matchMedia("(prefers-color-scheme: dark)").matches}}else{dark=matchMedia("(prefers-color-scheme: dark)").matches}d.dataset.theme=dark?"dark":"light";try{var lg=sessionStorage.getItem("moonvite-lang");if(!lg){var raw=(navigator.languages&&navigator.languages[0])||navigator.language||"en";var low=String(raw).toLowerCase();lg=low.indexOf("zh")===0?"zh":low.indexOf("en")===0?"en":"en";sessionStorage.setItem("moonvite-lang",lg)}d.lang=lg}catch(e){}})();</script>
 <script src="assets/site.js" defer></script>
-<script type="module" src="assets/home.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -581,5 +580,6 @@
     </div>
   </div>
 </footer>
+<script type="module" src="assets/home.js"></script>
 </body>
 </html>
