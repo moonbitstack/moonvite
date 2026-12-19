@@ -1094,20 +1094,20 @@ html[data-theme="dark"] .stat-num.accent {
 .board-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px;
   margin-top: 14px;
   padding-top: 12px;
   border-top: 1px dashed var(--line-2);
 }
 
 .chip {
-  padding: 4px 8px 5px;
+  padding: 3px 6px 4px;
   background: var(--ink);
   color: var(--paper);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.56rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   clip-path: var(--chamfer-sm);
 }
 
