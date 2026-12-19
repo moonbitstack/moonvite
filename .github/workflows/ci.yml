@@ -105,7 +105,13 @@ jobs:
 
       - name: site machine checks
         if: runner.os == 'Linux'
-        run: python3 scripts/check_site.py
+        run: |
+          moon build --release --target js src/examples/browser
+          mkdir -p docs/engine
+          cp _build/js/release/build/examples/browser/browser.js docs/engine/moonvite.js
+          sed -i '/sourceMappingURL/d' docs/engine/moonvite.js
+          python3 scripts/check_site.py
+          rm -rf docs/engine
   conformance:
     runs-on: ubuntu-26.04
     steps:
