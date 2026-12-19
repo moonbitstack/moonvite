@@ -3041,3 +3041,81 @@ html[data-theme="dark"] .api-kind.k-impl {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ---------- all-SVG cut-paper shard plates & live HMR blueprint ---------- */
+
+.plate.has-svg-plate {
+  filter: none;
+}
+
+.plate.has-svg-plate::before,
+.plate.has-svg-plate::after {
+  display: none;
+}
+
+.shard-svg-bg,
+.has-svg-plate > .card-frame {
+  position: absolute;
+  inset: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 12px);
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.sb-shadow { fill: var(--shadow); }
+.sb-paper { fill: var(--paper); stroke: var(--ink); stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.sb-slab { fill: var(--slab); stroke: var(--ink); stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.sb-lime { fill: var(--lime); stroke: var(--ink); stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+.sb-tape-coral { fill: var(--coral); opacity: 0.9; }
+.sb-tape-lime { fill: var(--lime); opacity: 0.92; }
+.sb-tape-blue { fill: var(--blue); opacity: 0.85; }
+.sb-tape-ink { fill: var(--ink); opacity: 0.88; }
+.sb-tick { fill: none; stroke: var(--coral); stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+.svg-hmr-wrap {
+  margin: 26px 0 28px;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.svg-hmr-loop {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+}
+
+.hmr-bg-shadow { fill: #000000; opacity: 0.65; }
+.hmr-bg-plate { fill: #181c28; stroke: #f4efe2; stroke-width: 2; }
+.hmr-kicker { fill: #d2f24a; font-family: var(--font-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; }
+.hmr-ver { fill: #ff5a36; font-family: var(--font-display); font-size: 20px; font-weight: 800; }
+.hmr-wire { fill: none; stroke: #f4efe2; stroke-width: 2; stroke-dasharray: 5 4; opacity: 0.6; }
+
+.hmr-file { cursor: pointer; outline: none; }
+.hf-poly { fill: #242b3d; stroke: #f4efe2; stroke-width: 2; transition: fill 0.16s ease, stroke 0.16s ease; }
+.hmr-file:hover .hf-poly,
+.hmr-file:focus-visible .hf-poly { fill: #2f3852; stroke: #d2f24a; }
+.hmr-file.is-active .hf-poly { fill: #ff5a36; stroke: #f4efe2; }
+.hf-name { fill: #f4efe2; font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+.hf-hash { fill: #d2f24a; font-family: var(--font-mono); font-size: 11px; }
+.hmr-file.is-active .hf-name,
+.hmr-file.is-active .hf-hash { fill: #14151a; }
+
+.hs-poly { fill: #10141f; stroke: #7b776f; stroke-width: 1.8; transition: fill 0.15s ease, stroke 0.15s ease; }
+.hmr-stage.is-done .hs-poly { stroke: #d2f24a; }
+.hmr-stage.is-lit .hs-poly { fill: #d2f24a; stroke: #14151a; }
+.hs-num { fill: #ff5a36; font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+.hs-lbl { fill: #f4efe2; font-family: var(--font-display); font-size: 15px; font-weight: 800; }
+.hs-sub { fill: #b6b1a4; font-family: var(--font-mono); font-size: 10.5px; }
+.hmr-stage.is-lit .hs-num,
+.hmr-stage.is-lit .hs-lbl,
+.hmr-stage.is-lit .hs-sub { fill: #14151a; }
+
+.hmr-readout { fill: #0d1018; stroke: #4c4b50; stroke-width: 1.5; }
+.hr-lbl { fill: #8a857a; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.1em; }
+.hr-val { fill: #f4efe2; font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; }
+.hr-val.accent { fill: #ff6b4a; }
+.hr-val.lime { fill: #d2f24a; }
+.hr-bytes { fill: #8ea2ff; font-family: var(--font-mono); font-size: 12px; font-weight: 700; }

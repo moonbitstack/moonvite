@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <script>(function(){var d=document.documentElement;var m="system";try{m=sessionStorage.getItem("moonvite-theme")||"system"}catch(e){}var dark=false;if(m==="dark")dark=true;else if(m==="light")dark=false;else if(m==="scheduled"){try{var tz=sessionStorage.getItem("moonvite-tz")||Intl.DateTimeFormat().resolvedOptions().timeZone||"UTC";var h=Number(new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",hourCycle:"h23"}).format(new Date()));dark=h<7||h>=19}catch(e){dark=matchMedia("(prefers-color-scheme: dark)").matches}}else{dark=matchMedia("(prefers-color-scheme: dark)").matches}d.dataset.theme=dark?"dark":"light";try{var lg=sessionStorage.getItem("moonvite-lang");if(!lg){var raw=(navigator.languages&&navigator.languages[0])||navigator.language||"en";var low=String(raw).toLowerCase();lg=low.indexOf("zh")===0?"zh":low.indexOf("en")===0?"en":"en";sessionStorage.setItem("moonvite-lang",lg)}d.lang=lg}catch(e){}})();</script>
 <script src="assets/site.js" defer></script>
+<script type="module" src="assets/home.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -154,7 +155,14 @@
       <path class="ha-ink" d="M40 524 V540 M268 524 V540"/>
     </svg>
         <aside class="hero-board" aria-label="Package ledger at a glance">
-          <div class="board-card plate">
+          <div class="board-card plate has-svg-plate">
+            <svg class="shard-svg-bg" viewBox="0 0 420 220" preserveAspectRatio="none" aria-hidden="true">
+              <polygon class="sb-shadow" points="14,18 416,10 412,216 10,208"/>
+              <polygon class="sb-paper" points="6,10 408,2 404,208 2,200"/>
+              <polygon class="sb-tape-lime" points="336,0 402,4 398,20 330,14"/>
+              <polygon class="sb-tape-coral" points="8,194 64,190 66,208 10,210"/>
+              <path class="sb-tick" d="M18 28 V14 H32 M386 14 H398 V28"/>
+            </svg>
             <div class="board-head">
               <span class="micro">SITE LEDGER · FROM SOURCE</span>
               <span class="board-dot" aria-hidden="true"></span>
@@ -192,8 +200,13 @@
       </div>
 
       <div class="feature-grid">
-        <article class="shard-card card-cli plate" aria-labelledby="card-cli-title">
-          <svg class="card-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="frame-stroke" d="M22 40 V22 H40 M360 22 H378 V40 M378 260 V278 H360 M40 278 H22 V260"/></svg>
+        <article class="shard-card card-cli plate has-svg-plate" aria-labelledby="card-cli-title">
+          <svg class="card-frame" viewBox="0 0 400 320" preserveAspectRatio="none" aria-hidden="true">
+            <polygon class="sb-shadow" points="16,16 394,8 398,312 10,318"/>
+            <polygon class="sb-paper" points="6,8 386,2 390,304 2,310"/>
+            <polygon class="sb-tape-coral" points="292,0 374,4 370,18 286,12"/>
+            <path class="frame-stroke" d="M22 40 V22 H40 M360 22 H378 V40 M378 260 V278 H360 M40 278 H22 V260"/>
+          </svg>
           <div class="card-inner">
             <div class="card-top">
               <span class="card-tag">moonvite/cli</span>
@@ -223,8 +236,13 @@
           </div>
         </article>
 
-        <article class="shard-card card-dev plate" aria-labelledby="card-dev-title">
-          <svg class="card-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="frame-stroke" d="M22 40 V22 H40 M360 22 H378 V40 M378 260 V278 H360 M40 278 H22 V260"/></svg>
+        <article class="shard-card card-dev plate has-svg-plate" aria-labelledby="card-dev-title">
+          <svg class="card-frame" viewBox="0 0 400 320" preserveAspectRatio="none" aria-hidden="true">
+            <polygon class="sb-shadow" points="12,14 398,18 392,316 14,310"/>
+            <polygon class="sb-slab" points="2,6 388,10 384,308 6,302"/>
+            <polygon class="sb-tape-lime" points="18,0 104,6 100,18 14,12"/>
+            <path class="frame-stroke" d="M22 40 V22 H40 M360 22 H378 V40 M378 260 V278 H360 M40 278 H22 V260"/>
+          </svg>
           <div class="card-inner">
             <div class="card-top">
               <span class="card-tag">moonvite/dev</span>
@@ -252,8 +270,13 @@
           </div>
         </article>
 
-        <article class="shard-card card-bundle plate" aria-labelledby="card-bundle-title">
-          <svg class="card-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="frame-stroke" d="M22 40 V22 H40 M360 22 H378 V40 M378 260 V278 H360 M40 278 H22 V260"/></svg>
+        <article class="shard-card card-bundle plate has-svg-plate" aria-labelledby="card-bundle-title">
+          <svg class="card-frame" viewBox="0 0 400 320" preserveAspectRatio="none" aria-hidden="true">
+            <polygon class="sb-shadow" points="16,12 396,20 390,318 8,308"/>
+            <polygon class="sb-lime" points="6,4 388,10 382,310 2,300"/>
+            <polygon class="sb-tape-ink" points="282,6 364,12 360,24 278,18"/>
+            <path class="frame-stroke" d="M22 40 V22 H40 M360 22 H378 V40 M378 260 V278 H360 M40 278 H22 V260"/>
+          </svg>
           <div class="card-inner">
             <div class="card-top">
               <span class="card-tag">moonvite/bundle</span>
@@ -281,8 +304,13 @@
           </div>
         </article>
 
-        <article class="shard-card card-laws plate" aria-labelledby="card-laws-title">
-          <svg class="card-frame" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true"><path class="frame-stroke" d="M22 40 V22 H40 M360 22 H378 V40 M378 260 V278 H360 M40 278 H22 V260"/></svg>
+        <article class="shard-card card-laws plate has-svg-plate" aria-labelledby="card-laws-title">
+          <svg class="card-frame" viewBox="0 0 400 320" preserveAspectRatio="none" aria-hidden="true">
+            <polygon class="sb-shadow" points="14,18 396,8 398,314 12,318"/>
+            <polygon class="sb-paper" points="4,10 388,2 390,306 2,310"/>
+            <polygon class="sb-tape-blue" points="288,2 368,6 364,20 284,14"/>
+            <path class="frame-stroke" d="M22 40 V22 H40 M360 22 H378 V40 M378 260 V278 H360 M40 278 H22 V260"/>
+          </svg>
           <div class="card-inner">
             <div class="card-top">
               <span class="card-tag">moonvite/laws</span>
@@ -334,6 +362,85 @@
         </div>
         <p class="section-lede">Six steps from a keystroke to a refreshed browser tab. Every stage has one exported function, so you can stop after any of them or drive the loop from CI.</p>
       </div>
+      <div class="svg-hmr-wrap">
+        <svg class="svg-hmr-loop" id="svgHmrLoop" viewBox="0 0 1160 270" role="img" aria-label="Interactive all-SVG incremental HMR blueprint driven by moonvite.js">
+          <polygon points="8,14 1152,6 1146,262 12,256" class="hmr-bg-shadow"/>
+          <polygon points="2,8 1146,2 1140,256 6,250" class="hmr-bg-plate"/>
+          <text x="28" y="34" class="hmr-kicker">LIVE SVG BLUEPRINT // CLICK A MODULE SHARD TO RUN moonvite.js</text>
+          <text x="1116" y="34" text-anchor="end" class="hmr-ver" id="hmrSvgVer">v1</text>
+
+          <g class="hmr-file" data-hmr-file="ui" tabindex="0" role="button" aria-label="Edit src/ui.mbt">
+            <polygon points="26,56 206,50 212,96 30,102" class="hf-poly"/>
+            <text x="42" y="76" class="hf-name">src/ui.mbt</text>
+            <text x="42" y="93" class="hf-hash" data-file-hash="ui">--------</text>
+          </g>
+          <g class="hmr-file" data-hmr-file="theme" tabindex="0" role="button" aria-label="Edit src/theme.mbt">
+            <polygon points="26,118 206,112 212,158 30,164" class="hf-poly"/>
+            <text x="42" y="138" class="hf-name">src/theme.mbt</text>
+            <text x="42" y="155" class="hf-hash" data-file-hash="theme">--------</text>
+          </g>
+          <g class="hmr-file" data-hmr-file="main" tabindex="0" role="button" aria-label="Edit src/main.mbt">
+            <polygon points="26,180 206,174 212,220 30,226" class="hf-poly"/>
+            <text x="42" y="200" class="hf-name">src/main.mbt</text>
+            <text x="42" y="217" class="hf-hash" data-file-hash="main">--------</text>
+          </g>
+
+          <path d="M214 78 L258 104 M214 140 L258 118 M214 202 L258 134" class="hmr-wire"/>
+
+          <g class="hmr-stage" data-hmr-stage="0">
+            <polygon points="260,72 384,66 390,152 266,158" class="hs-poly"/>
+            <text x="276" y="98" class="hs-num">01</text>
+            <text x="276" y="122" class="hs-lbl">EDIT</text>
+            <text x="276" y="142" class="hs-sub">diff source</text>
+          </g>
+          <path d="M390 112 H410" class="hmr-wire"/>
+          <g class="hmr-stage" data-hmr-stage="1">
+            <polygon points="410,66 534,72 528,158 404,152" class="hs-poly"/>
+            <text x="424" y="98" class="hs-num">02</text>
+            <text x="424" y="122" class="hs-lbl">SNAPSHOT</text>
+            <text x="424" y="142" class="hs-sub">crc32_hex</text>
+          </g>
+          <path d="M532 112 H552" class="hmr-wire"/>
+          <g class="hmr-stage" data-hmr-stage="2">
+            <polygon points="552,72 676,66 682,152 558,158" class="hs-poly"/>
+            <text x="568" y="98" class="hs-num">03</text>
+            <text x="568" y="122" class="hs-lbl">DIFF</text>
+            <text x="568" y="142" class="hs-sub">changed ids</text>
+          </g>
+          <path d="M682 112 H702" class="hmr-wire"/>
+          <g class="hmr-stage" data-hmr-stage="3">
+            <polygon points="702,66 826,72 820,158 696,152" class="hs-poly"/>
+            <text x="716" y="98" class="hs-num">04</text>
+            <text x="716" y="122" class="hs-lbl">REBUILD</text>
+            <text x="716" y="142" class="hs-sub">bundle + map</text>
+          </g>
+          <path d="M824 112 H844" class="hmr-wire"/>
+          <g class="hmr-stage" data-hmr-stage="4">
+            <polygon points="844,72 968,66 974,152 850,158" class="hs-poly"/>
+            <text x="860" y="98" class="hs-num">05</text>
+            <text x="860" y="122" class="hs-lbl">WS FRAME</text>
+            <text x="860" y="142" class="hs-sub">RFC 6455</text>
+          </g>
+          <path d="M974 112 H994" class="hmr-wire"/>
+          <g class="hmr-stage" data-hmr-stage="5">
+            <polygon points="994,66 1118,72 1112,158 988,152" class="hs-poly"/>
+            <text x="1008" y="98" class="hs-num">06</text>
+            <text x="1008" y="122" class="hs-lbl">RELOAD</text>
+            <text x="1008" y="142" class="hs-sub">swap / full</text>
+          </g>
+
+          <polygon points="260,180 1118,176 1114,226 264,230" class="hmr-readout"/>
+          <text x="280" y="200" class="hr-lbl">TOUCHED</text>
+          <text x="280" y="218" class="hr-val" id="hmrSvgFile">src/ui.mbt</text>
+          <text x="455" y="200" class="hr-lbl">CRC-32</text>
+          <text x="455" y="218" class="hr-val accent" id="hmrSvgHash">--------</text>
+          <text x="610" y="200" class="hr-lbl">EVENT</text>
+          <text x="610" y="218" class="hr-val lime" id="hmrSvgKind">BOOT READY</text>
+          <text x="770" y="200" class="hr-lbl">WIRE HEX</text>
+          <text x="770" y="218" class="hr-val" id="hmrSvgHex">81 ...</text>
+          <text x="1098" y="210" text-anchor="end" class="hr-bytes" id="hmrSvgBytes">0 B</text>
+        </svg>
+      </div>
       <ol class="loop-steps">
         <li class="loop-step"><span class="loop-num">01</span><h3>Edit</h3><p>Change one module in <code>src/</code>. Nothing else on disk moves.</p><code>src/ui.mbt</code></li>
         <li class="loop-step"><span class="loop-num">02</span><h3>Snapshot</h3><p>Walk the tree and CRC-32 every file name and its bytes.</p><code>snapshot_fs(fs, root)</code></li>
@@ -360,28 +467,32 @@
         <p class="section-lede">Nothing is fenced off behind <code>supported_targets</code>. The scaffold, dev server, bundler and proof packages compile and test on every backend.</p>
       </div>
       <div class="target-rail">
-        <article class="target-sail target-js plate">
+        <article class="target-sail target-js plate has-svg-plate">
+          <svg class="shard-svg-bg" viewBox="0 0 280 240" preserveAspectRatio="none" aria-hidden="true"><polygon class="sb-shadow" points="12,12 276,6 270,234 6,228"/><polygon class="sb-paper" points="4,6 268,2 262,226 2,220"/><polygon class="sb-tape-coral" points="194,0 256,4 252,14 190,10"/></svg>
           <span class="target-index">T–01</span>
           <span class="target-name">js</span>
           <p class="target-desc">Browser ESM. This site's playground compiles a MoonBit example straight to it.</p>
           <code class="target-flag">--target js --release</code>
           <svg class="sail-glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M14 10 L5 20 L14 30 M26 10 L35 20 L26 30" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/></svg>
         </article>
-        <article class="target-sail target-wasm plate">
+        <article class="target-sail target-wasm plate has-svg-plate">
+          <svg class="shard-svg-bg" viewBox="0 0 280 240" preserveAspectRatio="none" aria-hidden="true"><polygon class="sb-shadow" points="10,16 274,10 278,232 12,238"/><polygon class="sb-slab" points="2,8 266,2 270,224 4,230"/><polygon class="sb-tape-lime" points="16,2 82,6 78,16 12,12"/></svg>
           <span class="target-index">T–02</span>
           <span class="target-name">wasm</span>
           <p class="target-desc">Linear-memory WebAssembly module for portable hosts and runtimes.</p>
           <code class="target-flag">--target wasm --release</code>
           <svg class="sail-glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5 L34 13 V27 L20 35 L6 27 V13 Z M20 20 L34 13 M20 20 V35 M20 20 L6 13" fill="none" stroke="currentColor" stroke-width="3"/></svg>
         </article>
-        <article class="target-sail target-wasm-gc plate">
+        <article class="target-sail target-wasm-gc plate has-svg-plate">
+          <svg class="shard-svg-bg" viewBox="0 0 280 240" preserveAspectRatio="none" aria-hidden="true"><polygon class="sb-shadow" points="14,10 276,16 268,236 8,228"/><polygon class="sb-lime" points="6,2 268,8 260,228 2,220"/><polygon class="sb-tape-ink" points="188,6 250,12 246,22 184,16"/></svg>
           <span class="target-index">T–03</span>
           <span class="target-name">wasm-gc</span>
           <p class="target-desc">Managed GC proposal module for compact browser runtimes.</p>
           <code class="target-flag">--target wasm-gc --release</code>
           <svg class="sail-glyph" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L34 12 V28 L20 36 L6 28 V12 Z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="none" stroke="currentColor" stroke-width="3"/></svg>
         </article>
-        <article class="target-sail target-native plate">
+        <article class="target-sail target-native plate has-svg-plate">
+          <svg class="shard-svg-bg" viewBox="0 0 280 240" preserveAspectRatio="none" aria-hidden="true"><polygon class="sb-shadow" points="12,14 278,8 272,234 10,236"/><polygon class="sb-paper" points="4,6 270,2 264,226 2,228"/><polygon class="sb-tape-blue" points="190,0 256,4 252,14 186,10"/></svg>
           <span class="target-index">T–04</span>
           <span class="target-name">native</span>
           <p class="target-desc">Ahead-of-time executable for command-line tools and test runs.</p>
