@@ -1,6 +1,6 @@
 name = "moonbitstack/moonvite"
 
-version = "0.1.2"
+version = "0.1.3"
 
 readme = "README.md"
 
@@ -35,12 +35,12 @@ import {
   "moonbitstack/moonhttp@0.16.4",
   "moonbitstack/moonnet@0.4.2",
   "moonbitstack/moonpug@0.4.1",
-  "moonbitstack/moonconf@0.2.3",
+  "moonbitstack/moonconf@0.2.4",
   "moonbitstack/moonzip@0.5.2",
-  "moonbitstack/mooncli@0.1.0",
-  "moonbitstack/moonglob@0.1.0",
-  "moonbitstack/moonsver@0.2.2",
-  "moonbitstack/moonjson@0.5.3",
+  "moonbitstack/mooncli@0.1.1",
+  "moonbitstack/moonglob@0.1.1",
+  "moonbitstack/moonsver@0.2.3",
+  "moonbitstack/moonjson@0.5.4",
 }
 
 source = "src"

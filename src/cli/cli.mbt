@@ -317,7 +317,7 @@ pub fn scaffold_project(
 pub fn cli_spec(bin_name~ : String = "mvite") -> @mooncli.Spec {
   @mooncli.Spec::of(
     bin_name,
-    version="0.1.2",
+    version="0.1.3",
     about="MoonBit multi-target frontend and game scaffold, HMR dev server, and bundler.",
     subcommands=[
       @mooncli.Spec::of(
