@@ -25,7 +25,9 @@ PACKAGE_ORDER = [
     "moonbitstack/moonvite/dev",
     "moonbitstack/moonvite/bundle",
     "moonbitstack/moonvite/laws",
+    "moonbitstack/moonvite/cmd/moonvite",
     "moonbitstack/moonvite/cmd/mvite",
+    "moonbitstack/moonvite/cmd/mvt",
 ]
 
 KIND_CLASS = {

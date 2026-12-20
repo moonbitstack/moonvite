@@ -14,8 +14,17 @@ test "HMR events round-trip through JSON and RFC 6455 frames" {
       "{\"type\":\"update\",\"path\":\"src/ui.mbt\",\"version\":3}",
     ),
     (
-      @dev.HmrEvent::BuildError(message="bad token", version=4),
-      "{\"type\":\"error\",\"message\":\"bad token\",\"version\":4}",
+      @dev.HmrEvent::AssetUpdate(
+        path="assets/hero.png",
+        kind="texture",
+        crc32="deadbeef",
+        version=4,
+      ),
+      "{\"type\":\"asset-update\",\"path\":\"assets/hero.png\",\"kind\":\"texture\",\"crc32\":\"deadbeef\",\"version\":4}",
+    ),
+    (
+      @dev.HmrEvent::BuildError(message="bad token", version=5),
+      "{\"type\":\"error\",\"message\":\"bad token\",\"version\":5}",
     ),
   ]
   for item in events {
@@ -140,4 +149,23 @@ test "dev server serves static files, blocks traversal and runs plugins" {
   assert_eq(traversal.status, 403)
   let missing = srv.handle_request(request_of("/missing.js"))
   assert_eq(missing.status, 404)
+}
+
+///|
+test "classify_asset_kind recognizes game and frontend asset extensions" {
+  assert_eq(@dev.classify_asset_kind("sprites/hero.png"), Some("texture"))
+  assert_eq(@dev.classify_asset_kind("ui/logo.SVG"), Some("texture"))
+  assert_eq(@dev.classify_asset_kind("tex/sky.webp"), Some("texture"))
+  assert_eq(@dev.classify_asset_kind("tex/a.jpg"), Some("texture"))
+  assert_eq(@dev.classify_asset_kind("tex/b.jpeg"), Some("texture"))
+  assert_eq(@dev.classify_asset_kind("models/ship.glb"), Some("model"))
+  assert_eq(@dev.classify_asset_kind("models/ship.gltf"), Some("model"))
+  assert_eq(@dev.classify_asset_kind("sfx/hit.ogg"), Some("audio"))
+  assert_eq(@dev.classify_asset_kind("sfx/hit.wav"), Some("audio"))
+  assert_eq(@dev.classify_asset_kind("bgm/theme.mp3"), Some("audio"))
+  assert_eq(@dev.classify_asset_kind("bgm/theme.flac"), Some("audio"))
+  assert_eq(@dev.classify_asset_kind("shaders/water.wgsl"), Some("shader"))
+  assert_eq(@dev.classify_asset_kind("levels/intro.scene.json"), Some("scene"))
+  assert_eq(@dev.classify_asset_kind("src/main.mbt"), None)
+  assert_eq(@dev.classify_asset_kind("data/config.json"), None)
 }

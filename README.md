@@ -29,11 +29,11 @@ The facade re-exports the three core packages, or you can import `moonbitstack/m
 | Package | Responsibility |
 | :---: | :--- |
 | `moonvite` | Facade re-exporting the CLI, dev and bundle packages |
-| `moonvite/cli` | `ProjectConfig` (`mvite.toml` parser), four-template `scaffold_project` renderer, `mooncli` command spec |
-| `moonvite/dev` | `DevServer` with path jailing, open `VitePlugin` hooks, `snapshot_fs` / `diff_snapshots`, `HmrEvent` JSON and WebSocket frames |
+| `moonvite/cli` | `ProjectConfig` (`mvite.toml` parser), built-in frontend/game & custom `TemplateSpec` scaffolding, `mooncli` spec and `run_cli` |
+| `moonvite/dev` | `DevServer` with path jailing, open `VitePlugin` hooks, `snapshot_fs` / `diff_snapshots`, `classify_asset_kind`, `HmrEvent` JSON and WebSocket frames |
 | `moonvite/bundle` | `crc32_hex`, content-hashed filenames, deterministic `BundleManifest`, optional gzip pre-compression, `rewrite_html` |
 | `moonvite/laws` | Formally proved invariants for hash width, manifest bounds, HMR versions, gzip sizes and path depth |
-| `moonvite/cmd/mvite` | `mvite` executable entry point (`new`, `dev`, `build`, `preview`) |
+| `moonvite/cmd/moonvite`, `cmd/mvite`, `cmd/mvt` | Three-tier CLI executable entry points (`new`, `dev`, `build`, `preview`) |
 
 ## Quick Start
 
@@ -55,7 +55,7 @@ test "readme quick start" {
 
 ## Project Config and Templates
 
-`ProjectConfig::parse_toml` accepts `name`, `template`, `target`, `moon_range`, `port` and `base_url`. Templates are `etui`, `egui-canvas`, `egui-html` and `blank`. The generated `index.html` includes a four-state theme boot script (`system`, `light`, `dark`, `scheduled` 07:00–19:00), first-visit language detection and an HMR WebSocket client that reloads on `full-reload` frames.
+`ProjectConfig::parse_toml` accepts `name`, `template`, `target`, `moon_range`, `port` and `base_url`. Built-in templates are `etui`, `egui-canvas`, `egui-html`, `game-2d`, `game-3d` and `blank`; custom templates can be registered via `TemplateSpec` and passed to `custom_templates`. The generated `index.html` includes a four-state theme boot script (`system`, `light`, `dark`, `scheduled` 07:00–19:00), first-visit language detection and an HMR WebSocket client that reloads on `full-reload` frames and dispatches `mvite:asset-update` custom events on `asset-update` frames.
 
 ```mbt
 test "readme config" {
@@ -95,7 +95,7 @@ test "readme bundle" {
 
 ## HMR Events
 
-`HmrEvent` has four variants: `Connected`, `FullReload`, `ModuleUpdate` and `BuildError`. `to_json_string` produces compact JSON and `to_ws_frame` wraps it in an unmasked RFC 6455 text frame.
+`HmrEvent` has five variants: `Connected`, `FullReload`, `ModuleUpdate`, `AssetUpdate` and `BuildError`. `to_json_string` produces compact JSON and `to_ws_frame` wraps it in an unmasked RFC 6455 text frame. `classify_asset_kind` maps texture, model, audio, shader and `.scene.json` paths to asset HMR kinds.
 
 ```mbt
 test "readme hmr" {
@@ -118,6 +118,14 @@ test "readme hmr" {
 | `crc32_hex` | Python `zlib.crc32` | Bit-for-bit identical on test vectors |
 | gzip pre-compression | Python `gzip.compress(..., mtime=0)` | Deterministic, 51-byte output for the README asset |
 | `HmrEvent::to_ws_frame` | RFC 6455 unmasked text frame | Byte-for-byte identical header and payload |
+
+## Conformance
+
+| Suite | Scope | Command |
+| :---: | :--- | :--- |
+| Four-target unit tests | `cli` templates & CLI, `dev` HMR/plugins/jailing, `bundle` hashing & HTML rewrite, `laws` invariants | `moon test --target all` |
+| Reference vectors | CRC-32 (`zlib.crc32`), deterministic gzip (`mtime=0`), RFC 6455 text frame round-trip | Included in `moon test --target all` |
+| Docs and snippets | API reference determinism, README/guide snippet compilation, site link/asset checks | `python3 scripts/gen_api.py && python3 scripts/check_snippets.py && python3 scripts/check_site.py` |
 
 ## Documentation
 

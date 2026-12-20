@@ -7,7 +7,9 @@ import {
 }
 
 // Values
-pub fn cli_spec() -> @mooncli.Spec
+pub fn cli_spec(bin_name? : String) -> @mooncli.Spec
+
+pub fn run_cli(ArrayView[String], bin_name? : String) -> String
 
 pub fn scaffold_project(ProjectConfig) -> Array[ScaffoldFile] raise Refused
 
@@ -31,7 +33,7 @@ pub(all) struct ProjectConfig {
   base_url : String
 }
 pub fn ProjectConfig::new(String, template? : TemplateKind, target? : Target, moon_range? : String, port? : Int32, base_url? : String) -> Self
-pub fn ProjectConfig::parse_toml(String, moon_version? : String) -> Self raise Refused
+pub fn ProjectConfig::parse_toml(String, moon_version? : String, custom_templates? : ArrayView[TemplateSpec]) -> Self raise Refused
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ScaffoldFile {
@@ -53,9 +55,20 @@ pub(all) enum TemplateKind {
   Etui
   EguiCanvas
   EguiHtml
+  Game2d
+  Game3d
   Blank
+  Custom(TemplateSpec)
 }
 pub fn TemplateKind::as_str(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TemplateSpec {
+  slug : String
+  main_mbt : String
+  extra_files : Array[ScaffoldFile]
+}
+pub fn TemplateSpec::new(String, String, extra_files? : Array[ScaffoldFile]) -> Self
 
 // Type aliases
 

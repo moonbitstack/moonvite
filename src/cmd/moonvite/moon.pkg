@@ -1,0 +1,7 @@
+// Executable entry point for the moonvite command.
+import {
+  "moonbitlang/core/env",
+  "moonbitstack/moonvite/cli",
+}
+
+pkgtype(kind: "executable")

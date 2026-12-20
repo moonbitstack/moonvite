@@ -10,6 +10,8 @@ import {
 }
 
 // Values
+pub fn classify_asset_kind(String) -> String?
+
 pub fn decode_ws_frame(BytesView, client? : Bool) -> (String, Int32)? raise Refused
 
 pub fn diff_snapshots(Map[String, String], Map[String, String]) -> Array[String]
@@ -43,6 +45,7 @@ pub(all) enum HmrEvent {
   Connected(version~ : Int32)
   FullReload(version~ : Int32)
   ModuleUpdate(path~ : String, version~ : Int32)
+  AssetUpdate(path~ : String, kind~ : String, crc32~ : String, version~ : Int32)
   BuildError(message~ : String, version~ : Int32)
 }
 pub fn HmrEvent::to_json_string(Self) -> String

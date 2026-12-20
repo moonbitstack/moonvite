@@ -23,7 +23,30 @@ pub impl Show for Refused with fn output(self, logger) {
 }
 
 ///|
-/// Built-in project templates rendered by `scaffold_project`.
+/// User-defined project template registered for `ProjectConfig::parse_toml`
+/// and `scaffold_project`.
+#derive(Eq, @debug.Debug)
+pub(all) struct TemplateSpec {
+  /// Unique lowercase slug matched in `mvite.toml` and `data-template`.
+  slug : String
+  /// Contents written to `src/main.mbt`.
+  main_mbt : String
+  /// Additional relative files emitted after `src/main.mbt`.
+  extra_files : Array[ScaffoldFile]
+}
+
+///|
+/// Builds a custom template specification with optional extra files.
+pub fn TemplateSpec::new(
+  slug : String,
+  main_mbt : String,
+  extra_files~ : Array[ScaffoldFile] = [],
+) -> TemplateSpec {
+  { slug, main_mbt, extra_files, }
+}
+
+///|
+/// Built-in and custom project templates rendered by `scaffold_project`.
 #derive(Eq, @debug.Debug)
 pub(all) enum TemplateKind {
   /// Terminal UI application on `moonetui`.
@@ -32,8 +55,14 @@ pub(all) enum TemplateKind {
   EguiCanvas
   /// DOM application on `moonegui`.
   EguiHtml
+  /// 2D game application on `moongame`.
+  Game2d
+  /// 3D game application on `moongame` and `moon3d`.
+  Game3d
   /// Empty project with a single greeting entry point.
   Blank
+  /// User-registered custom template specification.
+  Custom(TemplateSpec)
 }
 
 ///|
@@ -43,7 +72,10 @@ pub fn TemplateKind::as_str(self : TemplateKind) -> String {
     Etui => "etui"
     EguiCanvas => "egui-canvas"
     EguiHtml => "egui-html"
+    Game2d => "game-2d"
+    Game3d => "game-3d"
     Blank => "blank"
+    Custom(spec) => spec.slug
   }
 }
 
@@ -104,13 +136,25 @@ pub fn ProjectConfig::new(
 }
 
 ///|
-fn parse_template(s : String) -> TemplateKind raise Refused {
+fn parse_template(
+  s : String,
+  custom_templates : ArrayView[TemplateSpec],
+) -> TemplateKind raise Refused {
   match s {
     "etui" => Etui
     "egui-canvas" => EguiCanvas
     "egui-html" => EguiHtml
+    "game-2d" => Game2d
+    "game-3d" => Game3d
     "blank" => Blank
-    _ => raise Refused::Config("unknown template: \{s}")
+    _ => {
+      for spec in custom_templates {
+        if spec.slug == s {
+          return Custom(spec)
+        }
+      }
+      raise Refused::Config("unknown template: \{s}")
+    }
   }
 }
 
@@ -128,9 +172,11 @@ fn parse_target(s : String) -> Target raise Refused {
 ///|
 /// Parses a `mvite.toml` document through `moonconf` and checks the local
 /// toolchain version against `moon_range` through `moonsver`.
+/// Supply `custom_templates` to resolve non-built-in template slugs.
 pub fn ProjectConfig::parse_toml(
   toml_str : String,
   moon_version~ : String = "0.8.0",
+  custom_templates~ : ArrayView[TemplateSpec] = [],
 ) -> ProjectConfig raise Refused {
   let node = @moonconf.of_toml(toml_str, source="mvite.toml") catch {
     e => raise Refused::Config(Show::to_string(e))
@@ -142,7 +188,7 @@ pub fn ProjectConfig::parse_toml(
     _ => raise Refused::Config("missing project name")
   }
   let tpl = match m.get("template") {
-    Some(String(s)) => parse_template(s)
+    Some(String(s)) => parse_template(s, custom_templates)
     _ => Etui
   }
   let tgt = match m.get("target") {
@@ -212,7 +258,11 @@ let index_html_template : String =
   #|    if ('WebSocket' in window) {
   #|      var ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/__mvite_hmr');
   #|      ws.onmessage = function (ev) {
-  #|        try { if (JSON.parse(ev.data).type === 'full-reload') location.reload(); } catch (_) {}
+  #|        try {
+  #|          var msg = JSON.parse(ev.data);
+  #|          if (msg.type === 'full-reload') location.reload();
+  #|          else if (msg.type === 'asset-update') window.dispatchEvent(new CustomEvent('mvite:asset-update', { detail: msg }));
+  #|        } catch (_) {}
   #|      };
   #|    }
   #|  </script>
@@ -241,30 +291,64 @@ pub fn scaffold_project(
     Etui => "fn main {\n  println(\"moonetui app ready\")\n}\n"
     EguiCanvas => "fn main {\n  println(\"moonegui canvas app ready\")\n}\n"
     EguiHtml => "fn main {\n  println(\"moonegui html app ready\")\n}\n"
+    Game2d => "fn main {\n  println(\"moongame 2d app ready\")\n}\n"
+    Game3d => "fn main {\n  println(\"moongame 3d app ready\")\n}\n"
     Blank => "fn main {\n  println(\"moonvite app ready\")\n}\n"
+    Custom(spec) => spec.main_mbt
   }
-  [
+  let files : Array[ScaffoldFile] = [
     { path: "moon.mod", content: mod_str, },
     { path: "index.html", content: html, },
     { path: "src/main.mbt", content: main_mbt, },
   ]
+  match cfg.template {
+    Custom(spec) =>
+      for extra in spec.extra_files {
+        files.push(extra)
+      }
+    _ => ()
+  }
+  files
 }
 
 ///|
-/// Declarative `mooncli` specification for the `mvite` command with the
+/// Declarative `mooncli` specification for `moonvite`/`mvite`/`mvt` with the
 /// `new`, `dev`, `build`, and `preview` subcommands.
-pub fn cli_spec() -> @mooncli.Spec {
+pub fn cli_spec(bin_name~ : String = "mvite") -> @mooncli.Spec {
   @mooncli.Spec::of(
-    "mvite",
+    bin_name,
     version="0.0.1",
-    about="MoonBit multi-target frontend scaffold, HMR dev server, and bundler.",
+    about="MoonBit multi-target frontend and game scaffold, HMR dev server, and bundler.",
     subcommands=[
-      @mooncli.Spec::of("new", about="Create a new MoonBit frontend project", positionals=[
-        @mooncli.ArgSpec::of("name", about="Project directory", required=true),
-      ]),
+      @mooncli.Spec::of(
+        "new",
+        about="Create a new MoonBit frontend or game project",
+        positionals=[
+          @mooncli.ArgSpec::of("name", about="Project directory", required=true),
+        ],
+      ),
       @mooncli.Spec::of("dev", about="Start incremental HMR dev server"),
       @mooncli.Spec::of("build", about="Build content-hashed production bundle"),
       @mooncli.Spec::of("preview", about="Preview built bundle"),
     ],
   )
+}
+
+///|
+/// Parses `argv` against `cli_spec(bin_name~)` and returns the formatted
+/// output line or help/version text.
+pub fn run_cli(
+  argv : ArrayView[String],
+  bin_name~ : String = "mvite",
+) -> String {
+  let spec = cli_spec(bin_name~)
+  match (spec.parse(argv) catch { e => return Show::to_string(e) }) {
+    @mooncli.Outcome::Help(txt) => txt
+    @mooncli.Outcome::Version(v) => v
+    @mooncli.Outcome::Run(res) =>
+      match res.subcommand() {
+        Some((cmd, _)) => "\{bin_name} \{cmd} ready"
+        None => spec.help()
+      }
+  }
 }

@@ -12,7 +12,9 @@ import {
 // Values
 pub fn build_bundle(ArrayView[@bundle.Asset], options? : @bundle.BundleOptions) -> @bundle.BundleOutput raise @bundle.Refused
 
-pub fn cli_spec() -> @mooncli.Spec
+pub fn classify_asset_kind(String) -> String?
+
+pub fn cli_spec(bin_name? : String) -> @mooncli.Spec
 
 pub fn crc32_hex(BytesView) -> String
 
@@ -27,6 +29,8 @@ pub fn encode_utf8(String) -> Bytes
 pub fn hashed_filename(String, String) -> String
 
 pub fn rewrite_html(String, @bundle.BundleManifest) -> String raise @bundle.Refused
+
+pub fn run_cli(ArrayView[String], bin_name? : String) -> String
 
 pub fn scaffold_project(@cli.ProjectConfig) -> Array[@cli.ScaffoldFile] raise @cli.Refused
 
@@ -60,6 +64,8 @@ pub using @cli {type ScaffoldFile}
 pub using @cli {type Target}
 
 pub using @cli {type TemplateKind}
+
+pub using @cli {type TemplateSpec}
 
 pub using @dev {trait VitePlugin}
 

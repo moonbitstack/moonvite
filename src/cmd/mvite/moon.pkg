@@ -1,7 +1,6 @@
 // Executable entry point for the mvite command.
 import {
   "moonbitlang/core/env",
-  "moonbitstack/mooncli",
   "moonbitstack/moonvite/cli",
 }
 

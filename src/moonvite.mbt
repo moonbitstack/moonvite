@@ -3,17 +3,20 @@
 /// template types plus the `cli_spec` command description.
 pub using @cli {
   cli_spec,
+  run_cli,
   scaffold_project,
   type ProjectConfig,
   type ScaffoldFile,
   type Target,
   type TemplateKind,
+  type TemplateSpec,
 }
 
 ///|
 /// Facade re-exporting the `dev` server, plugin contract, filesystem snapshot
 /// helpers and HMR event types.
 pub using @dev {
+  classify_asset_kind,
   decode_ws_frame,
   diff_snapshots,
   snapshot_fs,

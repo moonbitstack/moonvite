@@ -42,8 +42,37 @@ pub(all) enum HmrEvent {
   FullReload(version~ : Int32)
   /// Replace one module; `path` is the module path and `version` the build.
   ModuleUpdate(path~ : String, version~ : Int32)
+  /// Hot-swap a non-code asset without triggering a full page reload.
+  AssetUpdate(path~ : String, kind~ : String, crc32~ : String, version~ : Int32)
   /// Report a build failure; carries the message and build version.
   BuildError(message~ : String, version~ : Int32)
+}
+
+///|
+/// Classifies a hot-reloadable game or frontend asset path by extension.
+/// Returns `None` for non-asset source files or unknown extensions.
+pub fn classify_asset_kind(path : String) -> String? {
+  let lower = path.to_lower()
+  if lower.has_suffix(".scene.json") {
+    Some("scene")
+  } else if lower.has_suffix(".png") ||
+    lower.has_suffix(".webp") ||
+    lower.has_suffix(".jpg") ||
+    lower.has_suffix(".jpeg") ||
+    lower.has_suffix(".svg") {
+    Some("texture")
+  } else if lower.has_suffix(".glb") || lower.has_suffix(".gltf") {
+    Some("model")
+  } else if lower.has_suffix(".ogg") ||
+    lower.has_suffix(".wav") ||
+    lower.has_suffix(".mp3") ||
+    lower.has_suffix(".flac") {
+    Some("audio")
+  } else if lower.has_suffix(".wgsl") {
+    Some("shader")
+  } else {
+    None
+  }
 }
 
 ///|
@@ -54,6 +83,8 @@ pub fn HmrEvent::to_json_string(self : HmrEvent) -> String {
     FullReload(version~) => "{\"type\":\"full-reload\",\"version\":\{version}}"
     ModuleUpdate(path~, version~) =>
       "{\"type\":\"update\",\"path\":\{@moonjson.dumps(@json.Json::string(path))},\"version\":\{version}}"
+    AssetUpdate(path~, kind~, crc32~, version~) =>
+      "{\"type\":\"asset-update\",\"path\":\{@moonjson.dumps(@json.Json::string(path))},\"kind\":\{@moonjson.dumps(@json.Json::string(kind))},\"crc32\":\{@moonjson.dumps(@json.Json::string(crc32))},\"version\":\{version}}"
     BuildError(message~, version~) =>
       "{\"type\":\"error\",\"message\":\{@moonjson.dumps(@json.Json::string(message))},\"version\":\{version}}"
   }

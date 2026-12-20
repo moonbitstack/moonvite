@@ -10,7 +10,11 @@ test "project config defaults and enum labels" {
   assert_eq(@cli.TemplateKind::Etui.as_str(), "etui")
   assert_eq(@cli.TemplateKind::EguiCanvas.as_str(), "egui-canvas")
   assert_eq(@cli.TemplateKind::EguiHtml.as_str(), "egui-html")
+  assert_eq(@cli.TemplateKind::Game2d.as_str(), "game-2d")
+  assert_eq(@cli.TemplateKind::Game3d.as_str(), "game-3d")
   assert_eq(@cli.TemplateKind::Blank.as_str(), "blank")
+  let custom = @cli.TemplateSpec::new("arcade", "fn main {}\n")
+  assert_eq(@cli.TemplateKind::Custom(custom).as_str(), "arcade")
   assert_eq(@cli.Target::Js.as_str(), "js")
   assert_eq(@cli.Target::Wasm.as_str(), "wasm")
   assert_eq(@cli.Target::WasmGc.as_str(), "wasm-gc")
@@ -89,11 +93,13 @@ test "toml config refuses bad names, templates, targets and versions" {
 }
 
 ///|
-test "scaffold emits three files for all four templates" {
+test "scaffold emits three files for built-in templates and extra files for custom" {
   let cases : Array[(@cli.TemplateKind, String, String)] = [
     (@cli.TemplateKind::Etui, "moonetui app ready", "etui"),
     (@cli.TemplateKind::EguiCanvas, "moonegui canvas app ready", "egui-canvas"),
     (@cli.TemplateKind::EguiHtml, "moonegui html app ready", "egui-html"),
+    (@cli.TemplateKind::Game2d, "moongame 2d app ready", "game-2d"),
+    (@cli.TemplateKind::Game3d, "moongame 3d app ready", "game-3d"),
     (@cli.TemplateKind::Blank, "moonvite app ready", "blank"),
   ]
   for c in cases {
@@ -114,16 +120,43 @@ test "scaffold emits three files for all four templates" {
     assert_true(files[1].content.contains("mvite-theme"))
     assert_true(files[1].content.contains("scheduled"))
     assert_true(files[1].content.contains("prefers-color-scheme"))
+    assert_true(files[1].content.contains("mvite:asset-update"))
     assert_true(files[2].content.contains(c.1))
   }
+  let custom = @cli.TemplateSpec::new(
+    "roguelike",
+    "fn main {\n  println(\"custom roguelike\")\n}\n",
+    extra_files=[{ path: "assets/map.json", content: "{}", }],
+  )
+  let cfg = @cli.ProjectConfig::parse_toml(
+    "name = \"rl\"\ntemplate = \"roguelike\"\n",
+    custom_templates=[custom],
+  )
+  assert_eq(cfg.template, @cli.TemplateKind::Custom(custom))
+  let files = @cli.scaffold_project(cfg)
+  assert_eq(files.length(), 4)
+  assert_eq(files[3].path, "assets/map.json")
+  assert_eq(files[3].content, "{}")
+  assert_true(files[1].content.contains("data-template=\"roguelike\""))
+  assert_true(files[2].content.contains("custom roguelike"))
 }
 
 ///|
-test "cli spec exposes the four mvite commands" {
+test "cli spec and run_cli support moonvite, mvite and mvt binary names" {
   let help = @cli.cli_spec().help()
   assert_true(help.contains("mvite"))
   assert_true(help.contains("new"))
   assert_true(help.contains("dev"))
   assert_true(help.contains("build"))
   assert_true(help.contains("preview"))
+  assert_true(
+    @cli.run_cli(["--help"], bin_name="moonvite").contains("moonvite"),
+  )
+  assert_eq(@cli.run_cli(["--version"], bin_name="mvt"), "0.0.1")
+  assert_eq(@cli.run_cli(["dev"], bin_name="mvt"), "mvt dev ready")
+  assert_eq(
+    @cli.run_cli(["new", "demo"], bin_name="moonvite"),
+    "moonvite new ready",
+  )
+  assert_true(@cli.run_cli([], bin_name="mvite").contains("mvite"))
 }
