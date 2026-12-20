@@ -68,13 +68,13 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-key">MOONBIT FRONTEND SCAFFOLD</span>js · wasm · wasm-gc · native</p>
+        <p class="eyebrow"><span class="eyebrow-key">MOONBIT FRONTEND &amp; GAME SCAFFOLD</span>js · wasm · wasm-gc · native</p>
         <h1 class="hero-title" id="hero-title">
           <span class="title-row">Edit<span class="title-dot">.</span></span>
           <span class="title-row title-shift">Hash<span class="title-dot">.</span></span>
           <span class="title-row title-outline">Reload<span class="title-dot">.</span></span>
         </h1>
-        <p class="hero-lede">moonvite raises a MoonBit frontend project from one <strong>mvite.toml</strong> line, fingerprints the tree with CRC-32, rebuilds only the shards that changed, and ships the update as a single RFC 6455 WebSocket frame. The same content-hashed bundler lands on <strong>js</strong>, <strong>wasm</strong>, <strong>wasm-gc</strong> and <strong>native</strong>.</p>
+        <p class="hero-lede">moonvite raises a MoonBit frontend or 2D/3D game project from one <strong>mvite.toml</strong> line, fingerprints the tree with CRC-32, rebuilds only the shards that changed, and ships the update as a single RFC 6455 WebSocket frame. The same content-hashed bundler lands on <strong>js</strong>, <strong>wasm</strong>, <strong>wasm-gc</strong> and <strong>native</strong>.</p>
         <div class="hero-actions">
           <a class="shard-btn" href="./playground.html">Run the live loop<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h14M10 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></a>
           <a class="shard-btn ghost" href="./guide.html">Read the 9-step guide</a>
@@ -214,7 +214,7 @@
             <h3 id="card-cli-title">Scaffold from a TOML line.</h3>
             <p>One <code>ProjectConfig</code> validates <code>mvite.toml</code> through <code>moonconf</code> and <code>moonsver</code>, then renders <code>moon.mod</code>, <code>index.html</code> and <code>src/main.mbt</code> through <code>moonpug</code>.</p>
             <ul class="card-list">
-              <li>Four templates: <code>etui</code>, <code>egui-canvas</code>, <code>egui-html</code>, <code>blank</code></li>
+              <li>Six built-in templates (<code>etui</code>, <code>egui-canvas</code>, <code>egui-html</code>, <code>game-2d</code>, <code>game-3d</code>, <code>blank</code>) plus custom <code>TemplateSpec</code></li>
               <li><code>new</code> · <code>dev</code> · <code>build</code> · <code>preview</code> as a <code>mooncli</code> spec</li>
               <li>Generated page boots four-state theme and language detection</li>
             </ul>
@@ -446,7 +446,7 @@
         <li class="loop-step"><span class="loop-num">03</span><h3>Diff</h3><p>Compare two snapshots; keep only edits, additions and removals.</p><code>diff_snapshots(prev, next)</code></li>
         <li class="loop-step"><span class="loop-num">04</span><h3>Rebuild</h3><p>Re-hash the changed assets and refresh the manifest and rewritten HTML.</p><code>build_bundle(assets)</code></li>
         <li class="loop-step"><span class="loop-num">05</span><h3>Encode</h3><p>Wrap the version bump in one WebSocket text frame.</p><code>event.to_ws_frame()</code></li>
-        <li class="loop-step"><span class="loop-num">06</span><h3>Reload</h3><p>The page swaps a module or takes a full reload when the entry is hit.</p><code>ModuleUpdate | FullReload</code></li>
+        <li class="loop-step"><span class="loop-num">06</span><h3>Reload</h3><p>The page swaps a module or game asset in place, or takes a full reload when the entry is hit.</p><code>ModuleUpdate | AssetUpdate | FullReload</code></li>
       </ol>
       <div class="hero-actions">
         <a class="shard-btn" href="./playground.html">Touch a module in the playground</a>
@@ -538,7 +538,7 @@
           </div>
           <div class="start-note plate">
             <h3>The command surface</h3>
-            <p>The same package also describes the <code>mvite</code> binary through <code>mooncli</code>.</p>
+            <p>The same package also describes the <code>moonvite</code>, <code>mvite</code> and <code>mvt</code> binaries through <code>mooncli</code>.</p>
             <ul class="cmd-list">
               <li><b>new</b><span>scaffold a project directory</span></li>
               <li><b>dev</b><span>start the jailed HMR server</span></li>
@@ -564,7 +564,7 @@
         <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true"><path class="mark-shadow" transform="translate(5 5)" d="M82 4L24 68H52L44 120L104 52H74Z"/><path class="mark-bolt-a" d="M82 4L24 68H52L44 120Z"/><path class="mark-bolt-b" d="M82 4L44 120L104 52H74Z"/></svg>
         <span class="brand-text"><span class="brand-name">moonvite</span><span class="brand-sub">scaffold · hmr · hash</span></span>
       </a>
-      <p class="foot-note">A multi-target frontend scaffold for MoonBit: raise a project, watch the tree, hash what changed, and push one WebSocket frame.</p>
+      <p class="foot-note">A multi-target frontend and 2D/3D game scaffold for MoonBit: raise a project, watch the tree, hash what changed, and push one WebSocket frame.</p>
     </div>
     <nav class="foot-links" aria-label="Footer">
       <a href="./index.html">Home</a>

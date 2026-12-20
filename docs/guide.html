@@ -123,7 +123,7 @@
           <span class="step-tag">scaffold</span>
         </header>
         <div class="step-copy">
-          <p><code>ProjectConfig::new</code> takes a project name plus optional template, target, version range, port and base URL. <code>scaffold_project</code> returns three <code>ScaffoldFile</code> records: <code>moon.mod</code>, a <code>moonpug</code>-rendered <code>index.html</code> with a four-state theme boot script, and <code>src/main.mbt</code>.</p><ul><li>Templates: <code>etui</code>, <code>egui-canvas</code>, <code>egui-html</code>, <code>blank</code></li><li>The generated page loads <code>base_url + main.js</code> and opens <code>/__mvite_hmr</code></li><li>Four files in, three files out; nothing is written until you choose a directory</li></ul>
+          <p><code>ProjectConfig::new</code> takes a project name plus optional template, target, version range, port and base URL. <code>scaffold_project</code> returns three <code>ScaffoldFile</code> records: <code>moon.mod</code>, a <code>moonpug</code>-rendered <code>index.html</code> with a four-state theme boot script and <code>mvite:asset-update</code> HMR hook, and <code>src/main.mbt</code> (plus <code>extra_files</code> for custom templates).</p><ul><li>Six built-in templates (<code>etui</code>, <code>egui-canvas</code>, <code>egui-html</code>, <code>game-2d</code>, <code>game-3d</code>, <code>blank</code>) plus <code>Custom(TemplateSpec)</code></li><li>The generated page loads <code>base_url + main.js</code> and opens <code>/__mvite_hmr</code></li><li>Three core files out, with optional extra files for registered custom templates</li></ul>
         </div>
         <div class="step-work">
           <div class="code-panel plate">
@@ -149,7 +149,7 @@
           <div class="output-panel">
             <div class="panel-head"><span class="panel-label">ACTUAL OUTPUT · native</span></div>
             <pre class="output-body scroll" id="out-scaffold">moon.mod (52 chars)
-index.html (1203 chars)
+index.html (1372 chars)
 src/main.mbt (49 chars)
 true
 true</pre>
@@ -163,7 +163,7 @@ true</pre>
           <span class="step-tag">config</span>
         </header>
         <div class="step-copy">
-          <p><code>ProjectConfig::parse_toml</code> reads the document through <code>moonconf</code>, resolves defaults for omitted keys, and checks <code>moon_range</code> against the toolchain version with <code>moonsver</code>. Unknown templates, unknown targets, malformed TOML and unsatisfied ranges all raise a typed <code>Refused</code>.</p><ul><li>Absent keys fall back to <code>etui</code>, <code>js</code>, <code>&gt;=0.1.0</code>, port <code>5173</code>, base URL <code>/</code></li><li>Pass <code>moon_version</code> to model the local compiler version</li><li>The error variant names the failing field or range</li></ul>
+          <p><code>ProjectConfig::parse_toml</code> reads the document through <code>moonconf</code>, resolves defaults for omitted keys, and checks <code>moon_range</code> against the toolchain version with <code>moonsver</code>. Pass <code>custom_templates</code> to resolve user-registered <code>TemplateSpec</code> slugs. Unknown templates, unknown targets, malformed TOML and unsatisfied ranges all raise a typed <code>Refused</code>.</p><ul><li>Absent keys fall back to <code>etui</code>, <code>js</code>, <code>&gt;=0.1.0</code>, port <code>5173</code>, base URL <code>/</code></li><li>Pass <code>moon_version</code> to model the local compiler version</li><li>The error variant names the failing field or range</li></ul>
         </div>
         <div class="step-work">
           <div class="code-panel plate">
@@ -488,7 +488,7 @@ console.log(1)</pre>
           <span class="step-tag">hmr</span>
         </header>
         <div class="step-copy">
-          <p><code>HmrEvent</code> has four shapes: <code>Connected</code>, <code>FullReload</code>, <code>ModuleUpdate</code> and <code>BuildError</code>. <code>to_json_string</code> writes compact JSON and <code>to_ws_frame</code> wraps it in an unmasked RFC 6455 text frame; <code>decode_ws_frame</code> reads a frame back and returns the text plus consumed bytes.</p><ul><li>JSON field names are fixed: <code>type</code>, plus <code>version</code>, <code>path</code> or <code>message</code></li><li>The frame is a single text frame with FIN set</li><li>Truncated frames return <code>None</code>; invalid UTF-8 raises <code>Refused::WsError</code></li></ul>
+          <p><code>HmrEvent</code> has five shapes: <code>Connected</code>, <code>FullReload</code>, <code>ModuleUpdate</code>, <code>AssetUpdate</code> and <code>BuildError</code>. <code>to_json_string</code> writes compact JSON and <code>to_ws_frame</code> wraps it in an unmasked RFC 6455 text frame; <code>decode_ws_frame</code> reads a frame back and returns the text plus consumed bytes. <code>classify_asset_kind</code> maps texture, model, audio, shader and <code>.scene.json</code> paths to hot-swap kinds.</p><ul><li>JSON field names are fixed: <code>type</code>, plus <code>version</code>, <code>path</code>, <code>kind</code>, <code>crc32</code> or <code>message</code></li><li>The frame is a single text frame with FIN set</li><li>Truncated frames return <code>None</code>; invalid UTF-8 raises <code>Refused::WsError</code></li></ul>
         </div>
         <div class="step-work">
           <div class="code-panel plate">
