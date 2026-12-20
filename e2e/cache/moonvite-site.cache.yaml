@@ -1,0 +1,36 @@
+midsceneVersion: 1.17.7
+cacheId: moonvite-site
+caches:
+  - type: plan
+    prompt: Click the "AUTO" display panel button, then click "DARK"
+    yamlWorkflow: |
+      tasks:
+        - name: Click the "AUTO" display panel button, then click "DARK"
+          flow:
+            - aiTap: ''
+              locate: the AUTO button in the top-right corner
+            - aiTap: ''
+              locate: the DARK button in the DISPLAY MODE panel
+  - type: plan
+    prompt: Click the "Playground" navigation link
+    yamlWorkflow: |
+      tasks:
+        - name: Click the "Playground" navigation link
+          flow:
+            - aiTap: ''
+              locate: the "PLAYGROUND" navigation link in the top nav bar
+  - type: locate
+    prompt: the AUTO button in the top-right corner
+    cache:
+      xpaths:
+        - /html/body/header[1]/div[1]/div[1]/button[1]/span[normalize-space()="AUTO"]
+  - type: locate
+    prompt: the DARK button in the DISPLAY MODE panel
+    cache:
+      xpaths:
+        - /html/body/header[1]/div[2]/div[1]/div[1]/div[1]/button[normalize-space()="DARK"]
+  - type: locate
+    prompt: the "PLAYGROUND" navigation link in the top nav bar
+    cache:
+      xpaths:
+        - /html/body/header[1]/div[1]/nav[1]/a[normalize-space()="Playground"]

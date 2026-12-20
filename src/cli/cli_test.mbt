@@ -152,7 +152,7 @@ test "cli spec and run_cli support moonvite, mvite and mvt binary names" {
   assert_true(
     @cli.run_cli(["--help"], bin_name="moonvite").contains("moonvite"),
   )
-  assert_eq(@cli.run_cli(["--version"], bin_name="mvt"), "0.0.1")
+  assert_eq(@cli.run_cli(["--version"], bin_name="mvt"), "0.1.1")
   assert_eq(@cli.run_cli(["dev"], bin_name="mvt"), "mvt dev ready")
   assert_eq(
     @cli.run_cli(["new", "demo"], bin_name="moonvite"),
