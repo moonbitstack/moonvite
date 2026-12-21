@@ -135,7 +135,7 @@ test("black-box user explores moonvite SVG site, live playground, and 3-tier CLI
       cwd: ROOT,
       encoding: "utf-8",
     }).trim();
-    expect(ver).toBe("0.1.3");
+    expect(ver).toBe("0.1.4");
   }
 
   expect(errors).toEqual([]);
