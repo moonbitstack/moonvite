@@ -1,6 +1,6 @@
 name = "moonbitstack/moonvite"
 
-version = "0.2.1"
+version = "0.2.2"
 
 readme = "README.md"
 
@@ -32,8 +32,8 @@ keywords = [
 description = "Multi-target frontend scaffold, incremental HMR dev server, and content-hashed bundler for MoonBit (js/wasm/wasm-gc/native)."
 
 import {
-  "moonbitstack/mooncat@0.24.2",
-  "moonbitstack/moonasgi@0.15.1",
+  "moonbitstack/mooncat@0.24.3",
+  "moonbitstack/moonasgi@0.15.2",
   "moonbitstack/moonhttp@0.18.1",
   "moonbitstack/moonnet@0.5.1",
   "moonbitstack/moonpug@0.5.1",
