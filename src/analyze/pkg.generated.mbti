@@ -36,7 +36,7 @@ pub(all) struct BudgetPolicy {
   max_total_bytes : Int32
 }
 pub fn BudgetPolicy::default() -> Self
-pub fn BudgetPolicy::resolve(Self, file_policy? : Self?, max_total_override? : Int32?) -> Self
+pub fn BudgetPolicy::resolve(Self, file_policy? : Self, max_total_override? : Int32) -> Self
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct BudgetViolation {

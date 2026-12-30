@@ -174,8 +174,8 @@ test "prune_unreferenced_assets, source_map_v3 and BundleOptions::resolve" {
   assert_true(map.contains("\"file\":\"app.js\""))
   let resolved = @bundle.BundleOptions::resolve(
     @bundle.default_options,
-    base_url_override=Some("/cdn/"),
-    gzip_override=Some(false),
+    base_url_override="/cdn/",
+    gzip_override=false,
   )
   assert_eq(resolved.base_url, "/cdn/")
   assert_eq(resolved.gzip, false)

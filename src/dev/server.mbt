@@ -42,9 +42,9 @@ pub fn DevConfig::default() -> DevConfig {
 /// Applies three-layer precedence (`preset < file_cfg < overrides`).
 pub fn DevConfig::resolve(
   preset : DevConfig,
-  file_cfg~ : DevConfig? = None,
-  port_override~ : Int32? = None,
-  spa_fallback_override~ : Bool? = None,
+  file_cfg? : DevConfig,
+  port_override? : Int32,
+  spa_fallback_override? : Bool,
 ) -> DevConfig {
   let base = match file_cfg {
     Some(c) => c

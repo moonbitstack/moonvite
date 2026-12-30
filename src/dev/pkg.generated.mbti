@@ -47,7 +47,7 @@ pub(all) struct DevConfig {
   proxies : Array[ProxyRule]
 }
 pub fn DevConfig::default() -> Self
-pub fn DevConfig::resolve(Self, file_cfg? : Self?, port_override? : Int32?, spa_fallback_override? : Bool?) -> Self
+pub fn DevConfig::resolve(Self, file_cfg? : Self, port_override? : Int32, spa_fallback_override? : Bool) -> Self
 
 pub struct DevServer {
   root : String
@@ -92,7 +92,7 @@ pub(all) struct ProxyRule {
   ws : Bool
   sse : Bool
 }
-pub fn ProxyRule::new(String, target? : String, rewrite_prefix? : String?, ws? : Bool, sse? : Bool) -> Self
+pub fn ProxyRule::new(String, target? : String, rewrite_prefix? : String, ws? : Bool, sse? : Bool) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) enum WatchEvent {

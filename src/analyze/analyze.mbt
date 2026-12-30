@@ -41,8 +41,8 @@ pub fn BudgetPolicy::default() -> BudgetPolicy {
 /// Applies three-layer precedence (`preset < file_policy < overrides`).
 pub fn BudgetPolicy::resolve(
   preset : BudgetPolicy,
-  file_policy~ : BudgetPolicy? = None,
-  max_total_override~ : Int32? = None,
+  file_policy? : BudgetPolicy,
+  max_total_override? : Int32,
 ) -> BudgetPolicy {
   let base = match file_policy {
     Some(p) => p

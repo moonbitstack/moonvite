@@ -20,7 +20,7 @@ pub(all) struct ProxyRule {
 pub fn ProxyRule::new(
   prefix : String,
   target~ : String = "http://127.0.0.1:12000",
-  rewrite_prefix~ : String? = None,
+  rewrite_prefix? : String,
   ws~ : Bool = true,
   sse~ : Bool = true,
 ) -> ProxyRule {

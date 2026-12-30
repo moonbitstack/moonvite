@@ -187,9 +187,9 @@ test "config resolve enforces preset < file < cli precedence and proxy/budget pa
   assert_eq(file_cfg.budget.max_entry_bytes, 65536)
   let resolved = @cli.ProjectConfig::resolve(
     preset,
-    file_cfg=Some(file_cfg),
-    target_override=Some(@cli.Target::WasmGc),
-    port_override=Some(5180),
+    file_cfg~,
+    target_override=@cli.Target::WasmGc,
+    port_override=5180,
   )
   assert_eq(resolved.target, @cli.Target::WasmGc)
   assert_eq(resolved.port, 5180)

@@ -212,7 +212,7 @@ test "ProxyRule rewrites paths and DevServer handles proxy, SPA fallback and ETa
   let cfg = @dev.DevConfig::{
     port: 5173,
     spa_fallback: true,
-    proxies: [@dev.ProxyRule::new("/api", rewrite_prefix=Some("/v2"))],
+    proxies: [@dev.ProxyRule::new("/api", rewrite_prefix="/v2")],
   }
   let srv = @dev.DevServer::new("/app", fs, config=cfg)
   let api_res = srv.handle_request(request_of("/api/users"))

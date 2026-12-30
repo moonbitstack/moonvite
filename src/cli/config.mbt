@@ -68,7 +68,7 @@ pub(all) struct ProxyEntry {
 pub fn ProxyEntry::new(
   prefix : String,
   target~ : String = "http://127.0.0.1:12000",
-  rewrite_prefix~ : String? = None,
+  rewrite_prefix? : String,
 ) -> ProxyEntry {
   { prefix, target, rewrite_prefix, }
 }
@@ -137,10 +137,10 @@ pub fn ProjectConfig::new(
 /// produce a deterministic resolved `ProjectConfig`.
 pub fn ProjectConfig::resolve(
   preset : ProjectConfig,
-  file_cfg~ : ProjectConfig? = None,
-  target_override~ : Target? = None,
-  port_override~ : Int32? = None,
-  base_url_override~ : String? = None,
+  file_cfg? : ProjectConfig,
+  target_override? : Target,
+  port_override? : Int32,
+  base_url_override? : String,
 ) -> ProjectConfig {
   let base = match file_cfg {
     Some(cfg) => cfg
@@ -257,7 +257,7 @@ pub fn ProjectConfig::parse_toml(
               Some(String(rw)) => Some(rw)
               _ => None
             }
-            proxies.push(ProxyEntry::new(prefix, target~, rewrite_prefix~))
+            proxies.push(ProxyEntry::new(prefix, target~, rewrite_prefix?))
           }
           _ => ()
         }

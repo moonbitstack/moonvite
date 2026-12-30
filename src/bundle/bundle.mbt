@@ -124,9 +124,9 @@ pub let default_options : BundleOptions = {
 /// Applies three-layer precedence (`preset < file_opts < overrides`).
 pub fn BundleOptions::resolve(
   preset : BundleOptions,
-  file_opts~ : BundleOptions? = None,
-  base_url_override~ : String? = None,
-  gzip_override~ : Bool? = None,
+  file_opts? : BundleOptions,
+  base_url_override? : String,
+  gzip_override? : Bool,
 ) -> BundleOptions {
   let base = match file_opts {
     Some(o) => o
