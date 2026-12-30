@@ -1,0 +1,61 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonvite/analyze"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moonvite/bundle",
+}
+
+// Values
+pub fn analyze_bundle(@bundle.BundleOutput) -> BundleReport
+
+pub fn enforce_budget(BundleReport, policy? : BudgetPolicy) -> Unit raise Refused
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  Exceeded(Array[BudgetViolation])
+}
+pub impl Show for Refused
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct AssetReport {
+  source : String
+  file : String
+  bytes : Int32
+  gzip_bytes : Int32?
+  share_pct : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BudgetPolicy {
+  max_entry_bytes : Int32
+  max_wasm_gzip_bytes : Int32
+  max_total_bytes : Int32
+}
+pub fn BudgetPolicy::default() -> Self
+pub fn BudgetPolicy::resolve(Self, file_policy? : Self?, max_total_override? : Int32?) -> Self
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct BudgetViolation {
+  rule : String
+  asset : String
+  actual : Int32
+  limit : Int32
+}
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct BundleReport {
+  total_bytes : Int32
+  total_gzip_bytes : Int32
+  assets : Array[AssetReport]
+}
+pub fn BundleReport::format_table(Self) -> String
+pub fn BundleReport::render_treemap_svg(Self, width? : Int32, height? : Int32) -> String
+pub fn BundleReport::to_json_string(Self) -> String
+
+// Type aliases
+
+// Traits

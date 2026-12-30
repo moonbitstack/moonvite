@@ -10,6 +10,7 @@ test "project config defaults and enum labels" {
   assert_eq(@cli.TemplateKind::Etui.as_str(), "etui")
   assert_eq(@cli.TemplateKind::EguiCanvas.as_str(), "egui-canvas")
   assert_eq(@cli.TemplateKind::EguiHtml.as_str(), "egui-html")
+  assert_eq(@cli.TemplateKind::Dash.as_str(), "dash")
   assert_eq(@cli.TemplateKind::Game2d.as_str(), "game-2d")
   assert_eq(@cli.TemplateKind::Game3d.as_str(), "game-3d")
   assert_eq(@cli.TemplateKind::Blank.as_str(), "blank")
@@ -152,11 +153,59 @@ test "cli spec and run_cli support moonvite, mvite and mvt binary names" {
   assert_true(
     @cli.run_cli(["--help"], bin_name="moonvite").contains("moonvite"),
   )
-  assert_eq(@cli.run_cli(["--version"], bin_name="mvt"), "0.1.4")
+  assert_eq(@cli.run_cli(["--version"], bin_name="mvt"), "0.2.3")
   assert_eq(@cli.run_cli(["dev"], bin_name="mvt"), "mvt dev ready")
+  assert_eq(@cli.run_cli(["analyze"], bin_name="mvite"), "mvite analyze ready")
   assert_eq(
     @cli.run_cli(["new", "demo"], bin_name="moonvite"),
     "moonvite new ready",
   )
   assert_true(@cli.run_cli([], bin_name="mvite").contains("mvite"))
+}
+
+///|
+test "config resolve enforces preset < file < cli precedence and proxy/budget parsing" {
+  let preset = @cli.ProjectConfig::new("app")
+  let toml =
+    #|name = "app"
+    #|template = "dash"
+    #|target = "wasm"
+    #|port = 4000
+    #|base_url = "/v1/"
+    #|
+    #|[proxy]
+    #|"/api" = "http://127.0.0.1:12000"
+    #|
+    #|[budget]
+    #|max_entry_bytes = 65536
+    #|
+  let file_cfg = @cli.ProjectConfig::parse_toml(toml)
+  assert_eq(file_cfg.template, @cli.TemplateKind::Dash)
+  assert_eq(file_cfg.proxies.length(), 1)
+  assert_eq(file_cfg.proxies[0].prefix, "/api")
+  assert_eq(file_cfg.proxies[0].target, "http://127.0.0.1:12000")
+  assert_eq(file_cfg.budget.max_entry_bytes, 65536)
+  let resolved = @cli.ProjectConfig::resolve(
+    preset,
+    file_cfg=Some(file_cfg),
+    target_override=Some(@cli.Target::WasmGc),
+    port_override=Some(5180),
+  )
+  assert_eq(resolved.target, @cli.Target::WasmGc)
+  assert_eq(resolved.port, 5180)
+  assert_eq(resolved.base_url, "/v1/")
+}
+
+///|
+test "run_cli_with_fs writes scaffold files into MemFs" {
+  let fs = @vfs.MemFs::new()
+  let msg = @cli.run_cli_with_fs(
+    ["new", "demo", "--template", "dash", "--target", "js"],
+    fs,
+    bin_name="mvite",
+  )
+  assert_true(msg.contains("wrote 3 files"))
+  assert_true(fs.exists("demo/moon.mod"))
+  assert_true(fs.exists("demo/index.html"))
+  assert_true(fs.exists("demo/src/main.mbt"))
 }

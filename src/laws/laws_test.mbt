@@ -12,4 +12,13 @@ test "laws hold on their stated domains" {
   assert_true(@laws.law_path_depth_non_negative(0))
   assert_true(@laws.law_path_depth_non_negative(64))
   assert_false(@laws.law_path_depth_non_negative(-3))
+  assert_true(@laws.law_jail_never_escapes_root(2, 1))
+  assert_true(@laws.law_jail_never_escapes_root(1, 3))
+  assert_true(@laws.law_topo_build_bounded(10, 4, 6))
+  assert_true(@laws.law_budget_overrun_sound(101, 100))
+  assert_true(@laws.law_budget_overrun_sound(100, 100))
+  assert_true(@laws.law_sri_sha384_base64_len(48))
+  assert_true(@laws.law_proxy_port_valid(12000))
+  assert_true(@laws.law_proxy_port_valid(5173))
+  assert_true(@laws.law_split_preserves_total(1200, 8400, 3200))
 }

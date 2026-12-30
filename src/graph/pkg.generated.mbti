@@ -1,0 +1,76 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonvite/graph"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn build_pkg_graph(ArrayView[PkgNode]) -> PkgGraph
+
+pub fn incremental_build(PkgGraph, ArrayView[String], &CompilerDriver, target? : String, release? : Bool) -> BuildResult raise Refused
+
+pub fn parse_diagnostics(String) -> Array[BuildDiagnostic]
+
+pub fn parse_pkg_imports(String, module_prefix? : String) -> Array[String]
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror Refused {
+  Cycle(String)
+  Unknown(String)
+}
+pub impl Show for Refused
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct BuildDiagnostic {
+  file : String
+  line : Int32
+  column : Int32
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BuildRequest {
+  pkg : String
+  target : String
+  release : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct BuildResult {
+  ok : Bool
+  diagnostics : Array[BuildDiagnostic]
+}
+
+pub struct MockDriver {
+  built : Array[BuildRequest]
+  failures : Map[String, Array[BuildDiagnostic]]
+}
+pub fn MockDriver::new(failures? : Map[String, Array[BuildDiagnostic]]) -> Self
+pub impl CompilerDriver for MockDriver
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PkgGraph {
+  nodes : Map[String, PkgNode]
+}
+pub fn PkgGraph::changed_since(Self, Self) -> Array[String] raise Refused
+pub fn PkgGraph::dirty_packages(Self, ArrayView[String]) -> Array[String] raise Refused
+pub fn PkgGraph::topo_order(Self) -> Array[String] raise Refused
+
+#derive(Eq, @debug.Debug)
+pub(all) struct PkgNode {
+  id : String
+  deps : Array[String]
+  digest : String
+}
+pub fn PkgNode::new(String, deps? : Array[String], digest? : String) -> Self
+
+// Type aliases
+
+// Traits
+pub(open) trait CompilerDriver {
+  fn name(Self) -> String
+  fn compile(Self, BuildRequest) -> BuildResult
+}

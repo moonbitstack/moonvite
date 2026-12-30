@@ -4,12 +4,17 @@ package "moonbitstack/moonvite/cli"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/mooncli",
+  "moonbitstack/moonnet/vfs",
 }
 
 // Values
 pub fn cli_spec(bin_name? : String) -> @mooncli.Spec
 
+pub let pkg_version : String
+
 pub fn run_cli(ArrayView[String], bin_name? : String) -> String
+
+pub fn run_cli_with_fs(ArrayView[String], &@vfs.Fs, bin_name? : String) -> String raise Refused
 
 pub fn scaffold_project(ProjectConfig) -> Array[ScaffoldFile] raise Refused
 
@@ -24,6 +29,14 @@ pub impl Show for Refused
 
 // Types and methods
 #derive(Eq, @debug.Debug)
+pub(all) struct BudgetSpec {
+  max_entry_bytes : Int32
+  max_wasm_gzip_bytes : Int32
+  max_total_bytes : Int32
+}
+pub fn BudgetSpec::default() -> Self
+
+#derive(Eq, @debug.Debug)
 pub(all) struct ProjectConfig {
   name : String
   template : TemplateKind
@@ -31,9 +44,20 @@ pub(all) struct ProjectConfig {
   moon_range : String
   port : Int32
   base_url : String
+  proxies : Array[ProxyEntry]
+  budget : BudgetSpec
 }
-pub fn ProjectConfig::new(String, template? : TemplateKind, target? : Target, moon_range? : String, port? : Int32, base_url? : String) -> Self
+pub fn ProjectConfig::new(String, template? : TemplateKind, target? : Target, moon_range? : String, port? : Int32, base_url? : String, proxies? : Array[ProxyEntry], budget? : BudgetSpec) -> Self
 pub fn ProjectConfig::parse_toml(String, moon_version? : String, custom_templates? : ArrayView[TemplateSpec]) -> Self raise Refused
+pub fn ProjectConfig::resolve(Self, file_cfg? : Self?, target_override? : Target?, port_override? : Int32?, base_url_override? : String?) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ProxyEntry {
+  prefix : String
+  target : String
+  rewrite_prefix : String?
+}
+pub fn ProxyEntry::new(String, target? : String, rewrite_prefix? : String?) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ScaffoldFile {
@@ -55,6 +79,7 @@ pub(all) enum TemplateKind {
   Etui
   EguiCanvas
   EguiHtml
+  Dash
   Game2d
   Game3d
   Blank

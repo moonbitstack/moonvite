@@ -121,6 +121,29 @@ pub let default_options : BundleOptions = {
 }
 
 ///|
+/// Applies three-layer precedence (`preset < file_opts < overrides`).
+pub fn BundleOptions::resolve(
+  preset : BundleOptions,
+  file_opts~ : BundleOptions? = None,
+  base_url_override~ : String? = None,
+  gzip_override~ : Bool? = None,
+) -> BundleOptions {
+  let base = match file_opts {
+    Some(o) => o
+    None => preset
+  }
+  let base_url = match base_url_override {
+    Some(u) => u
+    None => base.base_url
+  }
+  let gzip = match gzip_override {
+    Some(g) => g
+    None => base.gzip
+  }
+  { ..base, base_url, gzip, }
+}
+
+///|
 /// CRC-32 checksum of `data` as eight lowercase hexadecimal digits, matching
 /// `zlib.crc32` in Python.
 pub fn crc32_hex(data : BytesView) -> String {
@@ -207,26 +230,6 @@ pub fn build_bundle(
     files.push({ path: hashed, content: a.content, gzip_content: gz, })
   }
   { files, manifest: { base_url: options.base_url, entries, }, }
-}
-
-///|
-/// Rewrite HTML entry script/style references using a built `BundleManifest`
-/// via `moonpug`; `{{ assets['path'] }}` expands to the base URL plus hashed
-/// filename.
-pub fn rewrite_html(
-  template_html : String,
-  manifest : BundleManifest,
-) -> String raise Refused {
-  let ctx : Map[String, @json.Json] = Map([])
-  ctx["base_url"] = @json.Json::string(manifest.base_url)
-  let files_map : Map[String, @json.Json] = Map([])
-  for k, v in manifest.entries {
-    files_map[k] = @json.Json::string(manifest.base_url + v.file)
-  }
-  ctx["assets"] = @json.Json::object(files_map)
-  @moonpug.render(template_html, @json.Json::object(ctx)) catch {
-    e => raise Refused::Template(Show::to_string(e))
-  }
 }
 
 ///|

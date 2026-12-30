@@ -1,9 +1,15 @@
 // Project configuration, template scaffolding and the mvite command spec.
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/json",
   "moonbitstack/mooncli",
   "moonbitstack/moonconf",
+  "moonbitstack/moonnet/vfs",
   "moonbitstack/moonpug",
   "moonbitstack/moonsver",
 }
+
+import {
+  "moonbitstack/moonnet/vfs",
+} for "test"

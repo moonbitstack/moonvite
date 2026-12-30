@@ -2,15 +2,28 @@
 package "moonbitstack/moonvite"
 
 import {
+  "moonbitstack/moonasgi/http",
   "moonbitstack/mooncli",
   "moonbitstack/moonnet/vfs",
+  "moonbitstack/moonvite/analyze",
   "moonbitstack/moonvite/bundle",
   "moonbitstack/moonvite/cli",
   "moonbitstack/moonvite/dev",
+  "moonbitstack/moonvite/graph",
 }
 
 // Values
+pub fn analyze_bundle(@bundle.BundleOutput) -> @analyze.BundleReport
+
+pub fn base64_encode(BytesView) -> String
+
 pub fn build_bundle(ArrayView[@bundle.Asset], options? : @bundle.BundleOptions) -> @bundle.BundleOutput raise @bundle.Refused
+
+pub fn build_pkg_graph(ArrayView[@graph.PkgNode]) -> @graph.PkgGraph
+
+pub fn build_preload_tags(@bundle.BundleOutput) -> String
+
+pub fn build_proxy_headers(@http.Request, client_ip? : String) -> Array[(String, String)]
 
 pub fn classify_asset_kind(String) -> String?
 
@@ -26,15 +39,51 @@ pub fn diff_snapshots(Map[String, String], Map[String, String]) -> Array[String]
 
 pub fn encode_utf8(String) -> Bytes
 
+pub fn enforce_budget(@analyze.BundleReport, policy? : @analyze.BudgetPolicy) -> Unit raise @analyze.Refused
+
 pub fn hashed_filename(String, String) -> String
+
+pub fn hmr_client_script() -> String
+
+pub fn incremental_build(@graph.PkgGraph, ArrayView[String], &@graph.CompilerDriver, target? : String, release? : Bool) -> @graph.BuildResult raise @graph.Refused
+
+pub fn inject_preload_and_sri(String, @bundle.BundleOutput) -> String
+
+pub fn is_sse_request(@http.Request) -> Bool
+
+pub fn is_ws_upgrade(@http.Request) -> Bool
+
+pub fn match_proxy_rule(ArrayView[@dev.ProxyRule], String) -> @dev.ProxyRule?
+
+pub fn parse_diagnostics(String) -> Array[@graph.BuildDiagnostic]
+
+pub fn parse_pkg_imports(String, module_prefix? : String) -> Array[String]
+
+pub let pkg_version : String
+
+pub fn prune_unreferenced_assets(ArrayView[@bundle.Asset], ArrayView[String]) -> Array[@bundle.Asset]
+
+pub fn rewrite_css_urls(String, @bundle.BundleManifest) -> String
 
 pub fn rewrite_html(String, @bundle.BundleManifest) -> String raise @bundle.Refused
 
+pub fn rewrite_proxy_path(@dev.ProxyRule, String) -> String
+
 pub fn run_cli(ArrayView[String], bin_name? : String) -> String
+
+pub fn run_cli_with_fs(ArrayView[String], &@vfs.Fs, bin_name? : String) -> String raise @cli.Refused
 
 pub fn scaffold_project(@cli.ProjectConfig) -> Array[@cli.ScaffoldFile] raise @cli.Refused
 
+pub fn sha384(BytesView) -> Bytes
+
 pub fn snapshot_fs(&@vfs.Fs, String, ignore_globs? : Array[String]) -> Map[String, String] raise @dev.Refused
+
+pub fn source_map_v3(String, ArrayView[String], mappings? : String) -> String
+
+pub fn sri_sha384_attr(BytesView) -> String
+
+pub fn strip_wasm_custom_sections(BytesView) -> Bytes
 
 // Errors
 
@@ -43,11 +92,29 @@ pub fn snapshot_fs(&@vfs.Fs, String, ignore_globs? : Array[String]) -> Map[Strin
 // Type aliases
 pub using @bundle {type Asset}
 
+pub using @analyze {type AssetReport}
+
+pub using @analyze {type BudgetPolicy}
+
+pub using @cli {type BudgetSpec}
+
+pub using @analyze {type BudgetViolation}
+
+pub using @graph {type BuildDiagnostic}
+
+pub using @graph {type BuildRequest}
+
+pub using @graph {type BuildResult}
+
 pub using @bundle {type BundleManifest}
 
 pub using @bundle {type BundleOptions}
 
 pub using @bundle {type BundleOutput}
+
+pub using @analyze {type BundleReport}
+
+pub using @dev {type DevConfig}
 
 pub using @dev {type DevServer}
 
@@ -55,9 +122,21 @@ pub using @bundle {type EmittedFile}
 
 pub using @dev {type HmrEvent}
 
+pub using @dev {type HmrHub}
+
 pub using @bundle {type ManifestEntry}
 
+pub using @graph {type MockDriver}
+
+pub using @graph {type PkgGraph}
+
+pub using @graph {type PkgNode}
+
 pub using @cli {type ProjectConfig}
+
+pub using @cli {type ProxyEntry}
+
+pub using @dev {type ProxyRule}
 
 pub using @cli {type ScaffoldFile}
 
@@ -66,6 +145,12 @@ pub using @cli {type Target}
 pub using @cli {type TemplateKind}
 
 pub using @cli {type TemplateSpec}
+
+pub using @dev {type WatchEvent}
+
+pub using @dev {type Watcher}
+
+pub using @graph {trait CompilerDriver}
 
 pub using @dev {trait VitePlugin}
 

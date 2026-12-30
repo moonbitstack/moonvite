@@ -1,8 +1,10 @@
-// Facade package for moonvite: re-exports the cli, dev and bundle packages.
+// Facade package for moonvite: re-exports cli, graph, dev, bundle and analyze.
 import {
+  "moonbitstack/moonvite/analyze",
   "moonbitstack/moonvite/bundle",
   "moonbitstack/moonvite/cli",
   "moonbitstack/moonvite/dev",
+  "moonbitstack/moonvite/graph",
 }
 
 import {

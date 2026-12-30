@@ -169,3 +169,145 @@ test "classify_asset_kind recognizes game and frontend asset extensions" {
   assert_eq(@dev.classify_asset_kind("src/main.mbt"), None)
   assert_eq(@dev.classify_asset_kind("data/config.json"), None)
 }
+
+///|
+test "snapshot_fs recurses into nested directories and Watcher emits typed events" {
+  let fs = @vfs.MemFs::new()
+  fs.write("src/views/chart.mbt", @utf8.encode("v1"))
+  fs.write("assets/models/hero.glb", @utf8.encode("glb1"))
+  fs.write("target/ignored.js", @utf8.encode("skip"))
+  let snap = @dev.snapshot_fs(fs, "")
+  assert_eq(snap.length(), 2)
+  assert_true(snap.contains("src/views/chart.mbt"))
+  assert_true(snap.contains("assets/models/hero.glb"))
+  let watcher = @dev.Watcher::new(fs, "")
+  fs.write("src/views/chart.mbt", @utf8.encode("v2"))
+  fs.write("src/new.mbt", @utf8.encode("new"))
+  let events = watcher.poll(fs)
+  assert_eq(events.length(), 2)
+  assert_true(events.contains(@dev.WatchEvent::Modified("src/views/chart.mbt")))
+  assert_true(events.contains(@dev.WatchEvent::Added("src/new.mbt")))
+}
+
+///|
+test "HmrHub broadcasts frames to clients and hmr_client_script exposes overlay hooks" {
+  let hub = @dev.HmrHub::new()
+  hub.connect("c1")
+  hub.connect("c2")
+  assert_eq(hub.broadcast(@dev.HmrEvent::FullReload(version=2)), 2)
+  let q1 = hub.drain("c1")
+  assert_eq(q1.length(), 2)
+  assert_eq(hub.drain("c1").length(), 0)
+  hub.disconnect("c2")
+  assert_eq(hub.broadcast(@dev.HmrEvent::Connected(version=3)), 1)
+  let script = @dev.hmr_client_script()
+  assert_true(script.contains("mvite-error-overlay"))
+  assert_true(script.contains("export_hmr"))
+}
+
+///|
+test "ProxyRule rewrites paths and DevServer handles proxy, SPA fallback and ETag 304" {
+  let fs = @vfs.MemFs::new()
+  fs.write("/app/main.js", @utf8.encode("export const x = 1;\n"))
+  let cfg = @dev.DevConfig::{
+    port: 5173,
+    spa_fallback: true,
+    proxies: [@dev.ProxyRule::new("/api", rewrite_prefix=Some("/v2"))],
+  }
+  let srv = @dev.DevServer::new("/app", fs, config=cfg)
+  let api_res = srv.handle_request(request_of("/api/users"))
+  assert_eq(api_res.status, 200)
+  assert_true(
+    api_res.headers.contains(("x-mvite-proxy-target", "http://127.0.0.1:12000")),
+  )
+  assert_true(api_res.headers.contains(("x-mvite-proxy-path", "/v2/users")))
+  assert_true(api_res.headers.contains(("x-mvite-proxy-mode", "http")))
+  let sse_req : @http.Request = {
+    http_method: "GET",
+    path: "/api/stream",
+    query_string: b"",
+    headers: [("Accept", "text/event-stream")],
+    body: b"",
+  }
+  assert_true(
+    srv.handle_request(sse_req).headers.contains(("x-mvite-proxy-mode", "sse")),
+  )
+  let ws_req : @http.Request = {
+    http_method: "GET",
+    path: "/api/ws",
+    query_string: b"",
+    headers: [("Upgrade", "websocket")],
+    body: b"",
+  }
+  assert_true(
+    srv.handle_request(ws_req).headers.contains(("x-mvite-proxy-mode", "ws")),
+  )
+  let spa = srv.handle_request(request_of("/dashboard/metrics"))
+  assert_eq(spa.status, 200)
+  let spa_body = @utf8.decode(spa.body[:]) catch { _ => "" }
+  assert_true(spa_body.contains("moonvite"))
+  let js_res = srv.handle_request(request_of("/main.js"))
+  assert_eq(js_res.status, 200)
+  let mut etag = ""
+  for pair in js_res.headers {
+    if pair.0 == "etag" {
+      etag = pair.1
+    }
+  }
+  assert_true(etag != "")
+  let cond_req : @http.Request = {
+    http_method: "GET",
+    path: "/main.js",
+    query_string: b"",
+    headers: [("If-None-Match", etag)],
+    body: b"",
+  }
+  assert_eq(srv.handle_request(cond_req).status, 304)
+  let client_js = srv.handle_request(request_of("/__mvite_hmr_client.js"))
+  assert_eq(client_js.status, 200)
+}
+
+///|
+struct VirtualPlugin {}
+
+///|
+impl @dev.VitePlugin for VirtualPlugin with fn name(_self) {
+  "virtual"
+}
+
+///|
+impl @dev.VitePlugin for VirtualPlugin with fn resolve_id(_self, _id) {
+  None
+}
+
+///|
+impl @dev.VitePlugin for VirtualPlugin with fn transform(_self, _id, _src) {
+  None
+}
+
+///|
+impl @dev.VitePlugin for VirtualPlugin with fn load(_self, id) {
+  if id == "virtual:env.js" {
+    Some(@utf8.encode("export const env = 'dev';\n"))
+  } else {
+    None
+  }
+}
+
+///|
+impl @dev.VitePlugin for VirtualPlugin with fn transform_index_html(_self, html) {
+  Some(html + "<!-- injected -->")
+}
+
+///|
+test "DevServer supports virtual load and transform_index_html plugin hooks" {
+  let fs = @vfs.MemFs::new()
+  let srv = @dev.DevServer::new("/app", fs, plugins=[VirtualPlugin::{ }])
+  let v = srv.handle_request(request_of("/virtual:env.js"))
+  assert_eq(v.status, 200)
+  assert_true((@utf8.decode(v.body[:]) catch { _ => "" }).contains("dev"))
+  let idx = srv.handle_request(request_of("/"))
+  assert_true(
+    (@utf8.decode(idx.body[:]) catch { _ => "" }).contains("<!-- injected -->"),
+  )
+}

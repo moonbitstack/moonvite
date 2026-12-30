@@ -2,15 +2,27 @@
 package "moonbitstack/moonvite/laws"
 
 // Values
+pub fn law_budget_overrun_sound(Int32, Int32) -> Bool
+
 pub fn law_gzip_size_non_negative(Int32, Int32) -> Bool
 
 pub fn law_hash_hex_len_non_negative(Int32) -> Bool
 
 pub fn law_hmr_version_monotonic(Int32, Int32) -> Bool
 
+pub fn law_jail_never_escapes_root(Int32, Int32) -> Bool
+
 pub fn law_manifest_count_bounded(Int32, Int32) -> Bool
 
 pub fn law_path_depth_non_negative(Int32) -> Bool
+
+pub fn law_proxy_port_valid(Int32) -> Bool
+
+pub fn law_split_preserves_total(Int32, Int32, Int32) -> Bool
+
+pub fn law_sri_sha384_base64_len(Int32) -> Bool
+
+pub fn law_topo_build_bounded(Int32, Int32, Int32) -> Bool
 
 // Errors
 

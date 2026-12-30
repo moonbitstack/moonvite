@@ -22,8 +22,10 @@ SECTIONS = ["Values", "Errors", "Types and methods", "Type aliases", "Traits"]
 PACKAGE_ORDER = [
     "moonbitstack/moonvite",
     "moonbitstack/moonvite/cli",
+    "moonbitstack/moonvite/graph",
     "moonbitstack/moonvite/dev",
     "moonbitstack/moonvite/bundle",
+    "moonbitstack/moonvite/analyze",
     "moonbitstack/moonvite/laws",
     "moonbitstack/moonvite/cmd/moonvite",
     "moonbitstack/moonvite/cmd/mvite",

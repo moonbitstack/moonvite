@@ -119,3 +119,64 @@ test "rewrite_html maps asset keys through the manifest base url" {
   let hex = @bundle.crc32_hex(@bundle.encode_utf8("console.log(1)\n"))
   assert_eq(html, "<script src=\"/app/main.\{hex}.js\"></script>")
 }
+
+///|
+test "sha384, base64 and sri_sha384_attr match RFC/W3C format" {
+  let empty = @bundle.sha384(b"")
+  assert_eq(empty.length(), 48)
+  let sri_empty = @bundle.sri_sha384_attr(b"")
+  assert_eq(sri_empty.length(), 71)
+  assert_eq(
+    sri_empty, "sha384-OLBgp1GsljhM2TJ+sbHjaiH9txEUvgdDTAzHv2P24donTt6/529l+9Ua0vFImLlb",
+  )
+  assert_eq(@bundle.base64_encode(@bundle.encode_utf8("foobar")), "Zm9vYmFy")
+}
+
+///|
+test "inject_preload_and_sri and rewrite_css_urls emit integrity and hashed refs" {
+  let out = @bundle.build_bundle([
+    @bundle.Asset::new("app.js", @bundle.encode_utf8("export const a=1;\n")),
+    @bundle.Asset::new("app.wasm", b"\x00asm\x01\x00\x00\x00"),
+    @bundle.Asset::new("bg.png", b"\x89PNG"),
+  ])
+  let injected = @bundle.inject_preload_and_sri(
+    "<html><head></head><body></body></html>", out,
+  )
+  assert_true(injected.contains("rel=\"modulepreload\""))
+  assert_true(injected.contains("type=\"application/wasm\""))
+  assert_true(injected.contains("integrity=\"sha384-"))
+  let css = @bundle.rewrite_css_urls(
+    "body{background:url(bg.png)}",
+    out.manifest,
+  )
+  assert_true(css.contains("url(/bg."))
+  assert_false(css.contains("url(bg.png)"))
+}
+
+///|
+test "strip_wasm_custom_sections strips section id 0 and keeps code sections" {
+  // header + custom section (id=0, len=3, "dbg") + type section (id=1, len=1, 0x00)
+  let wasm = b"\x00asm\x01\x00\x00\x00\x00\x03dbg\x01\x01\x00"
+  let stripped = @bundle.strip_wasm_custom_sections(wasm[:])
+  assert_eq(stripped, b"\x00asm\x01\x00\x00\x00\x01\x01\x00")
+  assert_eq(@bundle.strip_wasm_custom_sections(b"notwasm"), b"notwasm")
+}
+
+///|
+test "prune_unreferenced_assets, source_map_v3 and BundleOptions::resolve" {
+  let a1 = @bundle.Asset::new("a.js", b"1")
+  let a2 = @bundle.Asset::new("b.js", b"2")
+  let kept = @bundle.prune_unreferenced_assets([a1, a2], ["a.js"])
+  assert_eq(kept.length(), 1)
+  assert_eq(kept[0].path, "a.js")
+  let map = @bundle.source_map_v3("app.js", ["src/main.mbt"], mappings="AAAA")
+  assert_true(map.contains("\"version\":3"))
+  assert_true(map.contains("\"file\":\"app.js\""))
+  let resolved = @bundle.BundleOptions::resolve(
+    @bundle.default_options,
+    base_url_override=Some("/cdn/"),
+    gzip_override=Some(false),
+  )
+  assert_eq(resolved.base_url, "/cdn/")
+  assert_eq(resolved.gzip, false)
+}

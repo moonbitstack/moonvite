@@ -7,7 +7,11 @@ import {
 }
 
 // Values
+pub fn base64_encode(BytesView) -> String
+
 pub fn build_bundle(ArrayView[Asset], options? : BundleOptions) -> BundleOutput raise Refused
+
+pub fn build_preload_tags(BundleOutput) -> String
 
 pub fn crc32_hex(BytesView) -> String
 
@@ -17,7 +21,21 @@ pub fn encode_utf8(String) -> Bytes
 
 pub fn hashed_filename(String, String) -> String
 
+pub fn inject_preload_and_sri(String, BundleOutput) -> String
+
+pub fn prune_unreferenced_assets(ArrayView[Asset], ArrayView[String]) -> Array[Asset]
+
+pub fn rewrite_css_urls(String, BundleManifest) -> String
+
 pub fn rewrite_html(String, BundleManifest) -> String raise Refused
+
+pub fn sha384(BytesView) -> Bytes
+
+pub fn source_map_v3(String, ArrayView[String], mappings? : String) -> String
+
+pub fn sri_sha384_attr(BytesView) -> String
+
+pub fn strip_wasm_custom_sections(BytesView) -> Bytes
 
 // Errors
 #derive(Eq, @debug.Debug)
@@ -51,6 +69,7 @@ pub(all) struct BundleOptions {
   ignore_globs : Array[String]
   gzip : Bool
 }
+pub fn BundleOptions::resolve(Self, file_opts? : Self?, base_url_override? : String?, gzip_override? : Bool?) -> Self
 
 #derive(Eq, @debug.Debug)
 pub(all) struct BundleOutput {

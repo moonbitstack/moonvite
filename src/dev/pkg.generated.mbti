@@ -10,11 +10,23 @@ import {
 }
 
 // Values
+pub fn build_proxy_headers(@http.Request, client_ip? : String) -> Array[(String, String)]
+
 pub fn classify_asset_kind(String) -> String?
 
 pub fn decode_ws_frame(BytesView, client? : Bool) -> (String, Int32)? raise Refused
 
 pub fn diff_snapshots(Map[String, String], Map[String, String]) -> Array[String]
+
+pub fn hmr_client_script() -> String
+
+pub fn is_sse_request(@http.Request) -> Bool
+
+pub fn is_ws_upgrade(@http.Request) -> Bool
+
+pub fn match_proxy_rule(ArrayView[ProxyRule], String) -> ProxyRule?
+
+pub fn rewrite_proxy_path(ProxyRule, String) -> String
 
 pub fn snapshot_fs(&@vfs.Fs, String, ignore_globs? : Array[String]) -> Map[String, String] raise Refused
 
@@ -28,16 +40,27 @@ pub(all) suberror Refused {
 pub impl Show for Refused
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct DevConfig {
+  port : Int32
+  spa_fallback : Bool
+  proxies : Array[ProxyRule]
+}
+pub fn DevConfig::default() -> Self
+pub fn DevConfig::resolve(Self, file_cfg? : Self?, port_override? : Int32?, spa_fallback_override? : Bool?) -> Self
+
 pub struct DevServer {
   root : String
   fs : &@vfs.Fs
   plugins : Array[&VitePlugin]
   mut version : Int32
   index_html : String
+  config : DevConfig
+  hub : HmrHub
 }
 pub fn DevServer::bump_version(Self) -> Int32
 pub fn DevServer::handle_request(Self, @http.Request) -> @http.Response
-pub fn DevServer::new(String, &@vfs.Fs, index_html? : String, plugins? : Array[&VitePlugin]) -> Self
+pub fn DevServer::new(String, &@vfs.Fs, index_html? : String, plugins? : Array[&VitePlugin], config? : DevConfig) -> Self
 pub fn DevServer::to_asgi(Self) -> async (@spec.Scope, async () -> @spec.Event, async (@spec.Event) -> Unit) -> Unit
 
 #derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
@@ -51,6 +74,41 @@ pub(all) enum HmrEvent {
 pub fn HmrEvent::to_json_string(Self) -> String
 pub fn HmrEvent::to_ws_frame(Self) -> Bytes
 
+pub struct HmrHub {
+  clients : Map[String, Array[Bytes]]
+  mut version : Int32
+}
+pub fn HmrHub::broadcast(Self, HmrEvent) -> Int32
+pub fn HmrHub::connect(Self, String) -> Unit
+pub fn HmrHub::disconnect(Self, String) -> Unit
+pub fn HmrHub::drain(Self, String) -> Array[Bytes]
+pub fn HmrHub::new() -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ProxyRule {
+  prefix : String
+  target : String
+  rewrite_prefix : String?
+  ws : Bool
+  sse : Bool
+}
+pub fn ProxyRule::new(String, target? : String, rewrite_prefix? : String?, ws? : Bool, sse? : Bool) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WatchEvent {
+  Added(String)
+  Modified(String)
+  Removed(String)
+}
+
+pub struct Watcher {
+  root : String
+  ignore_globs : Array[String]
+  mut prev : Map[String, String]
+}
+pub fn Watcher::new(&@vfs.Fs, String, ignore_globs? : Array[String]) -> Self raise Refused
+pub fn Watcher::poll(Self, &@vfs.Fs) -> Array[WatchEvent] raise Refused
+
 // Type aliases
 
 // Traits
@@ -58,4 +116,8 @@ pub(open) trait VitePlugin {
   fn name(Self) -> String
   fn resolve_id(Self, String) -> String?
   fn transform(Self, String, String) -> String?
+  fn load(Self, String) -> Bytes? = _
+  fn transform_index_html(Self, String) -> String? = _
+  fn handle_hot_update(Self, String, Int32) -> Bool = _
+  fn generate_bundle(Self, Array[String]) -> Unit = _
 }

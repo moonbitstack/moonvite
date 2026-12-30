@@ -1,0 +1,7 @@
+// Bundle byte-size analyzer, accessible SVG treemap export and CI budget gates.
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+  "moonbitstack/moonjson",
+  "moonbitstack/moonvite/bundle",
+}

@@ -1,0 +1,4 @@
+// Package dependency graph, incremental dirty propagation and compiler driver.
+import {
+  "moonbitlang/core/debug",
+}
