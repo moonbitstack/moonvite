@@ -124,6 +124,9 @@ test("black-box user explores moonvite SVG site, live playground, and 3-tier CLI
   expect(overflow).toBeLessThanOrEqual(2);
 
   // Black-box CLI user check: verify all three exposed binary names work cleanly
+  const modText = fs.readFileSync(path.join(ROOT, "moon.mod"), "utf-8");
+  const modVersion = modText.match(/^version\s*=\s*"([^"]+)"/m)?.[1];
+  expect(modVersion).toBeTruthy();
   const targetArgs = process.env.LOCAL_TARGET_DIR ? ["--target-dir", process.env.LOCAL_TARGET_DIR] : [];
   for (const bin of ["moonvite", "mvite", "mvt"]) {
     const help = execFileSync("moon", ["run", `src/cmd/${bin}`, "--target", "native", ...targetArgs, "--", "--help"], {
@@ -135,7 +138,7 @@ test("black-box user explores moonvite SVG site, live playground, and 3-tier CLI
       cwd: ROOT,
       encoding: "utf-8",
     }).trim();
-    expect(ver).toBe("0.1.4");
+    expect(ver).toBe(modVersion);
   }
 
   expect(errors).toEqual([]);
