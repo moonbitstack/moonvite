@@ -1,6 +1,6 @@
 ///|
 /// Package version synchronized with `moon.mod`.
-pub let pkg_version : String = "0.4.0"
+pub let pkg_version : String = "0.4.1"
 
 ///|
 /// Error raised when project configuration, MoonBit version constraints, or
